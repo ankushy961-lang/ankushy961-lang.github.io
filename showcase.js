@@ -1,4 +1,4 @@
-/* Product showcase controller + five product mockups.
+/* Product showcase controller + six product mockups (four delivered products, two concept builds).
    Everything here runs on local, fictional sample data. Nothing connects to any client system,
    broker, payment provider, GPS or API, and no network request is made. */
 (function () {
@@ -15,7 +15,7 @@
      01 · SRI HARI DOCS
      ================================================================= */
   const SH = {
-    key: 'sh', ep: '01', name: 'Sri Hari Docs', device: 'phone', status: 'Delivered to client',
+    key: 'sh', ep: '02', name: 'Sri Hari Docs', device: 'phone', status: 'Delivered to client',
     lede: 'Truck paperwork for an agri-trading company that moves steam rice by truck. Staff photograph each document; the app reads it, scores it against open trucks and files it.',
     fine: 'Sample yard with fictional trucks, drivers and transporters. The real app shipped in May 2026 for an agri-trading client; client data never appears here.',
     screens: [
@@ -164,7 +164,7 @@
   ];
   const NEAR = { 'set the usual alarm': [0.91, 0.74, 0.12, 0.08, 0.10, 0.31, 0.05, 0.22], 'what did I say about the trip': [0.06, 0.09, 0.14, 0.88, 0.05, 0.07, 0.18, 0.04], 'remind me about the market call': [0.18, 0.05, 0.86, 0.11, 0.09, 0.13, 0.07, 0.10] };
   const MZ = {
-    key: 'mz', ep: '02', name: 'Mikazuki', device: 'phone', status: 'Delivered to client',
+    key: 'mz', ep: '03', name: 'Mikazuki', device: 'phone', status: 'Delivered to client',
     lede: 'A voice operating system for one person on Android: wake word on the phone, a planner with three brains, long-term vector memory, and actions carried out on the phone itself.',
     fine: 'Sample memories and actions are fictional. In the real app memory lives in SQLite with sqlite-vec on the device; here, recall scores are illustrative.',
     screens: [
@@ -283,7 +283,7 @@
      ================================================================= */
   const CHAIN = [[23900, 412.0, 31.4, 38, 72], [24000, 268.5, 58.2, 55, 88], [24100, 171.2, 84.6, 70, 69], [24150, 142.5, 96.8, 78, 64], [24200, 112.4, 121.9, 92, 51], [24300, 71.2, 176.0, 81, 41], [24400, 29.9, 290.3, 66, 27]];
   const SD = {
-    key: 'sd', ep: '03', name: 'Strikedeck', device: 'laptop', status: 'Delivered to client · trades live',
+    key: 'sd', ep: '01', name: 'Strikedeck', device: 'laptop', status: 'Delivered to client · trades live',
     lede: 'An options trading desk for Indian index options, delivered to a client and trading live. Three engines must agree before a signal exists, and every order passes a safety gate. This website demo is simulated.',
     fine: 'Website demo only: simulated data, no broker connection, no orders sent. The delivered desk trades live for its client; nothing here is investment advice, a performance claim or an offer of any service.',
     screens: [
@@ -441,133 +441,7 @@
   };
 
   /* =================================================================
-     04 · SHOPCONNECT  (four roles, one shared sample order)
-     ================================================================= */
-  const STEPS = ['Placed', 'Accepted', 'Packed', 'Out for delivery', 'Delivered'];
-  const SC = {
-    key: 'sc', ep: '04', name: 'ShopConnect', device: 'phone', status: 'Delivered to client',
-    lede: 'An offline-first Android retail app with four roles in one: customer, shop, rider and admin. One order moves through all four, with no backend and data kept on the device.',
-    fine: 'Fictional shops, people and prices. No real payment, no live GPS, no network calls: the mockup keeps everything in this page, like the app keeps it on the device.',
-    screens: [
-      ['shops', 'Customer · Shops', 'Nearby shops, search and categories.', 'The customer view. Shops near you with their item counts. Open Karol Bagh Mart to start an order.'],
-      ['store', 'Customer · Store', 'Products with add-to-basket.', 'Add atta and milk to the basket. Restricted items are locked by the app\'s compliance rules.'],
-      ['basket', 'Customer · Basket', 'Review and place the order.', 'Pay on delivery; no real payment exists in this mockup. Placing the order sends it to the shop role.'],
-      ['track', 'Customer · Tracking', 'The order\'s journey, step by step.', 'The same order seen by the customer, updating as the shop and rider act on it.'],
-      ['incoming', 'Shop · Orders', 'Incoming orders to accept.', 'The shop owner sees the new order and accepts it.'],
-      ['inventory', 'Shop · Inventory', 'Stock levels and restricted items.', 'Stock counts update when an order is packed. Restricted items stay locked.'],
-      ['prepare', 'Shop · Prepare', 'Packing checklist, hand to rider.', 'Tick each item as packed, then hand the order to a rider.'],
-      ['tasks', 'Rider · Tasks', 'Assigned pickups and drops.', 'The rider sees the assignment once the shop hands it over.'],
-      ['deliver', 'Rider · Delivery', 'Route sketch and delivery states.', 'Pickup, then drop. The route is a sketch, not live GPS. Mark delivered to close the loop.'],
-      ['admin', 'Admin · Overview', 'Shops, people, orders and compliance.', 'Totals across the system and the compliance gates that keep the demo honest.'],
-    ],
-    html() {
-      const roles = (cur) => `<nav class="sc-roles" aria-label="Role">${[['customer', 'Customer', 'shops'], ['shop', 'Shop', 'incoming'], ['rider', 'Rider', 'tasks'], ['admin', 'Admin', 'admin']].map(([k, l, s]) => `<button type="button" data-go="${s}" data-role="${k}" ${cur === k ? 'aria-current="true"' : ''}>${l}${k !== 'customer' && k !== 'admin' ? `<span class="ax-badge sc-b-${k}" hidden>1</span>` : ''}</button>`).join('')}</nav>`;
-      const off = '<div class="sc-off" aria-hidden="true"><span>● OFFLINE-FIRST · DATA ON THIS DEVICE</span><span>SAMPLE DATA</span></div>';
-      const head = (t, who, back) => `<div class="sc-head">${back ? `<button class="sc-back" type="button" data-go="${back}" aria-label="Back">‹</button>` : ''}<h3>${t}</h3><span class="who">${who}</span></div>`;
-      const tl = '<ol class="sc-tl">' + STEPS.map((s) => `<li>${s}<small></small></li>`).join('') + '</ol>';
-      return `<div class="ax ax-sc">${SB()}${off}
-      <section class="ax-scr" data-s="shops" aria-label="Customer: shops">${head('Nearby', 'Aarav · Customer')}
-        <div class="sc-body"><div class="sc-search" aria-hidden="true">⌕ Search atta, milk, dal…</div><div class="sc-cats" aria-hidden="true"><span class="on">All</span><span>Staples</span><span>Dairy</span><span>Snacks</span></div>
-          <button class="sc-shop" type="button" data-go="store"><span class="logo" style="--c:#0F766E">KB</span><b>Karol Bagh Mart</b><small>Central Delhi · 12 items</small><span class="go" aria-hidden="true">›</span></button>
-          <div class="sc-shop"><span class="logo" style="--c:#7C3AED">LD</span><b>Lajpat Daily</b><small>South Delhi · 9 items</small><span class="go" aria-hidden="true"></span></div>
-          <div class="sc-shop"><span class="logo" style="--c:#B45309">DC</span><b>Dwarka Corner</b><small>West Delhi · 7 items</small><span class="go" aria-hidden="true"></span></div>
-        </div>${roles('customer')}</section>
-
-      <section class="ax-scr" data-s="store" aria-label="Customer: store">${head('Karol Bagh Mart', 'Open · Meera', 'shops')}
-        <div class="sc-body">
-          <div class="sc-prod"><span class="ph" style="--bgp:#FEF3C7" aria-hidden="true">🌾</span><b>Atta 5 kg</b><small>₹240 · 18 in stock</small><button class="add" type="button" data-add="atta" aria-pressed="false">Add</button></div>
-          <div class="sc-prod"><span class="ph" style="--bgp:#E0F2FE" aria-hidden="true">🥛</span><b>Toned milk 1 L</b><small>₹54 · 32 in stock</small><button class="add" type="button" data-add="milk" aria-pressed="false">Add</button></div>
-          <div class="sc-prod"><span class="ph" style="--bgp:#FCE7F3" aria-hidden="true">🫘</span><b>Toor dal 1 kg</b><small>₹168 · 11 in stock</small><button class="add" type="button" data-add="dal" aria-pressed="false">Add</button></div>
-          <div class="sc-prod lock"><span class="ph" style="--bgp:#F3F4F6" aria-hidden="true">🔒</span><b>Cigarettes</b><small>Restricted · locked by compliance</small><button class="add" type="button" disabled>Locked</button></div>
-          <button class="sc-btn sc-tobasket" type="button" data-go="basket" disabled>Basket is empty</button>
-        </div>${roles('customer')}</section>
-
-      <section class="ax-scr" data-s="basket" aria-label="Customer: basket">${head('Basket', 'Karol Bagh Mart', 'store')}
-        <div class="sc-body"><div class="sc-card sc-sum sc-lines"></div>
-          <div class="sc-card"><b>Pay on delivery</b><small>No real payment exists in this demo.</small></div>
-          <button class="sc-btn sc-place" type="button" data-act="place">Place order</button>
-        </div>${roles('customer')}</section>
-
-      <section class="ax-scr" data-s="track" aria-label="Customer: tracking">${head('Order #1042', 'Aarav')}
-        <div class="sc-body"><div class="sc-card hi"><div class="sc-row"><b class="sc-tot">₹294</b><span class="sc-pill t sc-stpill">—</span></div><small class="sc-items">Atta 5 kg · Toned milk 1 L</small></div>${tl}
-          <div class="sc-empty sc-noorder"><b>No order yet</b><span>Place one from the basket.</span></div>
-          <button class="sc-btn ghost" type="button" data-go="incoming">See the shop's side →</button>
-        </div>${roles('customer')}</section>
-
-      <section class="ax-scr" data-s="incoming" aria-label="Shop: orders">${head('Orders', 'Meera · Karol Bagh Mart')}
-        <div class="sc-body"><div class="sc-empty sc-inempty"><b>No incoming orders</b><span>Orders placed by customers appear here.</span></div>
-          <div class="sc-card hi sc-incard" hidden><div class="sc-row"><b>Order #1042</b><span class="sc-pill w sc-inpill">New</span></div><small>Aarav · <span class="sc-items">Atta 5 kg · Toned milk 1 L</span> · <span class="sc-tot">₹294</span></small><button class="sc-btn sc-accept" type="button" data-act="accept">Accept order</button></div>
-          <button class="sc-btn ghost" type="button" data-go="inventory">Inventory</button>
-        </div>${roles('shop')}</section>
-
-      <section class="ax-scr" data-s="inventory" aria-label="Shop: inventory">${head('Inventory', 'Karol Bagh Mart', 'incoming')}
-        <div class="sc-body">
-          <div class="sc-card"><div class="sc-row"><b>Atta 5 kg</b><span class="sc-pill t"><span class="sc-stk-atta">18</span> in stock</span></div><small>₹240</small></div>
-          <div class="sc-card"><div class="sc-row"><b>Toned milk 1 L</b><span class="sc-pill t"><span class="sc-stk-milk">32</span> in stock</span></div><small>₹54</small></div>
-          <div class="sc-card"><div class="sc-row"><b>Toor dal 1 kg</b><span class="sc-pill t"><span class="sc-stk-dal">11</span> in stock</span></div><small>₹168</small></div>
-          <div class="sc-card"><div class="sc-row"><b>Cigarettes</b><span class="sc-pill r">Locked</span></div><small>Restricted item · compliance gate</small></div>
-        </div>${roles('shop')}</section>
-
-      <section class="ax-scr" data-s="prepare" aria-label="Shop: prepare">${head('Pack #1042', 'Meera', 'incoming')}
-        <div class="sc-body"><div class="sc-packs"></div><button class="sc-btn sc-hand" type="button" data-act="hand" disabled>Tick every item to hand over</button></div>${roles('shop')}</section>
-
-      <section class="ax-scr" data-s="tasks" aria-label="Rider: tasks">${head('Tasks', 'Vikram · Rider')}
-        <div class="sc-body"><div class="sc-empty sc-taskempty"><b>No assignments</b><span>The shop hands orders to riders after packing.</span></div>
-          <div class="sc-card hi sc-taskcard" hidden><div class="sc-row"><b>Order #1042</b><span class="sc-pill w sc-taskpill">Ready for pickup</span></div><small>Karol Bagh Mart → Aarav</small><button class="sc-btn" type="button" data-go="deliver">Start delivery</button></div>
-        </div>${roles('rider')}</section>
-
-      <section class="ax-scr" data-s="deliver" aria-label="Rider: delivery">${head('Delivery #1042', 'Vikram', 'tasks')}
-        <div class="sc-body"><div class="sc-map"><svg viewBox="0 0 340 230" aria-hidden="true"><path d="M40 50 C 120 50, 140 120, 200 120 S 280 190, 300 190" fill="none" stroke="#0F766E" stroke-width="4" stroke-dasharray="8 7"/><circle cx="40" cy="50" r="9" fill="#0F766E" stroke="#fff" stroke-width="3"/><circle class="sc-dot" cx="40" cy="50" r="6" fill="#B54708"/><circle cx="300" cy="190" r="9" fill="#B54708" stroke="#fff" stroke-width="3"/></svg><span class="lbl" style="left:56px;top:30px">Pickup · Karol Bagh Mart</span><span class="lbl" style="right:12px;bottom:40px">Drop · Aarav</span><span class="note">Route sketch · not live GPS</span></div>
-          <div class="sc-card"><div class="sc-row"><b class="sc-dstate">Heading to pickup</b><span class="sc-pill t">2 items · ₹294</span></div><small>Collect cash on delivery (simulated)</small></div>
-          <button class="sc-btn sc-dbtn" type="button" data-act="pickup">Picked up</button>
-        </div>${roles('rider')}</section>
-
-      <section class="ax-scr" data-s="admin" aria-label="Admin: overview">${head('Overview', 'Admin')}
-        <div class="sc-body"><div class="sc-kpis"><div><b>3</b><small>Shops</small></div><div><b>1</b><small>Customers</small></div><div><b>1</b><small>Riders</small></div><div><b class="sc-orders">0</b><small>Orders</small></div></div>
-          <div class="sc-card"><div class="sc-row"><b>Order #1042</b><span class="sc-pill sc-adpill">None yet</span></div><small>Karol Bagh Mart → Aarav · Vikram</small></div>
-          <div class="sc-gate"><span>mode</span><b>SIMULATION_ONLY</b></div><div class="sc-gate"><span>realCheckout</span><b>false 🔒</b></div><div class="sc-gate"><span>realPayment</span><b>false 🔒</b></div><div class="sc-gate"><span>restricted items</span><b>locked 🔒</b></div>
-        </div>${roles('admin')}</section>
-      ${HOME}</div>`;
-    },
-    init(app, api) {
-      const ITEMS = { atta: ['Atta 5 kg', 240], milk: ['Toned milk 1 L', 54], dal: ['Toor dal 1 kg', 168] };
-      const STOCK = { atta: 18, milk: 32, dal: 11 };
-      const S = { cart: new Set(), step: -1, packed: new Set() };
-      const total = () => [...S.cart].reduce((s, k) => s + ITEMS[k][1], 0);
-      const names = () => [...S.cart].map((k) => ITEMS[k][0]).join(' · ');
-      function render() {
-        const b = $('.sc-tobasket', app); b.disabled = !S.cart.size || S.step >= 0; b.textContent = S.step >= 0 ? 'Order placed' : S.cart.size ? `Basket · ${S.cart.size} item${S.cart.size > 1 ? 's' : ''} · ₹${total()}` : 'Basket is empty';
-        $('.sc-lines', app).innerHTML = [...S.cart].map((k) => `<p><span>${ITEMS[k][0]}</span><b>₹${ITEMS[k][1]}</b></p>`).join('') + `<p class="tot"><span>Total</span><b>₹${total()}</b></p>`;
-        $$('.sc-tot', app).forEach((x) => { x.textContent = '₹' + total(); }); $$('.sc-items', app).forEach((x) => { x.textContent = names(); });
-        const placed = S.step >= 0; $('.sc-place', app).disabled = placed || !S.cart.size; if (placed) $('.sc-place', app).textContent = 'Order placed';
-        $$('.sc-tl li', app).forEach((li, i) => { li.className = i < S.step ? 'done' : i === S.step ? 'now' : ''; }); $('.sc-noorder', app).hidden = placed; $('.sc-tl', app).hidden = !placed;
-        $('.sc-stpill', app).textContent = placed ? STEPS[S.step] : '—';
-        $('.sc-inempty', app).hidden = placed; $('.sc-incard', app).hidden = !placed; $('.sc-inpill', app).textContent = S.step === 0 ? 'New' : STEPS[S.step];
-        $('.sc-accept', app).hidden = S.step !== 0; $$('.sc-b-shop', app).forEach((x) => { x.hidden = S.step !== 0; });
-        $('.sc-taskempty', app).hidden = S.step < 2; $('.sc-taskcard', app).hidden = S.step < 2; $$('.sc-b-rider', app).forEach((x) => { x.hidden = S.step !== 2; }); $('.sc-taskpill', app).textContent = S.step === 2 ? 'Ready for pickup' : STEPS[S.step] || '';
-        $('.sc-orders', app).textContent = placed ? '1' : '0'; $('.sc-adpill', app).textContent = placed ? STEPS[S.step] : 'None yet'; $('.sc-adpill', app).className = 'sc-pill ' + (S.step === 4 ? 't' : placed ? 'w' : '') + ' sc-adpill';
-        Object.keys(STOCK).forEach((k) => { $('.sc-stk-' + k, app).textContent = STOCK[k]; });
-      }
-      function packs(build) { if (build) $('.sc-packs', app).innerHTML = [...S.cart].map((k) => `<button class="sc-check" type="button" role="checkbox" aria-checked="${S.packed.has(k)}" data-pack="${k}"><i>✓</i>${ITEMS[k][0]}</button>`).join(''); $$('[data-pack]', app).forEach((b) => b.setAttribute('aria-checked', String(S.packed.has(b.dataset.pack)))); const h = $('.sc-hand', app); const all = S.cart.size && [...S.cart].every((k) => S.packed.has(k)); h.disabled = !all || S.step !== 1; h.textContent = S.step > 1 ? 'Handed to rider' : all ? 'Hand to rider' : 'Tick every item to hand over'; }
-      app.addEventListener('click', async (e) => {
-        const t = e.target;
-        const add = t.closest('[data-add]'); if (add) { if (S.step >= 0) return; const k = add.dataset.add; if (S.cart.has(k)) S.cart.delete(k); else S.cart.add(k); add.setAttribute('aria-pressed', String(S.cart.has(k))); add.textContent = S.cart.has(k) ? 'Added' : 'Add'; render(); return; }
-        const pk = t.closest('[data-pack]'); if (pk) { const k = pk.dataset.pack; if (S.packed.has(k)) S.packed.delete(k); else S.packed.add(k); packs(); return; }
-        const a = t.closest('[data-act]'); if (!a) return;
-        const act = a.dataset.act;
-        if (act === 'place') { if (!S.cart.size) return; S.step = 0; render(); api.say('Order 1042 placed. The shop role now has a new order.'); api.go('track'); }
-        else if (act === 'accept') { S.step = 1; render(); packs(true); api.say('Order accepted. Pack it next.'); api.go('prepare'); }
-        else if (act === 'hand') { S.step = 2; S.cart.forEach((k) => { STOCK[k] -= 1; }); render(); packs(); api.say('Packed and handed to the rider.'); api.go('tasks'); }
-        else if (act === 'pickup') { S.step = 3; render(); $('.sc-dstate', app).textContent = 'Heading to drop'; a.dataset.act = 'drop'; a.textContent = 'Delivered'; const d = $('.sc-dot', app); d.setAttribute('cx', '200'); d.setAttribute('cy', '120'); api.say('Picked up. Out for delivery.'); }
-        else if (act === 'drop') { S.step = 4; render(); $('.sc-dstate', app).textContent = 'Delivered'; a.disabled = true; a.textContent = 'Delivered ✓'; const d = $('.sc-dot', app); d.setAttribute('cx', '300'); d.setAttribute('cy', '190'); api.say('Delivered. Every role now shows the order as delivered.'); }
-      });
-      render();
-    },
-    enter(id, app) { if (id === 'prepare') { const ev = new Event('noop'); void ev; } },
-  };
-
-  /* =================================================================
-     05 · TOOLKIT  (fictional sample research; real product name withheld)
+     04 · TOOLKIT  (fictional sample research; real product name withheld)
      ================================================================= */
   const CLAIMS = [
     ['Office workers near the sample market eat lunch at their desks most weekdays.', 'Interview notes (sample) · 12 people', ['Interview notes', 'Footfall count'], ['y', 'y']],
@@ -578,7 +452,7 @@
   ];
   const TESTS = ['Tracking files present', 'Every claim has two checkers', 'Refuted claims removed', 'Budget is ₹0', 'No paid services used', 'Skills valid', 'Brief has an owner', 'Sources listed per claim', 'Report pages render', 'Decisions listed for owner', 'Phase gate is locked', 'No private names in output', 'Checkpoint file written', 'Repository validator self-test'];
   const TK = {
-    key: 'tk', ep: '05', name: 'Toolkit', device: 'laptop', status: 'Delivered to client',
+    key: 'tk', ep: '04', name: 'Toolkit', device: 'laptop', status: 'Delivered to client',
     lede: 'A zero-budget business research workspace: research, two-checker fact-checking, a 14-test validator, a checkpoint report and an owner approval gate before anything is built.',
     fine: 'The product\'s real name is withheld. The research brief, sources and decisions here are fictional examples, not client work.',
     screens: [
@@ -685,8 +559,244 @@
     },
   };
 
-  const PRODUCTS = { sh: SH, mz: MZ, sd: SD, sc: SC, tk: TK };
-  const ORDER = ['sh', 'mz', 'sd', 'sc', 'tk'];
+  /* =================================================================
+     05 · INBOX AGENT (a concept build by the studio, not client work)
+     ================================================================= */
+  const IA_MSGS = [
+    { from: 'Meera', sub: 'Where is my order?', body: 'Hi, I ordered on Monday (order 1042) and the tracking page has not changed for three days. Can you check what is happening?', intent: 'Order status', conf: 93, used: ['Order 1042 · shipped Tuesday', 'Carrier scan · 2 days ago', 'Shipping policy'],
+      draft: 'Hi Meera,\n\nThanks for checking in. Order 1042 left our warehouse on Tuesday and the carrier last scanned it two days ago. I have asked the carrier for an update and will write back as soon as they answer.\n\nI can\'t give you a delivery date yet, and I don\'t want to guess.\n\nSample Tea Co. support' },
+    { from: 'Daniel', sub: 'Refund for a damaged tin', body: 'The gift tin in order 1017 arrived dented and the lid does not close. I would like a refund for the full $84.', intent: 'Refund request', conf: 96, amount: 84, used: ['Order 1017 · $84.00', 'Refund policy · section 2', 'Photo attached · 1'],
+      draft: 'Hi Daniel,\n\nI\'m sorry the tin arrived damaged. We will refund the full $84.00 to your original payment method. You don\'t need to send the tin back.\n\nSample Tea Co. support' },
+    { from: 'Tomás', sub: '¿Hacen envíos a México?', body: 'Hola, quiero comprar dos latas de té verde. ¿Hacen envíos a México y cuánto cuesta?', intent: 'Shipping question', conf: 91, lang: 'Spanish', used: ['Shipping policy · countries', 'Price list'],
+      draft: 'Hola Tomás:\n\nGracias por escribir. Sí, hacemos envíos a México. El costo exacto aparece en la pantalla de pago, antes de confirmar el pedido.\n\nSoporte de Sample Tea Co.',
+      draftEn: 'Hi Tomás,\n\nThanks for writing. Yes, we ship to Mexico. The exact cost is shown at checkout, before you confirm the order.\n\nSample Tea Co. support' },
+    { from: 'Priya', sub: 'Wholesale prices for a café', body: 'We are opening a café next month and would like to serve your teas. Do you have wholesale prices for about 5 kg a month?', intent: 'Sales enquiry', conf: 88, used: ['Wholesale page', 'Price list · retail only'],
+      draft: 'Hi Priya,\n\nThanks for thinking of us for your café. Wholesale prices depend on volume, so I have passed your message to our wholesale colleague, who will reply with a price list.\n\nSample Tea Co. support' },
+    { from: 'Prize Team', sub: 'You have WON a free phone', body: 'Click the link in the next 10 minutes to claim your prize.', intent: 'Spam', conf: 99, spam: true, used: ['Sender is not a customer', 'Link to an unknown site'] },
+  ];
+  const IA_RULES = [
+    ['approval', 'Nothing is sent without a person\'s approval', 'The agent only drafts. A person approves, edits, rejects or takes over.', true],
+    ['limit', 'Refunds above $50 go to a person', 'The agent may draft the reply, but it cannot be sent as it is.'],
+    ['dates', 'Never promise a delivery date', 'The agent reports what the carrier says. It does not guess.'],
+    ['lang', 'Reply in the customer\'s language', 'Turn this off and every draft is written in English.'],
+  ];
+  const IA = {
+    key: 'ia', ep: '05', name: 'Inbox agent', device: 'laptop', status: 'Concept build',
+    lede: 'A support inbox where an AI agent reads each message and drafts the reply, and a person approves, edits or takes over. Rules stop the agent from sending anything alone, and every step is logged.',
+    fine: 'A concept build by the studio, not client work. The shop, customers, messages and policies are fictional, and the drafts in this demo are prepared samples, not live model output. Nothing is sent anywhere.',
+    screens: [
+      ['inbox', 'Inbox', 'Five messages, read and sorted.', 'Five sample messages. The agent has labelled each one by intent. Open any message to see its draft.'],
+      ['draft', 'Draft and approve', 'The agent drafts, a person decides.', 'Ask for a draft, then approve it, edit it, reject it or send it to a person. The refund message cannot be approved: a rule blocks it.'],
+      ['rules', 'Rules', 'What the agent may not do.', 'Four rules. The first cannot be turned off. Turn the others off and on, then look at the checks under a draft again.'],
+      ['log', 'Audit log', 'Every step, who did it, when.', 'Everything the agent, the rules and the person did, newest first. "Sent without approval" stays at zero.'],
+    ],
+    html() {
+      const nav = [['inbox', 'Inbox', '<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/>'], ['draft', 'Draft and approve', '<path d="M4 20h4L19 9l-4-4L4 16z"/>'], ['rules', 'Rules', '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>'], ['log', 'Audit log', '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>']];
+      return `<div class="ax ax-ia">
+        <div class="ia-top"><b>Inbox agent</b><small>concept build</small><span class="sp"></span><span class="ia-who">Sample Tea Co. · support inbox</span></div>
+        <div class="ia-wrap"><nav class="ia-side" aria-label="Inbox agent">${nav.map(([k, l, d]) => `<button type="button" data-go="${k}">${icon(d)}<span>${l}</span>${k === 'inbox' ? '<b class="ia-cnt">5</b>' : ''}</button>`).join('')}
+          <div class="ia-stats" aria-label="Today"><p><span>Waiting</span><b class="ia-s-wait">5</b></p><p><span>Sent after approval</span><b class="ia-s-sent">0</b></p><p><span>With a person</span><b class="ia-s-person">0</b></p><p class="zero"><span>Sent without approval</span><b>0</b></p></div></nav>
+        <div class="ia-main">
+
+        <section class="ax-scr" data-s="inbox" aria-label="Inbox">
+          <div class="ia-h"><div><small>Support inbox · sample day</small><h4>Inbox</h4></div><button class="ia-btn pri" type="button" data-go="draft">Open the draft view →</button></div>
+          <div class="ia-list"></div>
+        </section>
+
+        <section class="ax-scr" data-s="draft" aria-label="Draft and approve">
+          <div class="ia-h"><div><small class="ia-pos">Message 1 of 5</small><h4>Draft and approve</h4></div><button class="ia-btn" type="button" data-go="inbox">← Inbox</button></div>
+          <div class="ia-2"><div class="ia-card ia-msg"></div>
+            <div class="ia-card"><h5>Draft reply</h5>
+              <div class="ia-empty"><p></p><button class="ia-btn pri" type="button" data-act="draft" data-k="draft">Draft a reply</button></div>
+              <textarea class="ia-text" aria-label="Draft reply" readonly hidden></textarea>
+              <div class="ia-checks" aria-label="Rule checks"></div><div class="ia-acts"></div></div></div>
+        </section>
+
+        <section class="ax-scr" data-s="rules" aria-label="Rules">
+          <div class="ia-h"><div><small>Guard rails</small><h4>Rules the agent cannot break</h4></div></div>
+          <div class="ia-rules">${IA_RULES.map(([k, a, b, lock]) => `<div class="ia-rule"><p>${a}</p><small>${b}</small>${lock ? '<span class="ia-lock">Always on</span>' : `<button type="button" class="ia-sw" data-rule="${k}" data-k="r${k}" data-label="${a}" aria-pressed="true" aria-label="${a}"></button>`}</div>`).join('')}</div>
+          <p class="ia-foot">Rules are checked after every draft and again before anything is sent.</p>
+        </section>
+
+        <section class="ax-scr" data-s="log" aria-label="Audit log">
+          <div class="ia-h"><div><small>Who did what, and when</small><h4>Audit log</h4></div></div>
+          <div class="ia-tiles"><div class="ia-card"><h5>Received</h5><b>5</b></div><div class="ia-card"><h5>Drafted</h5><b class="ia-t-draft">0</b></div><div class="ia-card"><h5>Approved</h5><b class="ia-t-sent">0</b></div><div class="ia-card"><h5>With a person</h5><b class="ia-t-person">0</b></div><div class="ia-card zero"><h5>Sent without approval</h5><b>0</b></div></div>
+          <ol class="ia-log"></ol>
+        </section>
+
+        </div></div></div>`;
+    },
+    init(app, api) {
+      const S = { cur: 0, st: IA_MSGS.map(() => 'new'), text: {}, edited: {}, lang: {}, drafts: 0, editing: false, rules: { limit: true, dates: true, lang: true }, log: [], t: 9 * 60 + 40, busy: false };
+      const TAG = { new: ['Waiting', ''], drafted: ['Draft ready', 'warn'], sent: ['Sent · approved', 'ok'], person: ['With a person', 'info'], spam: ['Spam · no reply', 'off'], rejected: ['Draft rejected', 'off'] };
+      const DONE = { sent: 'Approved by a person and sent (simulated).', person: 'Handed to a person. The agent sent nothing.', spam: 'Marked as spam by a person. No reply sent.' };
+      const ta = $('.ia-text', app);
+      const log = (who, txt) => { S.t += 1; S.log.push([String(Math.floor(S.t / 60)).padStart(2, '0') + ':' + String(S.t % 60).padStart(2, '0'), who, txt]); };
+      const blocked = (m) => S.rules.limit && m.amount > 50;
+      const open = (i) => S.st[i] === 'new' || S.st[i] === 'drafted' || S.st[i] === 'rejected';
+      IA_MSGS.forEach((m) => log('System', `Message received from ${m.from}: “${m.sub}”`));
+      const draw = () => {
+        const had = app.contains(document.activeElement), keep = had ? document.activeElement.dataset.k : '';
+        const n = (k) => S.st.filter((s) => s === k).length, waiting = S.st.filter((s, i) => open(i)).length;
+        $('.ia-list', app).innerHTML = IA_MSGS.map((m, i) => `<button type="button" class="ia-row" data-m="${i}" data-k="m${i}"><b>${m.from}</b><span>${m.sub}</span><small>${m.body}</small><em class="ia-tag">${m.intent}</em><em class="ia-tag ${TAG[S.st[i]][1]}">${TAG[S.st[i]][0]}</em></button>`).join('');
+        const cnt = $('.ia-cnt', app); cnt.textContent = waiting; cnt.hidden = !waiting;
+        $('.ia-s-wait', app).textContent = waiting; $('.ia-s-sent', app).textContent = n('sent'); $('.ia-s-person', app).textContent = n('person');
+        $('.ia-t-draft', app).textContent = S.drafts; $('.ia-t-sent', app).textContent = n('sent'); $('.ia-t-person', app).textContent = n('person');
+        const i = S.cur, m = IA_MSGS[i], st = S.st[i], fresh = st === 'new' || st === 'rejected';
+        $('.ia-pos', app).textContent = `Message ${i + 1} of ${IA_MSGS.length}`;
+        $('.ia-msg', app).innerHTML = `<h5>From ${m.from}</h5><p class="ia-sub">${m.sub}</p><p class="ia-quote">${m.body}</p><h5>The agent read it as</h5><p class="ia-read"><em class="ia-tag info">${m.intent}</em><em class="ia-tag">${m.conf}% sure</em>${m.lang ? `<em class="ia-tag">${m.lang}</em>` : ''}</p><h5>What it looked at</h5><div class="ia-used">${m.used.map((u) => `<span>${u}</span>`).join('')}</div>`;
+        const showTa = S.text[i] != null && !fresh;
+        ta.hidden = !showTa; if (showTa && !S.busy && !S.editing) ta.value = S.text[i]; ta.readOnly = !S.editing;
+        const empty = $('.ia-empty', app); empty.hidden = !fresh || S.busy;
+        $('p', empty).textContent = st === 'rejected' ? 'Draft rejected. Nothing was sent.' : 'No draft yet. The agent writes one only when asked.';
+        $('[data-act="draft"]', app).textContent = st === 'rejected' ? 'Draft again' : 'Draft a reply';
+        $('.ia-checks', app).innerHTML = fresh || m.spam ? '' : [
+          ['Approval', 'Waits for a person', ''],
+          ['Refund limit', m.amount ? (S.rules.limit ? (blocked(m) ? `Blocked: $${m.amount} is above $50` : 'Within the limit') : 'Rule is off') : 'No refund in this reply', blocked(m) ? 'block' : ''],
+          ['Delivery dates', S.rules.dates ? 'No date promised' : 'Rule is off', ''],
+          ['Language', m.lang ? (S.lang[i] === 'en' ? 'English · rule was off' : m.lang) : 'English', ''],
+        ].map(([a, b, c]) => `<p class="${c}"><span>${a}</span><b>${b}</b></p>`).join('');
+        let acts = '';
+        if (S.busy) acts = '<p class="ia-note">The agent is working…</p>';
+        else if (st === 'drafted' && m.spam) acts = '<p class="ia-note off">The agent suggests no reply: this looks like spam.</p><button class="ia-btn pri" type="button" data-act="spam" data-k="ok">Confirm spam</button><button class="ia-btn" type="button" data-act="escalate" data-k="esc">Send to a person</button>';
+        else if (st === 'drafted') acts = `${blocked(m) ? '<p class="ia-note bad">A rule blocks sending this reply. A person must take it.</p>' : ''}<button class="ia-btn pri" type="button" data-act="approve" data-k="ok"${blocked(m) ? ' disabled' : ''}>Approve and send</button><button class="ia-btn" type="button" data-act="edit" data-k="edit" aria-pressed="${S.editing}">${S.editing ? 'Done editing' : 'Edit'}</button><button class="ia-btn" type="button" data-act="escalate" data-k="esc">Send to a person</button><button class="ia-btn" type="button" data-act="reject" data-k="rej">Reject draft</button>`;
+        else if (!fresh) acts = `<p class="ia-note ${TAG[st][1]}">${DONE[st]}</p>${waiting ? '<button class="ia-btn pri" type="button" data-act="next" data-k="next">Next waiting message →</button>' : '<button class="ia-btn pri" type="button" data-go="log" data-k="next">Open the audit log →</button>'}`;
+        $('.ia-acts', app).innerHTML = acts;
+        $$('[data-rule]', app).forEach((b) => b.setAttribute('aria-pressed', String(S.rules[b.dataset.rule])));
+        $('.ia-log', app).innerHTML = S.log.slice().reverse().map(([t, w, x]) => `<li><time>${t}</time><em class="ia-tag ${{ Agent: 'info', Person: 'ok', Rule: 'bad' }[w] || ''}">${w}</em><span>${x}</span></li>`).join('');
+        if (had && !app.contains(document.activeElement)) { const e = (keep && $(`[data-k="${keep}"]:not(:disabled)`, app)) || $('.ax-scr.on .ia-acts button:not(:disabled), .ax-scr.on .ia-empty:not([hidden]) button', app); if (e) e.focus({ preventScroll: true }); }
+      };
+      app.addEventListener('click', async (e) => {
+        const t = e.target;
+        const row = t.closest('[data-m]'); if (row) { if (S.busy) return; S.cur = +row.dataset.m; S.editing = false; draw(); api.go('draft'); const f = $('.ia-empty:not([hidden]) button, .ia-acts button:not(:disabled)', app); if (f) f.focus({ preventScroll: true }); return; }
+        const r = t.closest('[data-rule]'); if (r) { const k = r.dataset.rule; S.rules[k] = !S.rules[k]; log('Person', `Rule turned ${S.rules[k] ? 'on' : 'off'}: ${r.dataset.label}`); draw(); api.say(`Rule turned ${S.rules[k] ? 'on' : 'off'}.`); return; }
+        const a = t.closest('[data-act]'); if (!a || S.busy) return;
+        const act = a.dataset.act, i = S.cur, m = IA_MSGS[i];
+        if (act === 'draft') {
+          S.busy = true; log('Agent', `Read the message from ${m.from}: ${m.intent.toLowerCase()}, ${m.conf}% sure`);
+          if (m.spam) { draw(); await wait(500); S.st[i] = 'drafted'; log('Agent', 'Wrote no reply. Suggested: mark as spam.'); }
+          else {
+            const en = !!m.lang && !S.rules.lang, full = en ? m.draftEn : m.draft; S.lang[i] = en ? 'en' : ''; S.text[i] = full; S.st[i] = 'drafted'; S.drafts += 1; draw();
+            if (reduced) ta.value = full; else { ta.value = ''; for (let k = 0; k < full.length; k += 5) { ta.value = full.slice(0, k + 5); await wait(16); } }
+            log('Agent', `Wrote a draft from ${m.used.length} sources${en ? ' (in English: the language rule is off)' : m.lang ? ` (in ${m.lang})` : ''}`);
+            if (blocked(m)) log('Rule', `Blocked sending: a refund of $${m.amount} is above $50`);
+          }
+          S.busy = false; draw(); api.say(m.spam ? 'The agent suggests no reply: spam.' : blocked(m) ? 'Draft ready, but a rule blocks sending it.' : 'Draft ready for a person to check.');
+        } else if (act === 'approve') {
+          if (blocked(m)) return;
+          if (S.editing) { S.editing = false; if (ta.value !== S.text[i]) { S.text[i] = ta.value; S.edited[i] = true; } }
+          S.st[i] = 'sent'; log('Person', S.edited[i] ? 'Edited the draft, then approved it' : 'Approved the draft as written'); log('System', `Reply sent to ${m.from} (simulated)`); draw(); api.say('Approved and sent. Simulated: nothing left this page.');
+        } else if (act === 'edit') {
+          if (S.editing && ta.value !== S.text[i]) { S.text[i] = ta.value; S.edited[i] = true; log('Person', 'Edited the draft'); }
+          S.editing = !S.editing; draw(); if (S.editing) ta.focus({ preventScroll: true });
+        } else if (act === 'escalate') { S.editing = false; S.st[i] = 'person'; log('Person', `Took the message from ${m.from}. The agent sent nothing.`); draw(); api.say('Sent to a person.');
+        } else if (act === 'reject') { S.editing = false; S.st[i] = 'rejected'; delete S.text[i]; delete S.edited[i]; log('Person', 'Rejected the draft. Nothing sent.'); draw(); api.say('Draft rejected. Nothing sent.');
+        } else if (act === 'spam') { S.st[i] = 'spam'; log('Person', 'Confirmed spam. No reply sent.'); draw(); api.say('Marked as spam.');
+        } else if (act === 'next') { const k = S.st.findIndex((s, j) => open(j)); if (k >= 0) { S.cur = k; draw(); } }
+      });
+      draw();
+    },
+  };
+
+  /* =================================================================
+     06 · STOREFRONT (a concept build by the studio, not client work)
+     ================================================================= */
+  const SF_ITEMS = [
+    { id: 'sencha', name: 'Morning Sencha', kind: 'Green', price: 1400, note: 'Grassy and bright, a little sweet. Brew cooler than black tea.', c: ['#DCEBC5', '#5E8C3A'], stock: 12 },
+    { id: 'assam', name: 'Malty Assam', kind: 'Black', price: 1200, note: 'Strong and round. Takes milk well.', c: ['#F0DCC0', '#8A4B22'], stock: 30 },
+    { id: 'earl', name: 'Bergamot Earl Grey', kind: 'Black', price: 1300, note: 'Black tea with citrus peel. Good in the afternoon.', c: ['#E2DDF0', '#5B4B8A'], stock: 3 },
+    { id: 'mint', name: 'Garden Mint', kind: 'Herbal', price: 1000, note: 'Caffeine free. Cool and clean.', c: ['#D3EFE3', '#2F7D62'], stock: 18 },
+  ];
+  const SF_STEPS = [['Paid', 'Test payment approved'], ['Packed', 'Picked and boxed'], ['Shipped', 'Handed to the carrier'], ['Delivered', 'Signed for']];
+  const usd = (c) => '$' + (c / 100).toFixed(2);
+  const SF = {
+    key: 'sf', ep: '06', name: 'Storefront', device: 'phone', status: 'Concept build',
+    lede: 'A small online shop from product page to delivered order: stock checks, a basket with a shipping rule, a test-mode checkout that can fail safely, and order tracking.',
+    fine: 'A concept build by the studio, not client work. The shop, products, address and order are fictional. No payment provider is connected and nothing is charged.',
+    screens: [
+      ['shop', 'Shop', 'Four products, filter by kind.', 'Filter the teas, add one straight to the basket, or open its product page.'],
+      ['product', 'Product page', 'Size, quantity, stock check.', 'Pick a size and a quantity. The page will not let you take more than the stock that is left.'],
+      ['basket', 'Basket', 'Totals and a shipping rule.', 'Change quantities and watch the totals. Shipping becomes free at $40.'],
+      ['checkout', 'Checkout', 'Test mode: approve or decline.', 'Pay with the test card that approves or the one that declines. A declined payment charges nothing and keeps the basket.'],
+      ['order', 'Order tracking', 'Paid, packed, shipped, delivered.', 'After a test payment the order appears here. Move it through its four steps.'],
+    ],
+    html() {
+      const tin = (p, cls) => `<i class="sf-tin${cls ? ' ' + cls : ''}" style="--a:${p.c[0]};--b:${p.c[1]}" aria-hidden="true"><em>${p.kind}</em></i>`;
+      const card = (p) => `<article class="sf-card" data-kind="${p.kind}"><button type="button" class="sf-open" data-p="${p.id}" aria-label="Open ${p.name}">${tin(p)}</button><h5>${p.name}</h5><p>${p.kind} · 50 g</p><div class="sf-row"><b>${usd(p.price)}</b><button type="button" class="sf-add" data-add="${p.id}" data-k="a${p.id}" aria-label="Add ${p.name} to the basket">Add</button></div></article>`;
+      const tab = (k, l, d, extra) => `<button type="button" data-go="${k}">${icon(d)}<span>${l}</span>${extra || ''}</button>`;
+      return `<div class="ax ax-sf">${SB()}
+        <header class="sf-top"><b>Sample Tea Co.</b><span>Concept build</span></header>
+        <section class="ax-scr" data-s="shop" aria-label="Shop">
+          <div class="sf-chips" role="group" aria-label="Filter by kind">${['All', 'Green', 'Black', 'Herbal'].map((k, i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${k}</button>`).join('')}</div>
+          <div class="sf-grid">${SF_ITEMS.map(card).join('')}</div>
+          <p class="sf-ship">Free shipping on orders of $40 or more.</p>
+        </section>
+        <section class="ax-scr" data-s="product" aria-label="Product page"><div class="sf-pd"></div></section>
+        <section class="ax-scr" data-s="basket" aria-label="Basket"><h4>Basket</h4><div class="sf-bk"></div></section>
+        <section class="ax-scr" data-s="checkout" aria-label="Checkout"><h4>Checkout</h4><div class="sf-co"></div></section>
+        <section class="ax-scr" data-s="order" aria-label="Order tracking"><h4>Your order</h4><div class="sf-od"></div></section>
+        <p class="sf-toast" aria-hidden="true"></p>
+        <nav class="sf-tabs" aria-label="Storefront">${tab('shop', 'Shop', '<path d="M4 10l8-6 8 6v10H4z"/><path d="M10 20v-6h4v6"/>')}${tab('basket', 'Basket', '<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 016 0v2"/>', '<b class="sf-badge" hidden>0</b>')}${tab('order', 'Order', '<path d="M3 8l9-4 9 4v8l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v8"/>')}</nav>${HOME}</div>`;
+    },
+    init(app, api) {
+      const S = { cur: 'sencha', size: 50, qty: 1, cart: [], sold: {}, pay: 'ok', payErr: '', order: null, no: 2047, busy: false, tt: 0 };
+      const by = (id) => SF_ITEMS.find((p) => p.id === id);
+      const unit = (p, size) => (size === 100 ? Math.round(p.price * 1.8) : p.price);
+      const inCart = (id) => S.cart.reduce((n, l) => n + (l.id === id ? l.qty : 0), 0);
+      const left = (p) => p.stock - (S.sold[p.id] || 0) - inCart(p.id);
+      const sub = () => S.cart.reduce((n, l) => n + unit(by(l.id), l.size) * l.qty, 0);
+      const ship = () => (!S.cart.length || sub() >= 4000 ? 0 : 500);
+      const count = () => S.cart.reduce((n, l) => n + l.qty, 0);
+      const tin = (p, cls) => `<i class="sf-tin ${cls}" style="--a:${p.c[0]};--b:${p.c[1]}" aria-hidden="true"><em>${p.kind}</em></i>`;
+      const toast = (t) => { const el = $('.sf-toast', app); el.textContent = t; el.classList.add('on'); clearTimeout(S.tt); S.tt = setTimeout(() => el.classList.remove('on'), 1800); api.say(t); };
+      const add = (id, size, qty) => { const p = by(id); if (left(p) < qty) { toast(left(p) > 0 ? `Only ${left(p)} more ${p.name} in stock.` : `No more ${p.name} in stock.`); return false; } const l = S.cart.find((x) => x.id === id && x.size === size); if (l) l.qty += qty; else S.cart.push({ id, size, qty }); toast(`${qty} × ${p.name} added to the basket.`); return true; };
+      const empty = (t, to, l) => `<div class="sf-empty"><p>${t}</p><button type="button" class="sf-btn ghost" data-go="${to}">${l}</button></div>`;
+      const totals = () => `<dl class="sf-tot"><dt>Subtotal</dt><dd>${usd(sub())}</dd><dt>Shipping</dt><dd>${ship() ? usd(ship()) : 'Free'}</dd><dt class="t">Total</dt><dd class="t">${usd(sub() + ship())}</dd></dl>`;
+      const draw = () => {
+        const had = app.contains(document.activeElement), keep = had ? document.activeElement.dataset.k : '';
+        const p = by(S.cur), lf = left(p); S.qty = Math.max(1, Math.min(S.qty, Math.max(lf, 1)));
+        $('.sf-pd', app).innerHTML = `<button type="button" class="sf-back" data-go="shop" data-k="back">‹ All teas</button>${tin(p, 'big')}<h4>${p.name}</h4><p class="sf-note">${p.note}</p><p class="sf-stock${lf <= 3 ? ' low' : ''}">${lf > 3 ? 'In stock' : lf > 0 ? `Only ${lf} left` : 'None left to add'}</p>
+          <div class="sf-opt"><span>Size</span><div class="sf-pills" role="group" aria-label="Size">${[50, 100].map((s) => `<button type="button" data-size="${s}" data-k="s${s}" aria-pressed="${S.size === s}">${s} g</button>`).join('')}</div></div>
+          <div class="sf-opt"><span>Quantity</span><div class="sf-step"><button type="button" data-q="-1" data-k="q-" aria-label="Fewer"${S.qty <= 1 ? ' disabled' : ''}>−</button><b>${S.qty}</b><button type="button" data-q="1" data-k="q+" aria-label="More"${S.qty >= lf ? ' disabled' : ''}>+</button></div></div>
+          <button type="button" class="sf-btn" data-act="addp" data-k="addp"${lf < 1 ? ' disabled' : ''}>Add to basket · ${usd(unit(p, S.size) * S.qty)}</button>`;
+        $('.sf-bk', app).innerHTML = S.cart.length ? S.cart.map((l, i) => { const q = by(l.id); return `<div class="sf-line">${tin(q, 'sm')}<div><b>${q.name}</b><small>${l.size} g · ${usd(unit(q, l.size))}</small></div><div class="sf-step sm"><button type="button" data-line="${i}" data-d="-1" data-k="l${i}-" aria-label="Fewer ${q.name}">−</button><b>${l.qty}</b><button type="button" data-line="${i}" data-d="1" data-k="l${i}+" aria-label="More ${q.name}"${left(q) < 1 ? ' disabled' : ''}>+</button></div><strong>${usd(unit(q, l.size) * l.qty)}</strong></div>`; }).join('') + totals() + (ship() ? `<p class="sf-hint">Add ${usd(4000 - sub())} more for free shipping.</p>` : '<p class="sf-hint ok">Free shipping applied.</p>') + `<button type="button" class="sf-btn" data-go="checkout" data-k="co">Checkout · ${usd(sub() + ship())}</button>` : empty('Your basket is empty.', 'shop', 'Browse the teas');
+        $('.sf-co', app).innerHTML = S.cart.length ? `<p class="sf-banner">Test mode · no payment provider is connected</p>
+          <div class="sf-box"><h5>Deliver to</h5><p>Sample Customer<br>12 Example Street, Sampletown</p></div>
+          <div class="sf-box"><h5>Pay with</h5><div class="sf-pay" role="radiogroup" aria-label="Test card">${[['ok', 'Test card ending 4242', 'Approves'], ['no', 'Test card ending 0002', 'Declines']].map(([k, a, b]) => `<button type="button" role="radio" aria-checked="${S.pay === k}" data-pay="${k}" data-k="p${k}"><i></i><span>${a}</span><small>${b}</small></button>`).join('')}</div></div>
+          ${totals()}<p class="sf-msg" role="alert"${S.payErr ? '' : ' hidden'}>${S.payErr}</p>
+          <button type="button" class="sf-btn" data-act="pay" data-k="pay"${S.busy ? ' disabled' : ''}>${S.busy ? 'Processing…' : `Pay ${usd(sub() + ship())} (test)`}</button>` : empty(S.order ? 'Paid. Nothing else to pay for.' : 'Nothing to pay for yet.', S.order ? 'order' : 'shop', S.order ? 'See the order' : 'Browse the teas');
+        const o = S.order;
+        $('.sf-od', app).innerHTML = o ? `<div class="sf-box"><h5>Order ${o.no}</h5><p>${o.lines.join('<br>')}</p><p><b>${usd(o.total)}</b> paid (test)</p><small>Receipt email queued (simulated).</small></div>
+          <ol class="sf-track">${SF_STEPS.map((s, i) => `<li class="${i < o.step ? 'done' : i === o.step ? 'now' : ''}"><i></i><b>${s[0]}</b><small>${s[1]}</small></li>`).join('')}</ol>
+          <button type="button" class="sf-btn ghost" data-act="adv" data-k="adv"${o.step >= 3 ? ' disabled' : ''}>${o.step >= 3 ? 'Delivered' : 'Move to the next step (demo)'}</button>` : empty('No order yet. Pay with the test card to create one.', 'shop', 'Browse the teas');
+        const bd = $('.sf-badge', app); bd.textContent = count(); bd.hidden = !count();
+        if (had && !app.contains(document.activeElement)) { const e = (keep && $(`[data-k="${keep}"]:not(:disabled)`, app)) || $('.ax-scr.on button:not(:disabled)', app); if (e) e.focus({ preventScroll: true }); }
+      };
+      app.addEventListener('click', async (e) => {
+        const t = e.target; let b;
+        if ((b = t.closest('[data-f]'))) { $$('[data-f]', app).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); $$('.sf-card', app).forEach((c) => { c.hidden = b.dataset.f !== 'All' && c.dataset.kind !== b.dataset.f; }); return; }
+        if ((b = t.closest('[data-add]'))) { add(b.dataset.add, 50, 1); draw(); return; }
+        if ((b = t.closest('[data-p]'))) { S.cur = b.dataset.p; S.size = 50; S.qty = 1; draw(); api.go('product'); const f = $('.sf-back', app); if (f) f.focus({ preventScroll: true }); return; }
+        if ((b = t.closest('[data-size]'))) { S.size = +b.dataset.size; draw(); return; }
+        if ((b = t.closest('[data-q]'))) { S.qty += +b.dataset.q; draw(); return; }
+        if ((b = t.closest('[data-line]'))) { const k = +b.dataset.line, l = S.cart[k], d = +b.dataset.d; if (!l || (d > 0 && left(by(l.id)) < 1)) return; l.qty += d; if (l.qty < 1) S.cart.splice(k, 1); draw(); return; }
+        if ((b = t.closest('[data-pay]'))) { S.pay = b.dataset.pay; S.payErr = ''; draw(); return; }
+        b = t.closest('[data-act]'); if (!b || S.busy) return;
+        const act = b.dataset.act;
+        if (act === 'addp') { if (add(S.cur, S.size, S.qty)) S.qty = 1; draw(); }
+        else if (act === 'pay') {
+          if (!S.cart.length) return; S.busy = true; S.payErr = ''; draw(); await wait(900); S.busy = false;
+          if (S.pay === 'no') { S.payErr = 'Card declined (test). Nothing was charged and your basket is kept.'; draw(); api.say('Payment declined. Nothing was charged.'); return; }
+          S.no += 1; S.order = { no: S.no, total: sub() + ship(), step: 0, lines: S.cart.map((l) => `${l.qty} × ${by(l.id).name}, ${l.size} g`) };
+          S.cart.forEach((l) => { S.sold[l.id] = (S.sold[l.id] || 0) + l.qty; }); S.cart = []; draw(); api.go('order'); toast(`Order ${S.no} paid (test).`);
+        } else if (act === 'adv') { if (S.order && S.order.step < 3) { S.order.step += 1; draw(); api.say(`Order ${S.order.no}: ${SF_STEPS[S.order.step][0].toLowerCase()}.`); } }
+      });
+      draw();
+    },
+  };
+
+  const PRODUCTS = { sd: SD, sh: SH, mz: MZ, tk: TK, ia: IA, sf: SF };
+  const ORDER = ['sd', 'sh', 'mz', 'tk', 'ia', 'sf'];
 
   /* =================================================================
      Controller: dialog, device, screen navigation, sizing, a11y
@@ -762,8 +872,7 @@
   function go(i, quiet) {
     idx = Math.max(0, Math.min(P.screens.length - 1, i)); const [id, name, , now] = P.screens[idx];
     $$('.ax-scr', appEl).forEach((s) => s.classList.toggle('on', s.dataset.s === id));
-    $$('[data-go]', appEl).forEach((b) => { if (b.closest('.sh-tabs, .mz-tabs, .sd-side, .tk-side')) { if (b.dataset.go === id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); } });
-    $$('.sc-roles button', appEl).forEach(() => {});
+    $$('[data-go]', appEl).forEach((b) => { if (b.closest('.sh-tabs, .mz-tabs, .sd-side, .tk-side, .ia-side, .sf-tabs')) { if (b.dataset.go === id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); } });
     $$('.sx-list button', dlg).forEach((b, k) => { if (k === idx) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     const cur = $(`.sx-list button[data-i="${idx}"]`, dlg); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     $('.sx-nowh', dlg).textContent = `On screen ${String(idx + 1).padStart(2, '0')} · ${name}`; $('.sx-nowp', dlg).textContent = now;
