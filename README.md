@@ -1,6 +1,6 @@
 # ankushy961-lang.github.io
 
-Portfolio of Ankush Yadav. Four shipped products (one a client project) and two concept builds, each with a demo you can run.
+Portfolio of Ankush Yadav. Four shipped products (two of them client projects) and two concept builds, each with a demo you can run.
 
 Live: https://ankushy961-lang.github.io/
 
