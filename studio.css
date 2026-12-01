@@ -970,3 +970,15 @@ dialog.sx .sx-ep { display: none; }
 .foot .legal { text-align: center; }
 @media (min-width: 860px) { .foot .in { grid-template-columns: minmax(0, 1fr); } .foot .foot-links { grid-template-columns: repeat(8, 44px); } }
 .foot { padding-bottom: 36px; }
+
+/* v21 (2 Dec 2026): proof first, honest labels, a few small fixes. Same tokens, nothing new to load. */
+:root { --mute: #6A716B; } /* 4.5:1 on the page colour, so small grey text passes AA */
+.nw { white-space: nowrap; }
+.hero .avail { display: inline-flex; align-items: center; gap: 10px; margin-top: -6px; font-size: 14.5px; color: var(--fg-3); animation: fadeUp .8s var(--ease) both; }
+.hero .avail i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #15803D; box-shadow: 0 0 0 4px rgba(21, 128, 61, .14); }
+.tile .k .cl { display: table; margin-bottom: 10px; padding: 4px 9px 3px; border-radius: 999px; background: rgba(147, 175, 255, .16); color: #DCE4FF; font-weight: 600; letter-spacing: .14em; }
+.cta-band .cta-mail { font-size: 15.5px; color: #C9D2FF; }
+.cta-band .cta-mail a { display: inline-block; padding: 10px 2px; color: #F6F3EC; text-decoration: underline; text-decoration-color: rgba(246, 243, 236, .4); text-underline-offset: 4px; overflow-wrap: anywhere; }
+.cta-band .cta-mail a:hover { text-decoration-color: currentColor; }
+@media (max-width: 599px) { .wb .wb-grid > .wb-card { aspect-ratio: 5 / 4; } }
+@media (prefers-reduced-motion: reduce) { .hero .avail { animation: none; } }

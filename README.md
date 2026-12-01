@@ -1,12 +1,14 @@
 # ankushy961-lang.github.io
 
-Portfolio of Ankush Yadav. Five shipped apps, each running as a live demo inside the page.
+Portfolio of Ankush Yadav. Four shipped products (one a client project) and two concept builds, each with a demo you can run.
 
 Live: https://ankushy961-lang.github.io/
 
 ## What is here
 
-- `index.html`, `styles.css`, `app.js`: the site. Static, no build step. Three.js r128 is loaded from cdnjs for the background field.
+- `index.html`, `studio.html`, `studio.css`, `studio.js`: the site. Static, no build step.
+- `showcase.css`, `showcase.js`, `devices.css`, `shots/`: the in-page product demos.
+- `case-studies/`, `solutions/`: one page per product and per service.
 - `blog/`: writing, plain static HTML sharing the site's tokens.
 - `favicon.svg`, `apple-touch-icon.png`, `og.png`: icons and the social card.
 - `robots.txt`, `sitemap.xml`, `llms.txt`: search and answer-engine files.

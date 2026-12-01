@@ -1,6 +1,6 @@
 # Ankush Yadav
 
-> AI and software development studio in India, run by Ankush Yadav, an AI product developer with 2+ years of experience. Turns ideas into digital products: websites, web applications, mobile applications, SaaS products, e-commerce, AI agents, AI automation, custom software, business platforms and API integrations, from idea to launch and handover. Four products delivered to clients and two concept builds, each with a demo you can run on this site (mockups run on sample data only).
+> AI and software development studio in India, run by Ankush Yadav, an AI product developer with 2+ years of experience. Turns ideas into digital products: websites, web applications, mobile applications, SaaS products, e-commerce, AI agents, AI automation, custom software, business platforms and API integrations, from idea to launch and handover. Four shipped products, including a client project, and two concept builds, each with a demo you can run on this site (mockups run on sample data only).
 
 ## What he builds
 - Android apps: Kotlin, Jetpack Compose, AGSL shaders, accessibility and foreground services, Capacitor, React Native / Expo.
@@ -8,9 +8,9 @@
 - AI products: voice assistants, LLM orchestration with Claude and Gemini, on-device models, long-term memory.
 
 ## Products (status as shown on the site)
-- Strikedeck (delivered to client; trades live for the client behind a safety gate; not investment advice; no performance claims): options trading desk for Indian markets. Live broker ticks, engine consensus, safety gate, paper-to-live promotion. React, Express 5, Socket.IO, PostgreSQL, Flutter clients. 1,871 source files, 763 test files.
-- Mikazuki (delivered to client): a voice operating system for one person on Android. Wake word, cloud and on-device brains, vector memory, on-phone execution. Kotlin, Compose, Bun, Hono, sqlite-vec.
-- Sri Hari Docs (delivered to client): truck paperwork for an agri-trading company. Photograph, extract, match the right truck, complete paper trail. React, Capacitor, Firebase. Hindi and English.
+- Strikedeck (shipped; trades live behind a safety gate; not investment advice; no performance claims): options trading desk for Indian markets. Live broker ticks, engine consensus, safety gate, paper-to-live promotion. React, Express 5, Socket.IO, PostgreSQL, Flutter clients. 1,871 source files, 763 test files.
+- Mikazuki (shipped): a voice operating system for one person on Android. Wake word, cloud and on-device brains, vector memory, on-phone execution. Kotlin, Compose, Bun, Hono, sqlite-vec.
+- Sri Hari Docs (client project, delivered May 2026): truck paperwork for an agri-trading company. Photograph, extract, match the right truck, complete paper trail. React, Capacitor, Firebase. Hindi and English.
 - Inbox agent (concept build by the studio, not client work): a support inbox where an AI agent drafts each reply and a person approves it; rules block risky replies; every step is logged.
 - Storefront (concept build by the studio, not client work): a small online shop with stock checks, a basket, a test-mode checkout that fails safely, and order tracking.
 - Business toolkit (delivered to client; name withheld): zero-budget programme with research, two-checker fact-checking, a repository validator with 14 tests, and an owner approval gate before any build phase.
