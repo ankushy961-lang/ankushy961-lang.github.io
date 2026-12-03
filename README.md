@@ -23,6 +23,15 @@ python -m http.server 8765
 
 Then open http://localhost:8765/
 
+## Adding a day's concept mockups
+
+The "Concept mockups" section in `index.html` (id `mockups`) lists the daily concept reels, newest first.
+
+1. Make a 360x640 WebP poster for each reel and save it as `shots/mk-<slug>.webp` (the reel's cover, or a frame with the app on screen).
+2. In `index.html`, find the comment `MOCKUPS: newest first` and paste one `<li class="mk-i">` per reel right under it, copying an existing card. Change the YouTube link, the poster file, the name, the one-line description, and the `<time>` date.
+3. Keep the label "Concept mockup · sample data" on every card. These are never client work.
+4. Commit and push to `main`. GitHub Pages publishes in a minute or two.
+
 ## Notes
 
 - Dark theme first, light theme designed to the same standard. The toggle in the dock remembers your choice.
