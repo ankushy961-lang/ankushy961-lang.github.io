@@ -984,7 +984,7 @@ dialog.sx .sx-ep { display: none; }
 @media (prefers-reduced-motion: reduce) { .hero .avail { animation: none; } }
 
 /* ---------- concept mockups: daily reels on sample data, newest first (3 Dec 2026) ---------- */
-.mk { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: clamp(196px, 21vw, 240px); gap: 18px; margin: 44px calc(-1 * var(--gut)) 0; padding: 4px var(--gut) 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gut); overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.mk { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: clamp(196px, 21vw, 240px); gap: 18px; margin: 44px calc(50% - 50vw) 0; padding: 4px calc(50vw - 50%) 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 calc(50vw - 50%); overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
 .mk-i { scroll-snap-align: start; }
 .mk-a { display: flex; flex-direction: column; gap: 6px; height: 100%; color: inherit; text-decoration: none; border-radius: var(--r-s); }
 .mk-v { position: relative; display: block; aspect-ratio: 9 / 16; margin-bottom: 10px; overflow: hidden; border-radius: var(--r-s); background: #0A0E0C; border: 1px solid var(--line); box-shadow: 0 24px 40px -30px rgba(14, 21, 18, .5); }
