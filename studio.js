@@ -272,3 +272,12 @@ if (window.top !== window.self) { try { window.top.location = window.location; }
     setTimeout(() => els.forEach((el) => { io.unobserve(el); el.classList.add('in'); }), 2500);
   }
 })();
+
+// Concept mockup cards scheduled ahead: show each card once its YouTube Short goes public.
+(() => {
+  const now = Date.now();
+  document.querySelectorAll('.mk-i[data-live]').forEach((li) => {
+    const t = Date.parse(li.dataset.live);
+    if (!Number.isNaN(t) && now >= t) li.hidden = false;
+  });
+})();

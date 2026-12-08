@@ -1005,3 +1005,5 @@ dialog.sx .sx-ep { display: none; }
 .mk-note { margin-top: 14px; font-size: 14.5px; color: var(--fg-3); }
 .mk-note a { color: var(--fg-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .mk-v img, .mk-v::after { transition: none; } }
+
+.mk-i[hidden] { display: none; }
