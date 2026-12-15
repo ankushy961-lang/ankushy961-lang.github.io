@@ -333,3 +333,15 @@
 :root:root .show .tile.cw .cl { border-color: rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .12); color: #fff; }
 :root:root .show .tile.cw .acts { border-top-color: rgba(255, 255, 255, .16); }
 .cw-k.k1 { background: radial-gradient(70% 90% at 92% 0, #FF4F1F, transparent 60%), radial-gradient(50% 60% at 10% 100%, #8A2A08, transparent 70%), #0F0E0D; }
+
+/* 10. Neon: orange light on the dark cards, buttons and headline accents */
+:root { --neon: #FF5A1F; --neon-hi: #FF8A4C; }
+:root .grad, :root .sec h2 span, :root .show h2 span, :root .so-t { text-shadow: 0 0 16px rgba(255, 90, 31, .34), 0 0 44px rgba(255, 90, 31, .2); }
+:root:root .show .tile.cw::before { border-color: rgba(255, 122, 66, .75); box-shadow: 0 0 0 1px rgba(255, 90, 31, .55), 0 0 22px rgba(255, 90, 31, .5), 0 0 60px rgba(255, 90, 31, .26), 0 30px 50px -28px rgba(40, 14, 4, .7); transition: box-shadow .3s ease; }
+:root:root .show .tile.cw:hover::before, :root:root .show .tile.cw.mid::before { box-shadow: 0 0 0 1px rgba(255, 138, 76, .9), 0 0 30px rgba(255, 90, 31, .7), 0 0 84px rgba(255, 90, 31, .4), 0 30px 50px -28px rgba(40, 14, 4, .7); }
+:root:root .show .tile.cw .open { box-shadow: 0 0 0 1px rgba(255, 138, 76, .7), 0 0 16px rgba(255, 90, 31, .55); }
+.cw-k.k1 { box-shadow: 0 0 0 1px rgba(255, 122, 66, .7), 0 0 26px rgba(255, 90, 31, .5), 0 0 70px rgba(255, 90, 31, .26); }
+:root:root .cta-band { border-color: rgba(255, 122, 66, .8); box-shadow: 0 0 0 1px rgba(255, 90, 31, .5), 0 0 34px rgba(255, 90, 31, .42), 0 0 90px rgba(255, 90, 31, .2); }
+:root:root .nav .btn, :root:root header .btn { box-shadow: 0 3px 0 var(--neon), 0 6px 22px rgba(255, 90, 31, .5); }
+:root:root .hero .btn:not(.ghost) { box-shadow: 0 4px 0 var(--neon), 0 8px 28px rgba(255, 90, 31, .5); }
+:root:root .wb-grid .wb-card:hover { box-shadow: 0 0 0 1px rgba(255, 122, 66, .6), 0 0 26px rgba(255, 90, 31, .32); }
