@@ -415,3 +415,6 @@
 @keyframes cwDot { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-3px); opacity: 1; } }
 @keyframes cwTag { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 .c3w.cw-in .cw-wk { display: none; }
+
+/* 14. Always the bright look: opt out of a phone browser's forced dark mode */
+:root { color-scheme: only light; }
