@@ -7,7 +7,7 @@
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var HOME = !!d.querySelector('.hero.cwh');
-  var COL = ['#FF5A3C', '#2F5BFF', '#FFC533', '#19C39A', '#B9A5FF', '#FF9EC0', '#FFFFFF'];
+  var COL = ['#FF4F1F', '#0F0E0D', '#FFB199', '#D8D4CC', '#BDB8AE', '#FFD9CC', '#FFFFFF'];
   var RAD = ['26%', '50%', '18%', '40%', '50% 50% 24% 24%', '24% 24% 50% 50%', '34% 50%'];
   var faces = [], tilt = [], cast = [], kick = null;
 
@@ -283,7 +283,7 @@
   (function () {
     var small = innerWidth < 700, size = small ? 40 : 50, FLOOR = {};
     var SEL = '.cw-k, .cw-gl, .wb-card, .pk, .cta-band, main h1, main h2, main figure, main table, main pre, main blockquote';
-    var look = [[2, '#FF5A3C'], [9, '#FFC533'], [23, '#19C39A']], rs = [], plats = [], pt = -1e9, last = 0, rid = 0;
+    var look = [[2, '#FF4F1F'], [9, '#FFB199'], [23, '#D8D4CC']], rs = [], plats = [], pt = -1e9, last = 0, rid = 0;
     var layer = el('div', 'cw-roam');
     layer.setAttribute('aria-hidden', 'true');
     sp(layer, '--s', size + 'px');
@@ -412,7 +412,7 @@
     var bud = el('div', 'cw-bud'), say = el('span', 'cw-say'), bw = el('i', 'c3w'), c3 = el('i', 'c3');
     bud.setAttribute('aria-hidden', 'true');
     c3.setAttribute('data-i', '12');
-    sp(c3, '--c', '#FF5A3C');
+    sp(c3, '--c', '#FF4F1F');
     sp(c3, '--d', '6');
     bw.appendChild(c3); bud.appendChild(say); bud.appendChild(bw); d.body.appendChild(bud);
     build(c3);
