@@ -354,3 +354,61 @@
 :root:root .cta-band { box-shadow: -14px 0 70px -18px rgba(255, 90, 31, .5), 14px 0 70px -18px rgba(57, 255, 20, .4), 0 0 0 1px rgba(255, 90, 31, .5); }
 .cw-k.k2, .cw-k.k3 { box-shadow: 0 0 0 1px rgba(57, 255, 20, .55), 0 0 20px rgba(57, 255, 20, .32); }
 :root:root .wb-grid .wb-card:nth-child(even):hover { box-shadow: 0 0 0 1px rgba(57, 255, 20, .6), 0 0 26px rgba(57, 255, 20, .32); }
+
+/* 12. Bright Pantone Colour of the Year cards (Living Coral 2019, Illuminating 2021, Very Peri 2022, Viva Magenta 2023, Peach Fuzz 2024, Classic Blue 2020) with neon glow in each card colour */
+:root:root .show .tile.cw { color: #15110F; }
+:root:root .show .tile.cw .cw-gl { --fg: #15110F; --fg-2: #2E2824; --fg-3: #4F4640; --brand: #15110F; color: #15110F; border-color: rgba(255, 255, 255, .9); background: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .84)); box-shadow: 0 -10px 26px -16px rgba(255, 255, 255, .9), inset 0 1px 0 #fff; }
+:root:root .show .tile.cw .cl { border-color: rgba(21, 17, 15, .35); background: rgba(255, 255, 255, .55); color: #15110F; }
+:root:root .show .tile.cw .acts { border-top-color: rgba(21, 17, 15, .18); }
+:root:root .show #srihari.tile.cw::before { border-color: rgba(255, 255, 255, .85); background: radial-gradient(75% 90% at 88% 8%, #FFA093, transparent 62%), radial-gradient(60% 70% at 18% 100%, rgba(255, 255, 255, .28), transparent 70%), #FF6F61; box-shadow: 0 0 0 1px rgba(255,111,97, .9), 0 0 26px rgba(255,111,97, .75), 0 0 70px rgba(255,111,97, .42), 0 30px 50px -28px rgba(255,111,97, .8); }
+:root:root .show #srihari.tile.cw:hover::before, :root:root .show #srihari.tile.cw.mid::before { box-shadow: 0 0 0 1px #fff, 0 0 38px rgba(255,111,97, .95), 0 0 100px rgba(255,111,97, .6), 0 30px 50px -28px rgba(255,111,97, .8); }
+:root:root .show #srihari.tile.cw::after { background: #FFA093; border-color: rgba(255, 255, 255, .85); color: #15110F; }
+:root:root .show #srihari.tile.cw .open { background: #15110F; color: #fff; box-shadow: 0 0 0 1px rgba(255,111,97, .9), 0 0 16px rgba(255,111,97, .8); }
+:root:root .show #strikedeck.tile.cw::before { border-color: rgba(255, 255, 255, .85); background: radial-gradient(75% 90% at 88% 8%, #FFF38F, transparent 62%), radial-gradient(60% 70% at 18% 100%, rgba(255, 255, 255, .28), transparent 70%), #F5DF4D; box-shadow: 0 0 0 1px rgba(245,223,77, .9), 0 0 26px rgba(245,223,77, .75), 0 0 70px rgba(245,223,77, .42), 0 30px 50px -28px rgba(245,223,77, .8); }
+:root:root .show #strikedeck.tile.cw:hover::before, :root:root .show #strikedeck.tile.cw.mid::before { box-shadow: 0 0 0 1px #fff, 0 0 38px rgba(245,223,77, .95), 0 0 100px rgba(245,223,77, .6), 0 30px 50px -28px rgba(245,223,77, .8); }
+:root:root .show #strikedeck.tile.cw::after { background: #FFF38F; border-color: rgba(255, 255, 255, .85); color: #15110F; }
+:root:root .show #strikedeck.tile.cw .open { background: #15110F; color: #fff; box-shadow: 0 0 0 1px rgba(245,223,77, .9), 0 0 16px rgba(245,223,77, .8); }
+:root:root .show #mikazuki.tile.cw::before { border-color: rgba(255, 255, 255, .85); background: radial-gradient(75% 90% at 88% 8%, #A3A4EC, transparent 62%), radial-gradient(60% 70% at 18% 100%, rgba(255, 255, 255, .28), transparent 70%), #6667AB; box-shadow: 0 0 0 1px rgba(122,124,214, .9), 0 0 26px rgba(122,124,214, .75), 0 0 70px rgba(122,124,214, .42), 0 30px 50px -28px rgba(122,124,214, .8); }
+:root:root .show #mikazuki.tile.cw:hover::before, :root:root .show #mikazuki.tile.cw.mid::before { box-shadow: 0 0 0 1px #fff, 0 0 38px rgba(122,124,214, .95), 0 0 100px rgba(122,124,214, .6), 0 30px 50px -28px rgba(122,124,214, .8); }
+:root:root .show #mikazuki.tile.cw::after { background: #A3A4EC; border-color: rgba(255, 255, 255, .85); color: #15110F; }
+:root:root .show #mikazuki.tile.cw .open { background: #15110F; color: #fff; box-shadow: 0 0 0 1px rgba(122,124,214, .9), 0 0 16px rgba(122,124,214, .8); }
+:root:root .show #toolkit.tile.cw::before { border-color: rgba(255, 255, 255, .85); background: radial-gradient(75% 90% at 88% 8%, #F0608A, transparent 62%), radial-gradient(60% 70% at 18% 100%, rgba(255, 255, 255, .28), transparent 70%), #BB2649; box-shadow: 0 0 0 1px rgba(226,52,104, .9), 0 0 26px rgba(226,52,104, .75), 0 0 70px rgba(226,52,104, .42), 0 30px 50px -28px rgba(226,52,104, .8); }
+:root:root .show #toolkit.tile.cw:hover::before, :root:root .show #toolkit.tile.cw.mid::before { box-shadow: 0 0 0 1px #fff, 0 0 38px rgba(226,52,104, .95), 0 0 100px rgba(226,52,104, .6), 0 30px 50px -28px rgba(226,52,104, .8); }
+:root:root .show #toolkit.tile.cw::after { background: #F0608A; border-color: rgba(255, 255, 255, .85); color: #15110F; }
+:root:root .show #toolkit.tile.cw .open { background: #15110F; color: #fff; box-shadow: 0 0 0 1px rgba(226,52,104, .9), 0 0 16px rgba(226,52,104, .8); }
+:root:root .show #inbox-agent.tile.cw::before { border-color: rgba(255, 255, 255, .85); background: radial-gradient(75% 90% at 88% 8%, #FFDDC4, transparent 62%), radial-gradient(60% 70% at 18% 100%, rgba(255, 255, 255, .28), transparent 70%), #FFBE98; box-shadow: 0 0 0 1px rgba(255,170,120, .9), 0 0 26px rgba(255,170,120, .75), 0 0 70px rgba(255,170,120, .42), 0 30px 50px -28px rgba(255,170,120, .8); }
+:root:root .show #inbox-agent.tile.cw:hover::before, :root:root .show #inbox-agent.tile.cw.mid::before { box-shadow: 0 0 0 1px #fff, 0 0 38px rgba(255,170,120, .95), 0 0 100px rgba(255,170,120, .6), 0 30px 50px -28px rgba(255,170,120, .8); }
+:root:root .show #inbox-agent.tile.cw::after { background: #FFDDC4; border-color: rgba(255, 255, 255, .85); color: #15110F; }
+:root:root .show #inbox-agent.tile.cw .open { background: #15110F; color: #fff; box-shadow: 0 0 0 1px rgba(255,170,120, .9), 0 0 16px rgba(255,170,120, .8); }
+:root:root .show #storefront.tile.cw::before { border-color: rgba(255, 255, 255, .85); background: radial-gradient(75% 90% at 88% 8%, #4C9BEA, transparent 62%), radial-gradient(60% 70% at 18% 100%, rgba(255, 255, 255, .28), transparent 70%), #1B5E9E; box-shadow: 0 0 0 1px rgba(52,140,230, .9), 0 0 26px rgba(52,140,230, .75), 0 0 70px rgba(52,140,230, .42), 0 30px 50px -28px rgba(52,140,230, .8); }
+:root:root .show #storefront.tile.cw:hover::before, :root:root .show #storefront.tile.cw.mid::before { box-shadow: 0 0 0 1px #fff, 0 0 38px rgba(52,140,230, .95), 0 0 100px rgba(52,140,230, .6), 0 30px 50px -28px rgba(52,140,230, .8); }
+:root:root .show #storefront.tile.cw::after { background: #4C9BEA; border-color: rgba(255, 255, 255, .85); color: #15110F; }
+:root:root .show #storefront.tile.cw .open { background: #15110F; color: #fff; box-shadow: 0 0 0 1px rgba(52,140,230, .9), 0 0 16px rgba(52,140,230, .8); }
+:root .grad, :root .sec h2 span, :root .show h2 span, :root .so-t { text-shadow: 0 0 14px rgba(255, 111, 97, .32), 0 0 40px rgba(255, 111, 97, .2); }
+.cw-k.k1 { color: #15110F; background: radial-gradient(70% 90% at 92% 0, #FFA093, transparent 62%), #FF6F61; box-shadow: 0 0 0 1px rgba(255, 111, 97, .9), 0 0 30px rgba(255, 111, 97, .75), 0 0 80px rgba(255, 111, 97, .4); }
+.cw-k.k2, .cw-k.k3 { box-shadow: 0 0 0 1px rgba(245, 223, 77, .95), 0 0 24px rgba(245, 223, 77, .6), 0 0 56px rgba(245, 223, 77, .3); }
+:root:root .cta-band { background: linear-gradient(120deg, #6667AB 0%, #BB2649 110%); border-color: rgba(255, 255, 255, .7); color: #fff; box-shadow: -14px 0 80px -14px rgba(122, 124, 214, .8), 14px 0 80px -14px rgba(226, 52, 104, .75), 0 0 0 1px rgba(255, 255, 255, .5); }
+:root:root .wb-grid .wb-card:hover { box-shadow: 0 0 0 1px rgba(255, 111, 97, .8), 0 0 30px rgba(255, 111, 97, .5); }
+:root:root .wb-grid .wb-card:nth-child(even):hover { box-shadow: 0 0 0 1px rgba(122, 124, 214, .85), 0 0 30px rgba(122, 124, 214, .5); }
+/* 12b. End card: bright Illuminating yellow with ink text instead of the purple-to-magenta band */
+:root:root .cta-band { background: radial-gradient(70% 120% at 88% 0, #FFF38F, transparent 62%), #F5DF4D; border-color: rgba(255, 255, 255, .9); color: #15110F; box-shadow: 0 0 0 1px rgba(245, 223, 77, .95), 0 0 34px rgba(245, 223, 77, .7), 0 0 90px rgba(245, 223, 77, .4); }
+:root:root .cta-band * { --brand: #15110F; --fg: #15110F; --fg-2: #2E2824; }
+:root:root .cta-band h2, :root:root .cta-band h2 span, :root:root .cta-band .grad { color: #15110F; -webkit-text-fill-color: #15110F; text-shadow: none; }
+:root:root .cta-band h2 span { text-decoration: underline; text-decoration-color: #FF6F61; text-decoration-thickness: .08em; text-underline-offset: .1em; }
+:root:root .cta-band .btn { background: #15110F; color: #fff; box-shadow: 0 0 0 1px #15110F, 0 0 18px rgba(21, 17, 15, .35); }
+:root:root .cta-band a:not(.btn) { color: #15110F; }
+:root:root .cta-band :where(p, div, small, li, span):not(h2 *):not(.btn *) { color: #15110F; -webkit-text-fill-color: #15110F; }
+
+/* 13. Footer: each chip sits behind a laptop and types */
+.so .cw-lp { --s: max(calc(.19em * var(--m, 1)), 30px); position: absolute; z-index: 3; left: calc(var(--x) * 1% - var(--s) * .27); bottom: calc(var(--y) - var(--s) * .3); width: calc(var(--s) * 1.54); height: calc(var(--s) * .62); border: 2px solid #0F0E0D; border-bottom-width: 0; border-radius: 8px 8px 2px 2px; background: linear-gradient(160deg, #3A3A42, #17171B 70%); box-shadow: 0 -6px 22px -4px color-mix(in srgb, var(--g) 70%, transparent); pointer-events: none; }
+.so .cw-lp::before { content: ""; position: absolute; left: 50%; top: 50%; width: 22%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--g); box-shadow: 0 0 10px var(--g), 0 0 22px var(--g); }
+.so .cw-lp::after { content: ""; position: absolute; left: -9%; right: -9%; bottom: -6px; height: 7px; border-radius: 0 0 8px 8px; background: linear-gradient(#CFCFD6, #8D8D96); border: 2px solid #0F0E0D; }
+@media (prefers-reduced-motion: no-preference) {
+  .lift .so:not(.in) .cw-lp { opacity: 0; }
+  .so.in .cw-lp { animation: cwLpIn .5s ease-out both; animation-delay: calc(var(--d, 0s) + .8s); }
+  .so.in .cw-lp::before { animation: cwLpGlow 1.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  .so.in .cw-so { animation: cwDrop .95s cubic-bezier(.3, 1.5, .5, 1) both, cwTyping .42s steps(2, jump-none) 1.6s infinite alternate; animation-delay: var(--d, 0s), calc(var(--d, 0s) + 1.6s); }
+}
+@keyframes cwLpIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes cwLpGlow { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+@keyframes cwTyping { from { translate: 0 0; } to { translate: 0 -2px; } }
