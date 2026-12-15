@@ -36,6 +36,16 @@
     watch(host);
   }
 
+  /* Working: a small bubble over every character, either typing dots or a code tag, each starting at a different moment. */
+  function work(host, i) {
+    if (host.querySelector('.cw-wk')) return;
+    var w = el('em', 'cw-wk' + (i % 2 ? ' tag' : ''));
+    w.setAttribute('aria-hidden', 'true');
+    if (!(i % 2)) { w.appendChild(el('span')); w.appendChild(el('span')); w.appendChild(el('span')); }
+    sp(w, '--wd', ((i * 0.43) % 1.8).toFixed(2) + 's');
+    host.appendChild(w);
+  }
+
   function build(c) {
     var i = +c.getAttribute('data-i') || 0;
     if (!c.style.getPropertyValue('--c')) sp(c, '--c', COL[(i * 4 + 2 + Math.floor(i / 7)) % 7]);
@@ -48,11 +58,13 @@
         if (z === 4) { face(s, i); c._f = s; }
       }
       tilt.push(c);
+      if (c.parentNode && c.parentNode.classList.contains('c3w')) work(c.parentNode, i);
     } else {
       c.classList.add('p' + (i % 3));
       c._hi = !c.closest('.so');
       c._f = c;
       face(c, i);
+      work(c, i);
     }
     cast.push(c);
   }
