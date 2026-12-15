@@ -249,3 +249,39 @@
 @keyframes cwFlip { to { transform: rotate(360deg); } }
 @keyframes cwLand { 0% { transform: translateY(9%) scale(1.2, .76); } }
 @media print { .cw-roam, .cw-bud { display: none; } }
+
+/* ---------- 9. Fourth pass: cards as stacked decks, concept cards that turn over ---------- */
+:root .show .tile.cw { --dx: 7px; --dy: 8px; --dk: 1; --t2: color-mix(in srgb, var(--tc) 62%, #fff); --t3: color-mix(in srgb, var(--tc) 32%, #fff); }
+:root .show .tile.cw, :root .show .tile.cw:hover, :root .show .tile.cw.mid { box-shadow: calc(var(--dx) * var(--dk)) calc(var(--dy) * var(--dk)) 0 0 var(--t2), calc(var(--dx) * var(--dk)) calc(var(--dy) * var(--dk)) 0 3px var(--k), calc(var(--dx) * var(--dk) * 2) calc(var(--dy) * var(--dk) * 2) 0 0 var(--t3), calc(var(--dx) * var(--dk) * 2) calc(var(--dy) * var(--dk) * 2) 0 3px var(--k); }
+:root .show .tile.cw:hover, :root .show .tile.cw.mid { --dk: 1.55; }
+:root .show .tile.cw::before { content: ""; display: block; position: absolute; inset: 0; z-index: 0; border-radius: 29px; opacity: 1; filter: none; transform: none; background: radial-gradient(circle, rgba(22, 19, 17, .17) 1.6px, transparent 2.2px) 0 0 / 17px 17px; -webkit-mask-image: linear-gradient(100deg, transparent 36%, #000 92%); mask-image: linear-gradient(100deg, transparent 36%, #000 92%); pointer-events: none; }
+#srihari::before { background-image: radial-gradient(circle, rgba(255, 255, 255, .26) 1.6px, transparent 2.2px); }
+:root .show .tile.cw .acts { padding-top: 16px; border-top: 2.5px dashed color-mix(in srgb, currentColor 50%, transparent); }
+:root .show .tile.cw .open { transition: transform .15s, box-shadow .15s; }
+:root .show .tile.cw .open:hover { transform: translateY(2px); box-shadow: 0 2px 0 var(--k); }
+@media (min-width: 600px) {
+  :root .show .work { gap: 46px 42px; }
+  :root .show .tile.cw > :is(.k, h3, p, .acts) { transform: translateZ(22px); }
+  :root .show .tile.cw .acts { max-width: 58%; }
+  :root .show .tile.cw .vis:has(.ph) { right: 30px; bottom: 28px; }
+  :root .show .tile.cw .ph { width: 164px; height: 338px; border-radius: 30px; }
+  :root .show .tile.cw:has(.ph) .cw-sit { right: 222px; }
+}
+@media (max-width: 599px) { :root .show .tile.cw { --dx: 5px; --dy: 6px; } :root .show .work { gap: 44px 0; margin-top: 82px; } :root .show .tile.cw .vis, :root .show .tile.cw .vis:has(.lap) { margin-top: 34px; } }
+
+.cw-k { box-shadow: 6px 7px 0 0 #fff, 6px 7px 0 3px var(--k), 12px 14px 0 0 color-mix(in srgb, var(--ye) 55%, #fff), 12px 14px 0 3px var(--k); }
+:root .wb-card { box-shadow: 5px 6px 0 0 #fff, 5px 6px 0 3px var(--k); }
+:root .wb-card:hover, :root .wb-card:focus-within { box-shadow: 9px 11px 0 0 #fff, 9px 11px 0 3px var(--k); }
+
+.cwj .mk-i { position: relative; padding: 10px 10px 14px; border: 3px solid var(--k); border-radius: 28px; background: #fff; box-shadow: 5px 6px 0 0 var(--tc, #FFE9B0), 5px 6px 0 3px var(--k); transition: transform .3s var(--sp), box-shadow .3s; }
+.cwj .mk-i:hover { transform: translate(-2px, -6px) rotate(-1.2deg); box-shadow: 9px 11px 0 0 var(--tc, #FFE9B0), 9px 11px 0 3px var(--k); }
+.cwj .mk-i > :not(.mk-o) { padding-inline: 6px; }
+.cwj .mk-o { perspective: 900px; }
+.cwj .mk-v { aspect-ratio: 4 / 5; border-width: 2.5px; border-radius: 19px; box-shadow: none; transform-style: preserve-3d; transition: transform .75s var(--sp); background-image: radial-gradient(circle, rgba(22, 19, 17, .13) 1.5px, transparent 2.1px); background-size: 15px 15px; }
+.cwj .mk-v::after { display: none; }
+.cwj .mk-v.flip { transform: rotateY(180deg); }
+@media (hover: hover) { .cwj .mk-i:hover .mk-v { transform: rotateY(180deg); box-shadow: none; } }
+@media (hover: none) { .cwj .mk-i:hover .mk-v { transform: none; box-shadow: none; } .cwj .mk-i:hover .mk-v.flip { transform: rotateY(180deg); } }
+.cwj .mk-v img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 16px; transform: rotateY(180deg); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.cwj .mk-v > .c2, .cwj .mk-v > .cw-no { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .cwj .mk-v, .cwj .mk-i { transition: none; } }

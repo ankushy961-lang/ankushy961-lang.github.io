@@ -141,6 +141,17 @@
     else if (!c.closest('.so:not(.in)')) act(c, ['hop', 'wig', 'tw'][Math.floor(Math.random() * 3)]);
   }, 1300);
 
+  /* Concept cards turn over by themselves, one at a time, to show the real screen behind the character. */
+  var wins = qa('.mk-v'), fl = null;
+  if (wins.length) setInterval(function () {
+    if (d.hidden) return;
+    if (fl) { fl.classList.remove('flip'); fl = null; return; }
+    var on = wins.filter(function (v) { var c = v.querySelector('.c2'); return c && c._on; });
+    if (!on.length) return;
+    fl = on[Math.floor(Math.random() * on.length)];
+    fl.classList.add('flip');
+  }, 2100);
+
   /* Eyes look at the pointer (or at the last tap); with a mouse the solid pieces also lean towards it. */
   var px = innerWidth / 2, py = innerHeight / 2, raf = 0;
   function look() {
