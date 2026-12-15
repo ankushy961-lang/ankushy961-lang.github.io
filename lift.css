@@ -89,7 +89,7 @@
 
 .mk:not(.all) { display: flex; gap: 18px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none;
   margin: 10px calc(50% - 50vw) 0; padding: 36px max(var(--gut), calc(50vw - var(--max) / 2)) 30px; max-width: none;
-  background: radial-gradient(46% 44px at 50% 0, rgba(31, 143, 196, .26), transparent 72%), radial-gradient(46% 44px at 50% 100%, rgba(90, 107, 255, .24), transparent 72%); }
+  background: radial-gradient(46% 44px at 50% 0, rgba(245, 154, 35, .26), transparent 72%), radial-gradient(46% 44px at 50% 100%, rgba(240, 82, 45, .24), transparent 72%); }
 .mk:not(.all).rv, .mk:not(.all).in { max-width: none; margin: 10px calc(50% - 50vw) 0; }
 .mk:not(.all)::-webkit-scrollbar { display: none; }
 .mk:not(.all) .mk-i { flex: 0 0 clamp(178px, 17.5vw, 228px); scroll-snap-align: center; }
@@ -132,14 +132,14 @@
 /* ---------- 4. a chart drawn from the dates on this page ---------- */
 .pk { position: relative; flex: 0 0 auto; width: min(100%, 290px); margin: 0; padding: 16px 18px 14px; overflow: hidden; border-radius: 22px;
   background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .6)); border: 1px solid var(--line);
-  box-shadow: inset 0 1px 0 #fff, 0 30px 50px -36px rgba(74, 39, 184, .5); }
-.pk::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(80% 60% at 50% 112%, rgba(90, 107, 255, .2), transparent 70%); }
+  box-shadow: inset 0 1px 0 #fff, 0 30px 50px -36px rgba(184, 50, 26, .5); }
+.pk::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(80% 60% at 50% 112%, rgba(240, 82, 45, .2), transparent 70%); }
 .pk-k { font: 500 11px/1.4 var(--font-m); letter-spacing: .16em; text-transform: uppercase; color: var(--fg-3); }
 .pk-c { display: block; width: 100%; height: auto; margin: 6px 0 2px; overflow: visible; }
 .pk-l { fill: none; stroke: url(#pk-g); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .pk-a { fill: url(#pk-f); }
-.pk-d { fill: #5A6BFF; stroke: #fff; stroke-width: 2; }
-.pk-h { fill: rgba(90, 107, 255, .22); }
+.pk-d { fill: #F0522D; stroke: #fff; stroke-width: 2; }
+.pk-h { fill: rgba(240, 82, 45, .22); }
 .pk-n { display: flex; align-items: baseline; gap: 10px; }
 .pk-n b { font-weight: 600; font-size: 40px; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .pk-n span { font-size: 14px; line-height: 1.3; color: var(--fg-3); }
@@ -151,9 +151,9 @@
 /* ---------- 5a. the mark on a glass tile, lit once ---------- */
 .lg { position: relative; display: grid; place-items: center; width: 108px; height: 108px; margin: 0 auto 30px; border-radius: 30px;
   background: linear-gradient(145deg, rgba(255, 255, 255, .96), rgba(255, 255, 255, .55)); border: 1px solid rgba(255, 255, 255, .9);
-  box-shadow: inset 0 1px 0 #fff, inset 0 -12px 20px -12px rgba(90, 107, 255, .28), 0 30px 50px -28px rgba(14, 21, 18, .4); }
+  box-shadow: inset 0 1px 0 #fff, inset 0 -12px 20px -12px rgba(240, 82, 45, .28), 0 30px 50px -28px rgba(14, 21, 18, .4); }
 .lg::before { content: ""; position: absolute; inset: -3px; padding: 3px; border-radius: 33px; pointer-events: none;
-  background: conic-gradient(from var(--lga), transparent 0 8%, #7FD6E8 16%, #5A6BFF 22%, transparent 30% 58%, #7FD6E8 66%, #5A6BFF 72%, transparent 80%);
+  background: conic-gradient(from var(--lga), transparent 0 8%, #FFD08A 16%, #F0522D 22%, transparent 30% 58%, #FFD08A 66%, #F0522D 72%, transparent 80%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); --lga: 300deg; }
 .lg img { display: block; width: 56px; height: 56px; border-radius: 14px; }
 @media (prefers-reduced-motion: no-preference) {
