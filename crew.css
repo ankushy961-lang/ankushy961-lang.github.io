@@ -418,3 +418,4 @@
 
 /* 14. Always the bright look: opt out of a phone browser's forced dark mode */
 :root { color-scheme: only light; }
+html { overflow-x: clip; }

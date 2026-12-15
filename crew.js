@@ -411,6 +411,7 @@
           q.x = r.left + sx + q.u; q.y = r.top + sy - size * 1.2;
         }
         q.x = Math.max(4, Math.min(vw - size - 4, q.x));
+        q.y = Math.min(q.y, d.body.offsetHeight - size * 1.1);   /* never below the end of the page, or the page grows as you scroll */
         q.o.style.transform = 'translate3d(' + q.x.toFixed(1) + 'px,' + q.y.toFixed(1) + 'px,0)';
       }
     }
