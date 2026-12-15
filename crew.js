@@ -282,7 +282,7 @@
      jump from one to the next, and follow the reader down the page. One loop, paused while the tab is hidden. */
   (function () {
     var small = innerWidth < 700, size = small ? 40 : 50, FLOOR = {};
-    var SEL = '.cw-k, .tile, .wb-card, .pk, .cta-band, main h1, main h2, main figure, main table, main pre, main blockquote';
+    var SEL = '.cw-k, .cw-gl, .wb-card, .pk, .cta-band, main h1, main h2, main figure, main table, main pre, main blockquote';
     var look = [[2, '#FF5A3C'], [9, '#FFC533'], [23, '#19C39A']], rs = [], plats = [], pt = -1e9, last = 0, rid = 0;
     var layer = el('div', 'cw-roam');
     layer.setAttribute('aria-hidden', 'true');

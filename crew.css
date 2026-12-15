@@ -250,38 +250,74 @@
 @keyframes cwLand { 0% { transform: translateY(9%) scale(1.2, .76); } }
 @media print { .cw-roam, .cw-bud { display: none; } }
 
-/* ---------- 9. Fourth pass: cards as stacked decks, concept cards that turn over ---------- */
-:root .show .tile.cw { --dx: 7px; --dy: 8px; --dk: 1; --t2: color-mix(in srgb, var(--tc) 62%, #fff); --t3: color-mix(in srgb, var(--tc) 32%, #fff); }
-:root .show .tile.cw, :root .show .tile.cw:hover, :root .show .tile.cw.mid { box-shadow: calc(var(--dx) * var(--dk)) calc(var(--dy) * var(--dk)) 0 0 var(--t2), calc(var(--dx) * var(--dk)) calc(var(--dy) * var(--dk)) 0 3px var(--k), calc(var(--dx) * var(--dk) * 2) calc(var(--dy) * var(--dk) * 2) 0 0 var(--t3), calc(var(--dx) * var(--dk) * 2) calc(var(--dy) * var(--dk) * 2) 0 3px var(--k); }
-:root .show .tile.cw:hover, :root .show .tile.cw.mid { --dk: 1.55; }
-:root .show .tile.cw::before { content: ""; display: block; position: absolute; inset: 0; z-index: 0; border-radius: 29px; opacity: 1; filter: none; transform: none; background: radial-gradient(circle, rgba(22, 19, 17, .17) 1.6px, transparent 2.2px) 0 0 / 17px 17px; -webkit-mask-image: linear-gradient(100deg, transparent 36%, #000 92%); mask-image: linear-gradient(100deg, transparent 36%, #000 92%); pointer-events: none; }
-#srihari::before { background-image: radial-gradient(circle, rgba(255, 255, 255, .26) 1.6px, transparent 2.2px); }
-:root .show .tile.cw .acts { padding-top: 16px; border-top: 2.5px dashed color-mix(in srgb, currentColor 50%, transparent); }
-:root .show .tile.cw .open { transition: transform .15s, box-shadow .15s; }
-:root .show .tile.cw .open:hover { transform: translateY(2px); box-shadow: 0 2px 0 var(--k); }
-@media (min-width: 600px) {
-  :root .show .work { gap: 46px 42px; }
-  :root .show .tile.cw > :is(.k, h3, p, .acts) { transform: translateZ(22px); }
-  :root .show .tile.cw .acts { max-width: 58%; }
-  :root .show .tile.cw .vis:has(.ph) { right: 30px; bottom: 28px; }
-  :root .show .tile.cw .ph { width: 164px; height: 338px; border-radius: 30px; }
-  :root .show .tile.cw:has(.ph) .cw-sit { right: 222px; }
-}
-@media (max-width: 599px) { :root .show .tile.cw { --dx: 5px; --dy: 6px; } :root .show .work { gap: 44px 0; margin-top: 82px; } :root .show .tile.cw .vis, :root .show .tile.cw .vis:has(.lap) { margin-top: 34px; } }
+/* ---------- 9. Fifth pass: calmer colour, frosted glass folders, warp carousel, fuzzy sign-off ---------- */
+:root { --gb: rgba(255, 255, 255, .92); --gs: 0 26px 50px -30px rgba(70, 45, 20, .5), 0 6px 14px -8px rgba(70, 45, 20, .16); --gs2: 0 38px 64px -30px rgba(70, 45, 20, .62), 0 8px 16px -8px rgba(70, 45, 20, .18); }
+:root:root .show, #services, #mockups { background-image: radial-gradient(38% 26% at 6% 24%, rgba(47, 91, 255, .11), transparent 72%), radial-gradient(36% 26% at 96% 72%, rgba(255, 90, 60, .11), transparent 72%); background-repeat: no-repeat; }
 
-.cw-k { box-shadow: 6px 7px 0 0 #fff, 6px 7px 0 3px var(--k), 12px 14px 0 0 color-mix(in srgb, var(--ye) 55%, #fff), 12px 14px 0 3px var(--k); }
-:root .wb-card { box-shadow: 5px 6px 0 0 #fff, 5px 6px 0 3px var(--k); }
-:root .wb-card:hover, :root .wb-card:focus-within { box-shadow: 9px 11px 0 0 #fff, 9px 11px 0 3px var(--k); }
+/* Project cards: a folder. Tinted back with a tab, the device sliding out of it, a frosted front that holds the text. */
+:root:root .show .work { gap: 54px 40px; }
+:root:root .show .tile.cw { display: flex; flex-direction: column; justify-content: flex-end; min-height: 440px; padding: 0; border: 0; border-radius: 30px; background: none; color: var(--k); box-shadow: none; overflow: visible; transform-style: flat; isolation: isolate; }
+:root:root .show .tile.cw:hover, :root:root .show .tile.cw.mid { box-shadow: none; }
+:root:root .show .tile.cw::before { content: ""; display: block; position: absolute; inset: 36px 0 0; z-index: 0; border: 1px solid var(--gb); border-radius: 0 30px 30px 30px; opacity: 1; filter: none; transform: none; -webkit-mask-image: none; mask-image: none; background: radial-gradient(70% 62% at 82% 10%, color-mix(in srgb, var(--tc) 56%, transparent), transparent 72%), linear-gradient(165deg, color-mix(in srgb, var(--tc) 22%, #fff), color-mix(in srgb, var(--tc) 8%, #FFFAF0)); box-shadow: var(--gs); pointer-events: none; transition: box-shadow .35s; }
+:root:root .show .tile.cw:hover::before, :root:root .show .tile.cw.mid::before { box-shadow: var(--gs2); }
+:root:root .show .tile.cw::after { content: "No. " attr(data-n); position: absolute; left: 0; top: 0; z-index: 0; height: 37px; padding: 0 20px; border: 1px solid var(--gb); border-bottom: 0; border-radius: 16px 16px 0 0; background: color-mix(in srgb, var(--tc) 22%, #fff); color: var(--k); font: 600 12px/36px var(--font-m); }
+:root:root .show .tile.cw .vis, :root:root .show .tile.cw .vis:has(.ph) { position: absolute; z-index: 0; left: auto; right: 34px; top: 10px; bottom: auto; margin: 0; transform: none; transition: transform .55s var(--sp); }
+:root:root .show .tile.cw .vis:has(.lap) { position: absolute; z-index: 0; left: auto; right: 26px; top: 58px; bottom: auto; margin: 0; transform: none; transition: transform .55s var(--sp); }
+:root:root .show .tile.cw:hover .vis, :root:root .show .tile.cw.mid .vis { transform: translateY(-20px) rotate(-1.5deg); }
+:root:root .show .tile.cw .ph { width: 150px; height: 310px; padding: 5px; border-radius: 28px; background: var(--k); box-shadow: 0 18px 30px -14px rgba(22, 19, 17, .5); transform: rotate(-6deg); }
+:root:root .show .tile.cw .lap { width: 300px; height: 192px; box-shadow: 0 18px 30px -14px rgba(22, 19, 17, .5); transform: rotate(-3deg); }
+.cw-gl { position: relative; z-index: 1; display: block; align-self: stretch; width: auto; max-width: none; padding: 22px 28px 26px; border: 1px solid var(--gb); border-radius: 26px 26px 30px 30px; background: linear-gradient(180deg, rgba(255, 255, 255, .44), rgba(255, 255, 255, .76)); -webkit-backdrop-filter: blur(15px) saturate(1.5); backdrop-filter: blur(15px) saturate(1.5); box-shadow: 0 -14px 30px -18px rgba(70, 45, 20, .35), inset 0 1px 0 rgba(255, 255, 255, .95); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .cw-gl, .cw-k.k2, .cw-k.k3, .cw-mq.b2 { background: rgba(255, 255, 255, .92); } }
+:root:root .show .tile.cw p:not(.k) { max-width: 32ch; }
+:root:root .show .tile.cw .acts { max-width: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(22, 19, 17, .12); }
+:root:root .show .tile.cw .open { border: 0; background: var(--k); color: #fff; box-shadow: none; transition: transform .15s, box-shadow .2s; }
+:root:root .show .tile.cw .open:hover { transform: translateY(-2px); box-shadow: 0 12px 18px -10px rgba(22, 19, 17, .7); }
+:root:root .show .tile.cw .cl { border: 1px solid rgba(22, 19, 17, .18); background: rgba(255, 255, 255, .6); }
+.cw-gl > .cw-sit { right: auto; left: 24px; top: -49px; transform: rotate(-5deg); }
+@media (max-width: 599px) { :root:root .show .work { gap: 40px 0; } :root:root .show .tile.cw { min-height: 430px; } :root:root .show .tile.cw .lap { width: 256px; height: 164px; } :root:root .show .tile.cw .vis:has(.lap) { right: 18px; top: 54px; } :root:root .show .tile.cw .vis, :root:root .show .tile.cw .vis:has(.ph) { right: 26px; } .cw-gl { padding: 20px 20px 22px; } }
 
-.cwj .mk-i { position: relative; padding: 10px 10px 14px; border: 3px solid var(--k); border-radius: 28px; background: #fff; box-shadow: 5px 6px 0 0 var(--tc, #FFE9B0), 5px 6px 0 3px var(--k); transition: transform .3s var(--sp), box-shadow .3s; }
-.cwj .mk-i:hover { transform: translate(-2px, -6px) rotate(-1.2deg); box-shadow: 9px 11px 0 0 var(--tc, #FFE9B0), 9px 11px 0 3px var(--k); }
-.cwj .mk-i > :not(.mk-o) { padding-inline: 6px; }
+/* Hero cards and bands: one brand colour, the rest frosted. */
+.cw-stage::before { content: ""; position: absolute; inset: 30% -8% -8% -10%; z-index: -1; background: radial-gradient(34% 40% at 24% 62%, rgba(25, 195, 154, .5), transparent 72%), radial-gradient(30% 36% at 80% 66%, rgba(255, 197, 51, .62), transparent 72%); pointer-events: none; }
+.cw-k { border: 1px solid var(--gb); box-shadow: var(--gs); }
+.cw-k:hover { box-shadow: var(--gs2); }
+.cw-k.k1 { background: radial-gradient(80% 90% at 88% 0, #6F8BFF, transparent 70%), var(--bl); }
+.cw-k.k2, .cw-k.k3 { background: linear-gradient(160deg, rgba(255, 255, 255, .66), rgba(255, 255, 255, .32)); -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6); }
+.cw-k small { border: 1px solid rgba(22, 19, 17, .18); background: rgba(255, 255, 255, .82); }
+.cw-k img { border: 0; box-shadow: 0 18px 30px -14px rgba(22, 19, 17, .55); }
+.cw-mq.b2 { background: rgba(255, 255, 255, .5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--k); border-block: 1px solid var(--gb); box-shadow: var(--gs); }
+.cw-mq.b2 span::after { background: var(--co); border: 0; }
+
+/* Service cards: frosted white, colour only on hover. */
+:root:root .wb-grid .wb-card { rotate: 0deg; border: 1px solid var(--gb); background: linear-gradient(165deg, rgba(255, 255, 255, .84), rgba(255, 255, 255, .46)); box-shadow: var(--gs); }
+:root:root .wb-grid .wb-card:hover, :root:root .wb-grid .wb-card:focus-within { rotate: 0deg; transform: translateY(-5px); background: linear-gradient(165deg, #fff, color-mix(in srgb, var(--t) 60%, #fff)); box-shadow: var(--gs2); }
+
+/* Concept cards: frosted, two quiet tints, turn over to the real screen. */
+.cwj .mk-i { position: relative; padding: 9px 9px 14px; border: 1px solid var(--gb); border-radius: 26px; background: linear-gradient(170deg, rgba(255, 255, 255, .88), rgba(255, 255, 255, .5)); box-shadow: var(--gs); transition: box-shadow .3s; }
+.cwj .mk-i:hover { box-shadow: var(--gs2); }
+.cwj .mk-i > :not(.mk-o) { padding-inline: 7px; }
+:root .cwj .mk-i:nth-child(odd) { --tc: #E9EDFF; } :root .cwj .mk-i:nth-child(even) { --tc: #FFECE2; }
 .cwj .mk-o { perspective: 900px; }
-.cwj .mk-v { aspect-ratio: 4 / 5; border-width: 2.5px; border-radius: 19px; box-shadow: none; transform-style: preserve-3d; transition: transform .75s var(--sp); background-image: radial-gradient(circle, rgba(22, 19, 17, .13) 1.5px, transparent 2.1px); background-size: 15px 15px; }
+.cwj .mk-v { aspect-ratio: 4 / 5; border: 0; border-radius: 18px; box-shadow: inset 0 0 0 1px rgba(22, 19, 17, .06); transform-style: preserve-3d; transition: transform .75s var(--sp); background: radial-gradient(70% 60% at 30% 18%, rgba(255, 255, 255, .95), transparent 70%), var(--tc); }
 .cwj .mk-v::after { display: none; }
 .cwj .mk-v.flip { transform: rotateY(180deg); }
 @media (hover: hover) { .cwj .mk-i:hover .mk-v { transform: rotateY(180deg); box-shadow: none; } }
-@media (hover: none) { .cwj .mk-i:hover .mk-v { transform: none; box-shadow: none; } .cwj .mk-i:hover .mk-v.flip { transform: rotateY(180deg); } }
-.cwj .mk-v img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 16px; transform: rotateY(180deg); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+@media (hover: none) { .cwj .mk-i:hover .mk-v { transform: none; box-shadow: inset 0 0 0 1px rgba(22, 19, 17, .06); } .cwj .mk-i:hover .mk-v.flip { transform: rotateY(180deg); } }
+.cwj .mk-v img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 18px; transform: rotateY(180deg); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .cwj .mk-v > .c2, .cwj .mk-v > .cw-no { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-@media (prefers-reduced-motion: reduce) { .cwj .mk-v, .cwj .mk-i { transition: none; } }
+.cw-no { border: 1px solid rgba(22, 19, 17, .16); background: rgba(255, 255, 255, .85); }
+/* The row bends like the inside of a drum as it scrolls. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cwj .mk:not(.all) .mk-i, .mk.cwj:not(.all) .mk-i { animation-name: cwWarp; }
+    .cwj .mk:not(.all), .mk.cwj:not(.all) { padding-block: 66px 60px; }
+  }
+}
+@keyframes cwWarp {
+  0% { transform: perspective(820px) rotateY(-64deg) scale(1.2); opacity: .8; }
+  24% { transform: perspective(820px) rotateY(-26deg) scale(.95); opacity: 1; }
+  50% { transform: perspective(820px) rotateY(0deg) scale(1); opacity: 1; }
+  76% { transform: perspective(820px) rotateY(26deg) scale(.95); opacity: 1; }
+  100% { transform: perspective(820px) rotateY(64deg) scale(1.2); opacity: .8; }
+}
+
+@media (prefers-reduced-motion: reduce) { .cwj .mk-v, .cwj .mk-i, :root:root .show .tile.cw .vis { transition: none; } }
