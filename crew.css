@@ -345,3 +345,12 @@
 :root:root .nav .btn, :root:root header .btn { box-shadow: 0 3px 0 var(--neon), 0 6px 22px rgba(255, 90, 31, .5); }
 :root:root .hero .btn:not(.ghost) { box-shadow: 0 4px 0 var(--neon), 0 8px 28px rgba(255, 90, 31, .5); }
 :root:root .wb-grid .wb-card:hover { box-shadow: 0 0 0 1px rgba(255, 122, 66, .6), 0 0 26px rgba(255, 90, 31, .32); }
+
+/* 11. Neon green beside the orange: every second project card, the call-to-action band, hero chips */
+:root { --lime: #39FF14; }
+:root:root .show #strikedeck.tile.cw::before, :root:root .show #toolkit.tile.cw::before, :root:root .show #storefront.tile.cw::before { border-color: rgba(86, 255, 52, .75); background: radial-gradient(75% 90% at 88% 8%, #12873F, transparent 62%), radial-gradient(60% 70% at 38% 100%, #07421E, transparent 70%), #07110B; box-shadow: 0 0 0 1px rgba(57, 255, 20, .5), 0 0 22px rgba(57, 255, 20, .42), 0 0 60px rgba(57, 255, 20, .2), 0 30px 50px -28px rgba(2, 20, 8, .7); }
+:root:root .show #strikedeck.tile.cw:hover::before, :root:root .show #toolkit.tile.cw:hover::before, :root:root .show #storefront.tile.cw:hover::before, :root:root .show #strikedeck.tile.cw.mid::before, :root:root .show #toolkit.tile.cw.mid::before, :root:root .show #storefront.tile.cw.mid::before { box-shadow: 0 0 0 1px rgba(110, 255, 80, .9), 0 0 30px rgba(57, 255, 20, .6), 0 0 84px rgba(57, 255, 20, .32), 0 30px 50px -28px rgba(2, 20, 8, .7); }
+:root:root .show #strikedeck.tile.cw .open, :root:root .show #toolkit.tile.cw .open, :root:root .show #storefront.tile.cw .open { box-shadow: 0 0 0 1px rgba(110, 255, 80, .7), 0 0 16px rgba(57, 255, 20, .5); }
+:root:root .cta-band { box-shadow: -14px 0 70px -18px rgba(255, 90, 31, .5), 14px 0 70px -18px rgba(57, 255, 20, .4), 0 0 0 1px rgba(255, 90, 31, .5); }
+.cw-k.k2, .cw-k.k3 { box-shadow: 0 0 0 1px rgba(57, 255, 20, .55), 0 0 20px rgba(57, 255, 20, .32); }
+:root:root .wb-grid .wb-card:nth-child(even):hover { box-shadow: 0 0 0 1px rgba(57, 255, 20, .6), 0 0 26px rgba(57, 255, 20, .32); }
