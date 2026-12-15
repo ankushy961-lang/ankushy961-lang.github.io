@@ -36,6 +36,16 @@
     watch(host);
   }
 
+  /* Every character sits behind a small laptop with code scrolling on the screen; the glow colour changes per character. */
+  var GL = ['#FF5A1F', '#39FF14', '#00F5D4', '#FFD23F', '#FF4FA3'];
+  function lap(host, i) {
+    if (host.querySelector('.cw-lap')) return;
+    var l = el('em', 'cw-lap'), lid = el('span', 'lid'), code = el('span', 'code');
+    l.setAttribute('aria-hidden', 'true');
+    sp(l, '--g', GL[i % GL.length]); sp(l, '--cd', ((i * 0.37) % 1.6).toFixed(2) + 's');
+    lid.appendChild(code); l.appendChild(lid); host.appendChild(l);
+  }
+
   function build(c) {
     var i = +c.getAttribute('data-i') || 0;
     if (!c.style.getPropertyValue('--c')) sp(c, '--c', COL[(i * 4 + 2 + Math.floor(i / 7)) % 7]);
@@ -48,11 +58,13 @@
         if (z === 4) { face(s, i); c._f = s; }
       }
       tilt.push(c);
+      if (c.parentNode && c.parentNode.classList.contains('c3w')) lap(c.parentNode, i);
     } else {
       c.classList.add('p' + (i % 3));
       c._hi = !c.closest('.so');
       c._f = c;
       face(c, i);
+      lap(c, i);
     }
     cast.push(c);
   }

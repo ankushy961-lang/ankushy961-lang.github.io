@@ -197,7 +197,7 @@
 :root .wb-card:nth-child(odd) { --wr: -1.1deg; } :root .wb-card:nth-child(even) { --wr: .9deg; }
 :root .wb-card:hover, :root .wb-card:focus-within { rotate: 0deg; transform: translate(-3px, -7px) scale(1.03); box-shadow: 11px 14px 0 var(--k); z-index: 2; }
 
-.so .cw-so { position: absolute; left: calc(var(--x) * 1%); bottom: var(--y); --s: max(calc(.19em * var(--m, 1)), 30px); rotate: var(--r, 0deg); box-shadow: 3px 4px 0 var(--k); }
+.so .cw-so { position: absolute; left: calc(var(--x) * 1%); bottom: var(--y); --s: max(calc(.3em * var(--m, 1)), 46px); rotate: var(--r, 0deg); box-shadow: 3px 4px 0 var(--k); }
 @media (prefers-reduced-motion: no-preference) {
   .lift .so:not(.in) .cw-so { opacity: 0; }
   .so.in .cw-so { animation: cwDrop .95s cubic-bezier(.3, 1.5, .5, 1) both; animation-delay: var(--d, 0s); }
@@ -208,7 +208,7 @@
 :root .show .tile.cw.mid { box-shadow: 12px 14px 0 var(--k); }
 @media (hover: none) { :root .show .tile.cw { transition: box-shadow .3s; } :root .show .tile.cw .vis { transition: transform .5s var(--sp); } }
 @media (prefers-reduced-motion: reduce) { .cw-arw, .cw-badge svg, .so .cw-so { animation: none !important; } .cw-mq, :root .wb-card { transition: none; } }
-@media (max-width: 899px) { .cw-stage { --pt: 101%; } :root .show .work { margin-top: 56px; } .so .cw-so { --s: max(calc(.19em * var(--m, 1)), 21px); border-width: 2px; } }
+@media (max-width: 899px) { .cw-stage { --pt: 101%; } :root .show .work { margin-top: 56px; } .so .cw-so { --s: max(calc(.22em * var(--m, 1)), 26px); border-width: 2px; } }
 
 /* ---------- 8. Third pass: better-looking characters, and characters that move on their own ---------- */
 .c2, .c3 > .f { background-image: radial-gradient(circle at 15% 68%, rgba(226, 40, 84, .36) 0 7.5%, transparent 10.5%), radial-gradient(circle at 85% 68%, rgba(226, 40, 84, .36) 0 7.5%, transparent 10.5%), radial-gradient(85% 62% at 22% 8%, rgba(255, 255, 255, .55), transparent 62%), linear-gradient(165deg, transparent 55%, rgba(10, 10, 10, .18)); }
@@ -398,17 +398,16 @@
 :root:root .cta-band .btn { background: #15110F; color: #fff; box-shadow: 0 0 0 1px #15110F, 0 0 18px rgba(21, 17, 15, .35); }
 :root:root .cta-band a:not(.btn) { color: #15110F; }
 :root:root .cta-band :where(p, div, small, li, span):not(h2 *):not(.btn *) { color: #15110F; -webkit-text-fill-color: #15110F; }
+:root:root .cta-band .btn, :root:root .cta-band .btn * { color: #fff; -webkit-text-fill-color: #fff; }
 
-/* 13. Footer: each chip sits behind a laptop and types */
-.so .cw-lp { --s: max(calc(.19em * var(--m, 1)), 30px); position: absolute; z-index: 3; left: calc(var(--x) * 1% - var(--s) * .27); bottom: calc(var(--y) - var(--s) * .3); width: calc(var(--s) * 1.54); height: calc(var(--s) * .62); border: 2px solid #0F0E0D; border-bottom-width: 0; border-radius: 8px 8px 2px 2px; background: linear-gradient(160deg, #3A3A42, #17171B 70%); box-shadow: 0 -6px 22px -4px color-mix(in srgb, var(--g) 70%, transparent); pointer-events: none; }
-.so .cw-lp::before { content: ""; position: absolute; left: 50%; top: 50%; width: 22%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--g); box-shadow: 0 0 10px var(--g), 0 0 22px var(--g); }
-.so .cw-lp::after { content: ""; position: absolute; left: -9%; right: -9%; bottom: -6px; height: 7px; border-radius: 0 0 8px 8px; background: linear-gradient(#CFCFD6, #8D8D96); border: 2px solid #0F0E0D; }
-@media (prefers-reduced-motion: no-preference) {
-  .lift .so:not(.in) .cw-lp { opacity: 0; }
-  .so.in .cw-lp { animation: cwLpIn .5s ease-out both; animation-delay: calc(var(--d, 0s) + .8s); }
-  .so.in .cw-lp::before { animation: cwLpGlow 1.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
-  .so.in .cw-so { animation: cwDrop .95s cubic-bezier(.3, 1.5, .5, 1) both, cwTyping .42s steps(2, jump-none) 1.6s infinite alternate; animation-delay: var(--d, 0s), calc(var(--d, 0s) + 1.6s); }
-}
-@keyframes cwLpIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes cwLpGlow { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+/* 13. Every character works at a laptop: dark lid, glowing code scrolling up the screen, keyboard deck */
+.cw-lap { position: absolute; left: 50%; bottom: -22%; z-index: 6; display: block; width: 150%; height: 54%; translate: -50% 0; font-style: normal; pointer-events: none; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .35)); }
+.cw-lap .lid { position: absolute; left: 6%; right: 6%; top: 0; bottom: 14%; display: block; overflow: hidden; border: 2px solid #0F0E0D; border-bottom: 0; border-radius: 8px 8px 2px 2px; background: linear-gradient(165deg, #34343C, #14141A 70%); box-shadow: 0 -6px 22px -6px color-mix(in srgb, var(--g) 80%, transparent), inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.cw-lap .lid::before { content: ""; position: absolute; left: 50%; top: 4px; width: 4px; height: 4px; translate: -50% 0; border-radius: 50%; background: #55555E; }
+.cw-lap .code { position: absolute; left: 14%; right: 14%; top: 18%; height: 200%; display: block; background: repeating-linear-gradient(180deg, var(--g) 0 2px, transparent 2px 6px), repeating-linear-gradient(180deg, #fff 0 2px, transparent 2px 6px); background-size: 72% 100%, 28% 100%; background-position: 0 0, 100% 0; background-repeat: no-repeat; -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 2px, transparent 2px 6px); mask-image: repeating-linear-gradient(180deg, #000 0 2px, transparent 2px 6px); opacity: .95; filter: drop-shadow(0 0 3px var(--g)); }
+.cw-lap::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 15%; border: 2px solid #0F0E0D; border-radius: 1px 1px 9px 9px; background: linear-gradient(#DADAE0, #9B9BA6); }
+@media (prefers-reduced-motion: no-preference) { .cw-lap .code { animation: cwCode 2.2s steps(9, end) infinite; animation-delay: var(--cd, 0s); } .so .cw-so { animation: cwDrop .95s cubic-bezier(.3, 1.5, .5, 1) both, cwTyping .42s steps(2, jump-none) 1.6s infinite alternate; animation-delay: var(--d, 0s), calc(var(--d, 0s) + 1.6s); } }
+@keyframes cwCode { to { transform: translateY(-18px); } }
 @keyframes cwTyping { from { translate: 0 0; } to { translate: 0 -2px; } }
+.c3w.cw-in .cw-lap { bottom: -10%; }
+.cw-rm .cw-lap { bottom: -8%; }
