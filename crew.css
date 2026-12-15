@@ -161,3 +161,91 @@
   .cw-st, .c3w, .cw-k, .cw-mq div, .fc > b, .c2, .tile.cw .cw-sit { animation: none !important; }
   .c3, .cw-k, :root .show .tile.cw { transition: none; }
 }
+
+/* ---------- 7. Second pass: scroll-linked depth, crossing bands, drag, sparks, badge, bolder services, crew sign-off ---------- */
+.c3 { transform: translate3d(calc(var(--mx, 0) * var(--d, 30) * 1px), calc(var(--my, 0) * var(--d, 30) * 1px + var(--sc, 0) * var(--d, 30) * -3px), 0) rotateX(calc(var(--rx, -12deg) - var(--my, 0) * 22deg)) rotateY(calc(var(--ry, -24deg) + var(--mx, 0) * 30deg + var(--sc, 0) * 150deg)) rotateZ(var(--rz, 0deg)); }
+.cw-k { transform: translate3d(calc(var(--mx, 0) * var(--d, 12) * 1px), calc(var(--my, 0) * var(--d, 12) * 1px + var(--sc, 0) * var(--d, 12) * -3px), 0) rotateX(calc(var(--my, 0) * -7deg + var(--sc, 0) * 16deg)) rotateY(calc(var(--mx, 0) * 9deg)) rotate(var(--r, 0deg)); }
+.cw-stage .c3w { touch-action: none; cursor: grab; transition: translate .75s var(--sp); }
+.cw-stage .c3w.drag { transition: none; animation-play-state: paused; cursor: grabbing; z-index: 6; }
+.c3w.cw-in { position: relative; display: inline-block; --s: .74em; margin-left: .2em; vertical-align: -.05em; animation-delay: .35s, 1.15s; }
+.cw-sp { position: fixed; z-index: 60; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 2.5px solid var(--k); border-radius: 30%; background: var(--c); pointer-events: none; animation: cwSpk .62s cubic-bezier(.2, .8, .3, 1) forwards; }
+@keyframes cwSpk { to { transform: translate(var(--bx), var(--by)) rotate(220deg) scale(.2); opacity: 0; } }
+.c2:not(.mk-v .c2), .c3w { cursor: pointer; }
+
+.cw-arw { position: relative; display: inline-block; width: .6em; height: .6em; margin-left: .2em; vertical-align: -.02em; border: 3px solid var(--k); border-radius: 50%; background: var(--co); box-shadow: 3px 4px 0 var(--k); animation: cwNod 1.7s var(--sp) infinite; }
+.cw-arw::before { content: ""; position: absolute; left: 50%; top: 50%; width: .19em; height: .19em; border-right: .075em solid var(--k); border-bottom: .075em solid var(--k); transform: translate(-50%, -68%) rotate(45deg); }
+@keyframes cwNod { 0%, 100% { transform: translateY(-.04em); } 50% { transform: translateY(.07em); } }
+
+.cw-badge { position: absolute; left: 34%; bottom: 6px; width: 128px; height: 128px; display: none; }
+.cw-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: cwTurn 22s linear infinite; }
+.cw-badge circle { fill: var(--ye); stroke: var(--k); stroke-width: 3; }
+.cw-badge text { fill: var(--k); font: 800 11.5px/1 var(--font-h); letter-spacing: .08em; }
+.cw-badge .c2 { position: absolute; left: 50%; top: 50%; --s: 50px; margin: -25px 0 0 -25px; box-shadow: 3px 4px 0 var(--k); }
+@keyframes cwTurn { to { transform: rotate(360deg); } }
+@media (min-width: 900px) { .cw-badge { display: block; } }
+
+.cw-mqw { display: grid; grid-template-columns: minmax(0, 1fr); padding: 44px 0 50px; }
+.cw-mq { grid-area: 1 / 1; align-self: center; min-width: 0; transform: rotate(-2.3deg) skewX(var(--sk, 0deg)); transition: transform .45s var(--sp); position: relative; z-index: 1; }
+.cw-mq.b2 { z-index: 0; background: var(--co); color: var(--k); border-block: 3px solid var(--k); transform: rotate(2.3deg) skewX(calc(var(--sk, 0deg) * -1)); }
+.cw-mq.b2 div { animation-direction: reverse; animation-duration: 38s; }
+.cw-mq.b2 span::after { background: var(--ye); border: 2px solid var(--k); }
+
+:root .wb-card:nth-child(6n+1) { --t: #C9D6FF; } :root .wb-card:nth-child(6n+2) { --t: #FFE08F; } :root .wb-card:nth-child(6n+3) { --t: #B5EEDB; }
+:root .wb-card:nth-child(6n+4) { --t: #FFC2B4; } :root .wb-card:nth-child(6n+5) { --t: #DCD2FF; } :root .wb-card:nth-child(6n) { --t: #FFCFE1; }
+:root:root .wb-grid .wb-card { background: var(--t); }
+:root .wb-card { --c: #161311 !important; rotate: var(--wr, 0deg); transition: transform .28s var(--sp), rotate .28s var(--sp), box-shadow .25s; }
+:root .wb-card:nth-child(odd) { --wr: -1.1deg; } :root .wb-card:nth-child(even) { --wr: .9deg; }
+:root .wb-card:hover, :root .wb-card:focus-within { rotate: 0deg; transform: translate(-3px, -7px) scale(1.03); box-shadow: 11px 14px 0 var(--k); z-index: 2; }
+
+.so .cw-so { position: absolute; left: calc(var(--x) * 1%); bottom: var(--y); --s: max(calc(.19em * var(--m, 1)), 30px); rotate: var(--r, 0deg); box-shadow: 3px 4px 0 var(--k); }
+@media (prefers-reduced-motion: no-preference) {
+  .lift .so:not(.in) .cw-so { opacity: 0; }
+  .so.in .cw-so { animation: cwDrop .95s cubic-bezier(.3, 1.5, .5, 1) both; animation-delay: var(--d, 0s); }
+}
+@keyframes cwDrop { from { opacity: 0; transform: translateY(-1.1em) rotate(-28deg); } }
+
+:root .show .tile.cw.mid .vis { transform: translateZ(70px) rotate(-2deg); }
+:root .show .tile.cw.mid { box-shadow: 12px 14px 0 var(--k); }
+@media (hover: none) { :root .show .tile.cw { transition: box-shadow .3s; } :root .show .tile.cw .vis { transition: transform .5s var(--sp); } }
+@media (prefers-reduced-motion: reduce) { .cw-arw, .cw-badge svg, .so .cw-so { animation: none !important; } .cw-mq, :root .wb-card { transition: none; } }
+@media (max-width: 899px) { .cw-stage { --pt: 101%; } :root .show .work { margin-top: 56px; } .so .cw-so { --s: max(calc(.19em * var(--m, 1)), 21px); border-width: 2px; } }
+
+/* ---------- 8. Third pass: better-looking characters, and characters that move on their own ---------- */
+.c2, .c3 > .f { background-image: radial-gradient(circle at 15% 68%, rgba(226, 40, 84, .36) 0 7.5%, transparent 10.5%), radial-gradient(circle at 85% 68%, rgba(226, 40, 84, .36) 0 7.5%, transparent 10.5%), radial-gradient(85% 62% at 22% 8%, rgba(255, 255, 255, .55), transparent 62%), linear-gradient(165deg, transparent 55%, rgba(22, 19, 17, .18)); }
+.fc:not(.e2) > b { background: radial-gradient(circle at calc(40% + var(--px, 0) * 24%) calc(42% + var(--py, 0) * 24%), #fff 0 11%, transparent 14%), radial-gradient(circle at calc(50% + var(--px, 0) * 24%) calc(55% + var(--py, 0) * 24%), var(--k) 0 41%, transparent 45%), #fff; }
+.fc:not(.e1):not(.e4) > b { top: 27%; width: 24%; height: 31%; }
+.fc:not(.e1):not(.e4) > b:nth-of-type(1) { left: 19%; } .fc:not(.e1):not(.e4) > b:nth-of-type(2) { right: 19%; }
+:root .c2[data-a="hop"] { animation: cwHop .7s var(--sp); }
+:root .c2[data-a="wig"] { animation: cwWig .85s ease-in-out; }
+:root .c2[data-a="tw"] { animation: cwTw .9s var(--sp); }
+@keyframes cwWig { 20% { transform: rotate(-14deg); } 45% { transform: rotate(12deg); } 70% { transform: rotate(-7deg); } }
+@keyframes cwTw { 40% { transform: translateY(-14px) scaleX(-1); } 80% { transform: translateY(0) scaleX(1); } }
+.c3w.was:not(.hop) { animation: cwBob 4.6s ease-in-out infinite; }
+.cw-stage .c3w:not(.hop) { animation: cwPop .8s var(--sp) backwards, cwDrift 9s ease-in-out infinite; animation-delay: var(--dl, 0s), calc(.8s + var(--dl, 0s)); }
+.cw-stage .c3w:nth-of-type(2n):not(.hop) { animation-duration: .8s, 12s; animation-direction: normal, reverse; }
+.cw-stage .c3w:nth-of-type(3n):not(.hop) { animation-duration: .8s, 15s; }
+.cw-stage .c3w.was:not(.hop) { animation-name: cwDrift; animation-duration: 10s; animation-delay: 0s; animation-fill-mode: none; animation-direction: normal; }
+@keyframes cwDrift { 0%, 100% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(18px, -20px) rotate(6deg); } 50% { transform: translate(-6px, -34px) rotate(-3deg); } 75% { transform: translate(-22px, -10px) rotate(-7deg); } }
+
+.cw-roam { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 30; pointer-events: none; }
+.cw-rm { position: absolute; left: 0; top: 0; display: block; width: var(--s); height: var(--s); opacity: 0; perspective: 520px; will-change: transform; }
+.cw-rm .c3w { position: absolute; inset: 0; width: auto; height: auto; pointer-events: none; animation: none; }
+.cw-rm .c3 { --rx: -8deg; --ry: -8deg; --d: 0; transition: transform .35s var(--sp); }
+.cw-rm .c3 > .m::after { display: none; }
+.c3 > .lg { position: absolute; left: 24%; top: 97%; width: 13%; height: 23%; border-radius: 0 0 3px 3px; background: var(--k); transform-origin: 50% 0; }
+.c3 > .lg.r { left: auto; right: 24%; }
+.c3 > .lg::after { content: ""; position: absolute; left: -50%; right: -50%; bottom: -2px; height: 40%; border-radius: 45% 45% 3px 3px; background: var(--k); }
+.cw-rm.walk .c3w { animation: cwStep .32s ease-in-out infinite alternate; }
+.cw-rm.walk .lg { animation: cwLeg .32s ease-in-out infinite alternate; }
+.cw-rm.walk .lg.r { animation-direction: alternate-reverse; }
+.cw-rm.jump .lg { transform: rotate(20deg) scaleY(.8); } .cw-rm.jump .lg.r { transform: rotate(-20deg) scaleY(.8); }
+.cw-rm.jump.flip .c3w { animation: cwFlip var(--jt, .8s) ease-in-out; }
+.cw-rm.land .c3w { animation: cwLand .4s var(--sp); }
+.cw-rm .c3w.hop { animation: cwSpin .95s var(--sp); }
+.cw-sh { position: absolute; left: 6%; right: 6%; top: 119%; height: 10%; border-radius: 50%; background: rgba(22, 19, 17, .2); transition: transform .3s, opacity .3s; }
+.cw-rm.jump .cw-sh { transform: scale(.35); opacity: 0; }
+@keyframes cwStep { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-4px) rotate(3deg); } }
+@keyframes cwLeg { from { transform: rotate(-32deg); } to { transform: rotate(32deg); } }
+@keyframes cwFlip { to { transform: rotate(360deg); } }
+@keyframes cwLand { 0% { transform: translateY(9%) scale(1.2, .76); } }
+@media print { .cw-roam, .cw-bud { display: none; } }
