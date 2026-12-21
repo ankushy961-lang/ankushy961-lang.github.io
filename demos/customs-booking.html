@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Customs booking and enquiry · Example Customs &amp; Freight (demo)</title>
+<style>
+:root{--bg:#f6f7f9;--card:#ffffff;--tx:#12151c;--mut:#4b5263;--dim:#6b7285;--line:#dde1e8;--line2:#c4cad6;--acc:#1d4ed8;--acc-tx:#ffffff;--acc-soft:#e8efff;--err:#b42318;--err-soft:#fdecea;--ok:#15803d;--warn-soft:#fff6e0;--warn-tx:#6b4a00;--focus:#1d4ed8;--shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);--r:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0f14;--card:#141821;--tx:#e8eaf0;--mut:#b4bac8;--dim:#9aa1b2;--line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.20);--acc:#93c5fd;--acc-tx:#0b1b3a;--acc-soft:rgba(147,197,253,.12);--err:#ff8a80;--err-soft:rgba(255,138,128,.10);--ok:#4ade80;--warn-soft:rgba(224,164,88,.12);--warn-tx:#f3c98b;--focus:#93c5fd;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+@media (prefers-color-scheme:dark){body{background:radial-gradient(1100px 520px at 85% -10%,rgba(147,197,253,.07),transparent 60%),radial-gradient(800px 480px at -10% 110%,rgba(122,167,255,.06),transparent 60%),var(--bg)}}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--card);padding:8px 12px;border-radius:8px;z-index:9}.skip:focus{left:8px}
+.demo{background:var(--warn-soft);color:var(--warn-tx);font-size:14px;padding:10px 16px;text-align:center;border-bottom:1px solid var(--line)}
+.demo strong{font-weight:650}
+header{max-width:760px;margin:0 auto;padding:22px 18px 6px;display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--acc),#0ea5e9);display:grid;place-items:center;flex:none}
+.logo svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand b{display:block;font-size:17px;letter-spacing:.2px}.brand span{color:var(--dim);font-size:13.5px}
+.tag{margin-left:auto;font-size:12px;border:1px solid var(--line2);border-radius:99px;padding:3px 10px;color:var(--mut);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:6px 14px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 18px}
+@media (min-width:640px){.card{padding:30px 32px}}
+h1{font-size:24px;line-height:1.25;margin:4px 0 6px;letter-spacing:-.2px}
+.intro{color:var(--mut);margin:0 0 14px}
+.progress{margin:14px 0 18px}
+.progress .meta{display:flex;justify-content:space-between;font-size:13.5px;color:var(--dim);margin-bottom:8px}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .35s ease}
+.steps{display:none;list-style:none;margin:12px 0 0;padding:0;gap:6px;flex-wrap:wrap}
+@media (min-width:640px){.steps{display:flex}}
+.steps li{font-size:12.5px;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.steps li.done{color:var(--ok);border-color:transparent;background:var(--acc-soft)}.steps li.now{color:var(--tx);border-color:var(--acc);font-weight:600}
+section[data-step]{display:none}section[data-step].on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:20px;margin:0 0 4px;outline:none}.lead{color:var(--mut);margin:0 0 18px;font-size:15px}
+fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}legend{font-weight:600;padding:0;margin:0 0 8px;font-size:15.5px}
+.grid{display:grid;gap:14px}@media (min-width:640px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:2fr 1fr 1fr}}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+label,.lbl{font-weight:600;font-size:15px}.opt{font-weight:400;color:var(--dim);font-size:13.5px}
+.hint{color:var(--dim);font-size:13.5px;margin-top:-2px}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;min-height:48px;border:1.5px solid var(--line2);border-radius:11px;background:var(--card);color:var(--tx);padding:11px 13px;font:inherit;font-size:16px;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 28%,transparent)}
+[aria-invalid=true]{border-color:var(--err)!important;background:var(--err-soft)}
+.err{color:var(--err);font-size:14px;font-weight:600;margin:0;display:none}.err.show{display:flex;gap:6px;align-items:flex-start}
+.err.show::before{content:"!";flex:none;width:18px;height:18px;border-radius:50%;background:var(--err);color:var(--card);font-size:12px;display:grid;place-items:center;margin-top:2px}
+.yn{display:flex;gap:8px;flex-wrap:wrap}
+.choice{position:relative}.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice span{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 16px;border:1.5px solid var(--line2);border-radius:11px;cursor:pointer;user-select:none;font-weight:500;transition:background .15s,border-color .15s}
+.choice input:checked+span{border-color:var(--acc);background:var(--acc-soft);font-weight:600}
+.choice input:focus-visible+span{box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 35%,transparent)}
+.choice input[type=checkbox]+span::before,.choice input[type=radio]+span::before{content:"";width:18px;height:18px;border:1.5px solid var(--line2);border-radius:5px;flex:none;background:var(--card)}
+.choice input[type=radio]+span::before{border-radius:50%}
+.choice input:checked+span::before{background:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 3px var(--card)}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.q legend{font-weight:600;font-size:15px;float:left;width:100%;margin-bottom:10px}.q legend+*{clear:both}
+.q .more{margin-top:12px;display:none}.q .more.on{display:block}
+.rows .row{display:grid;grid-template-columns:1fr;gap:10px;border:1px dashed var(--line2);border-radius:12px;padding:12px;margin-bottom:10px;position:relative}
+@media (min-width:640px){.rows .row{grid-template-columns:1fr 1fr auto;align-items:end}}
+.rows .row .f{margin:0}
+.btn{appearance:none;border:1.5px solid transparent;border-radius:12px;min-height:48px;padding:11px 20px;font:inherit;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.primary{background:var(--acc);color:var(--acc-tx)}.primary:hover{filter:brightness(1.05)}
+.ghost{background:transparent;border-color:var(--line2);color:var(--tx)}.ghost:hover{background:var(--acc-soft)}
+.link{background:none;border:0;color:var(--acc);font-weight:600;cursor:pointer;padding:6px 2px;min-height:44px;font:inherit;text-decoration:underline;text-underline-offset:3px}
+.nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.nav .btn{flex:1}@media (min-width:640px){.nav .btn{flex:0 0 auto;min-width:150px}}
+.summary-err{display:none;border:1.5px solid var(--err);background:var(--err-soft);border-radius:12px;padding:14px 16px;margin-bottom:18px;outline:none}
+.summary-err.on{display:block}.summary-err h3{margin:0 0 6px;font-size:16px;color:var(--err)}.summary-err ul{margin:0;padding-left:20px}.summary-err a{color:var(--err);font-weight:600}
+.counter{font-size:13px;color:var(--dim);text-align:right}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:6px 0 16px}summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+.sig{font-family:"Segoe Script","Brush Script MT",cursive;font-size:22px}
+.review h3{display:flex;justify-content:space-between;align-items:center;font-size:16px;margin:18px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+dl{display:grid;grid-template-columns:minmax(120px,40%) 1fr;gap:6px 14px;margin:0;font-size:15px}dt{color:var(--dim)}dd{margin:0;overflow-wrap:anywhere}
+.done-wrap{text-align:center;padding:8px 0 4px}.tick{width:64px;height:64px;border-radius:50%;background:var(--acc-soft);display:grid;place-items:center;margin:0 auto 12px}
+.tick svg{width:32px;height:32px;stroke:var(--acc);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ref{display:inline-block;font-family:Consolas,ui-monospace,monospace;background:var(--acc-soft);padding:4px 10px;border-radius:8px;margin:6px 0 10px}
+.note{background:var(--warn-soft);color:var(--warn-tx);border-radius:12px;padding:12px 14px;font-size:14px;text-align:left;margin:14px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+footer{max-width:760px;margin:0 auto;padding:0 18px 36px;color:var(--dim);font-size:13px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#printout{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff!important;color:#000;font-size:10.5pt;line-height:1.35}
+  .demo,header,main,footer{display:none!important}
+  #printout{display:block}
+  #printout h1{font-size:15pt;margin:0 0 2mm}#printout .sub{font-size:9.5pt;color:#333;margin:0 0 3mm}
+  #printout h3{font-size:11pt;margin:3mm 0 1mm;border-bottom:.6pt solid #999;padding-bottom:.6mm}
+  #printout dl{grid-template-columns:42mm 1fr;gap:.6mm 4mm;font-size:9.5pt}#printout dt{color:#444}
+  #printout .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}
+  #printout .foot{margin-top:4mm;font-size:8.5pt;color:#444;border-top:.6pt solid #999;padding-top:1.5mm}
+}
+.more{display:none}.more.on{display:block}
+.total{font-weight:650}
+.missing{color:var(--err);font-weight:600}
+</style>
+</head>
+<body>
+<a class="skip" href="#form">Skip to the form</a>
+<div class="demo" role="note"><strong>Demonstration only.</strong> Example Customs &amp; Freight is a fictional business. Please don't enter real shipment or company details. Nothing you type is stored or sent anywhere.</div>
+<header>
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17h18l-2 4H5z"/><path d="M5 17V9h6v8M11 12h7v5"/><path d="M8 9V5h2"/></svg></div>
+  <div class="brand"><b>Example Customs &amp; Freight</b><span>Sample Port · fictional customs broker</span></div>
+  <span class="tag">Demo</span>
+</header>
+
+<main id="main">
+ <div class="card">
+  <form id="form" novalidate autocomplete="off" aria-labelledby="title">
+   <div id="formview">
+    <h1 id="title">Customs booking and enquiry</h1>
+    <p class="intro">About 6 minutes. Book an import clearance, send an export shipping instruction, or ask for a quote, without filling in a PDF.</p>
+    <button type="button" class="link" id="sample">Fill with sample (fictional) answers</button>
+    <div class="progress" aria-hidden="true">
+      <div class="meta"><span id="stepname">Request and contact</span><span id="stepcount">Step 1 of 7</span></div>
+      <div class="bar"><i id="barfill"></i></div>
+      <ol class="steps" id="steplist"></ol>
+    </div>
+    <p class="sr" id="live" aria-live="polite"></p>
+
+    <div class="summary-err" id="errsum" tabindex="-1" role="alert" aria-labelledby="errsum-h">
+      <h3 id="errsum-h">Please check the following</h3><ul id="errlist"></ul>
+    </div>
+
+    <!-- STEP 1 -->
+    <section data-step="1" data-name="Request and contact" aria-labelledby="h1s">
+     <h2 id="h1s" tabindex="-1">Request and contact</h2>
+     <p class="lead">Tell us what you need and who we should talk to about it.</p>
+     <fieldset id="rtype" aria-describedby="rtype-err"><legend>What do you need?</legend>
+      <div class="yn"><label class="choice"><input type="radio" name="rtype" value="Import clearance booking"><span>Import clearance booking</span></label><label class="choice"><input type="radio" name="rtype" value="Export shipping instruction"><span>Export shipping instruction</span></label><label class="choice"><input type="radio" name="rtype" value="Quote or general enquiry"><span>Quote or general enquiry</span></label></div>
+      <p class="err" id="rtype-err"></p>
+     </fieldset>
+     <div class="f"><label for="company">Business name</label><input type="text" id="company" name="company" autocomplete="organization" maxlength="100" aria-describedby="company-err"><p class="err" id="company-err"></p></div>
+     <div class="f"><label for="bizno">Business number <span class="opt">(optional)</span></label><span class="hint" id="bizno-hint">11 digits. Leave blank if you are importing as a private individual.</span><input type="text" id="bizno" name="bizno" inputmode="numeric" maxlength="14" aria-describedby="bizno-hint bizno-err"><p class="err" id="bizno-err"></p></div>
+     <div class="f"><label for="cname">Your full name</label><input type="text" id="cname" name="cname" autocomplete="name" maxlength="80" aria-describedby="cname-err"><p class="err" id="cname-err"></p></div>
+     <div class="grid g2">
+      <div class="f"><label for="phone">Phone number</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="phone-err"><p class="err" id="phone-err"></p></div>
+      <div class="f"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="email-err"><p class="err" id="email-err"></p></div>
+     </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section data-step="2" data-name="Shipment" aria-labelledby="h2s">
+     <h2 id="h2s" tabindex="-1">Shipment</h2>
+     <p class="lead">How the goods travel and when they are due.</p>
+     <fieldset id="mode" aria-describedby="mode-err"><legend>How is it shipped?</legend>
+      <div class="yn"><label class="choice"><input type="radio" name="mode" value="Sea, full container (FCL)"><span>Sea, full container</span></label><label class="choice"><input type="radio" name="mode" value="Sea, shared container (LCL)"><span>Sea, shared container</span></label><label class="choice"><input type="radio" name="mode" value="Air freight"><span>Air freight</span></label></div>
+      <p class="err" id="mode-err"></p>
+     </fieldset>
+     <div class="grid g2">
+      <div class="f"><label for="country" id="country-l">Country the goods come from</label><select id="country" name="country" aria-describedby="country-err"><option value="">Choose…</option><option>China</option><option>India</option><option>Japan</option><option>South Korea</option><option>Singapore</option><option>Thailand</option><option>Vietnam</option><option>Indonesia</option><option>New Zealand</option><option>United States</option><option>United Kingdom</option><option>Germany</option><option>Other</option></select><p class="err" id="country-err"></p></div>
+      <div class="f"><label for="port" id="port-l">Port or airport of loading</label><input type="text" id="port" name="port" maxlength="60" aria-describedby="port-err"><p class="err" id="port-err"></p></div>
+     </div>
+     <div class="grid g2">
+      <div class="f"><label for="eta" id="eta-l">Estimated arrival date</label><input type="date" id="eta" name="eta" aria-describedby="eta-err"><p class="err" id="eta-err"></p></div>
+      <div class="f"><label for="billref">Bill of lading or air waybill number <span class="opt">(optional)</span></label><input type="text" id="billref" name="billref" maxlength="30" aria-describedby="billref-err"><p class="err" id="billref-err"></p></div>
+     </div>
+     <div class="more" id="fcl-more">
+      <div class="grid g2">
+       <div class="f"><label for="ccount">Number of containers</label><input type="text" id="ccount" name="ccount" inputmode="numeric" maxlength="3" aria-describedby="ccount-err"><p class="err" id="ccount-err"></p></div>
+       <div class="f"><label for="csize">Container size</label><select id="csize" name="csize" aria-describedby="csize-err"><option value="">Choose…</option><option>20 ft</option><option>40 ft</option><option>40 ft high cube</option><option>Refrigerated</option></select><p class="err" id="csize-err"></p></div>
+      </div>
+     </div>
+     <div class="more" id="loose-more">
+      <div class="grid g2">
+       <div class="f"><label for="pkgs">Number of packages</label><input type="text" id="pkgs" name="pkgs" inputmode="numeric" maxlength="5" aria-describedby="pkgs-err"><p class="err" id="pkgs-err"></p></div>
+       <div class="f"><label for="weight">Total gross weight (kg)</label><input type="text" id="weight" name="weight" inputmode="decimal" maxlength="9" aria-describedby="weight-err"><p class="err" id="weight-err"></p></div>
+      </div>
+     </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section data-step="3" data-name="Goods" aria-labelledby="h3s">
+     <h2 id="h3s" tabindex="-1">Goods</h2>
+     <p class="lead">One line per type of goods, as on the commercial invoice.</p>
+     <div class="rows" id="goodsrows"></div>
+     <button type="button" class="btn ghost" id="addgoods">Add another line</button>
+     <div class="grid g2" style="margin-top:16px">
+      <div class="f"><label for="currency">Invoice currency</label><select id="currency" name="currency" aria-describedby="currency-err"><option value="">Choose…</option><option>AUD</option><option>USD</option><option>CNY</option><option>EUR</option><option>GBP</option><option>INR</option><option>JPY</option><option>NZD</option></select><p class="err" id="currency-err"></p></div>
+      <div class="f"><label for="incoterm">Delivery terms (Incoterm)</label><span class="hint" id="incoterm-hint">Shown on the invoice, for example FOB or CIF. Choose "Not sure" if it isn't.</span><select id="incoterm" name="incoterm" aria-describedby="incoterm-hint incoterm-err"><option value="">Choose…</option><option>EXW</option><option>FCA</option><option>FOB</option><option>CFR</option><option>CIF</option><option>DAP</option><option>DDP</option><option>Not sure</option></select><p class="err" id="incoterm-err"></p></div>
+     </div>
+     <p class="hint">Invoice total: <strong class="total" id="goodstotal">0.00</strong></p>
+    </section>
+
+    <!-- STEP 4 -->
+    <section data-step="4" data-name="Checks and documents" aria-labelledby="h4s">
+     <h2 id="h4s" tabindex="-1">Checks and documents</h2>
+     <p class="lead">These answers tell the broker what has to be cleared and what is still missing.</p>
+     <fieldset class="q" id="dg" aria-describedby="dg-err"><legend>Does the shipment contain dangerous goods (for example batteries, aerosols or chemicals)?</legend>
+      <div class="yn"><label class="choice"><input type="radio" name="dg" value="yes"><span>Yes</span></label><label class="choice"><input type="radio" name="dg" value="no"><span>No</span></label></div>
+      <p class="err" id="dg-err"></p>
+      <div class="more" id="dg-more"><div class="f" style="margin:0"><label for="un">UN number</label><span class="hint" id="un-hint">On the safety data sheet, for example UN 3480.</span><input type="text" id="un" name="un" maxlength="8" aria-describedby="un-hint un-err"><p class="err" id="un-err"></p></div></div>
+     </fieldset>
+     <fieldset class="q" id="timber" aria-describedby="timber-err"><legend>Is any timber or wooden packaging used (pallets, crates, dunnage)?</legend>
+      <div class="yn"><label class="choice"><input type="radio" name="timber" value="yes"><span>Yes</span></label><label class="choice"><input type="radio" name="timber" value="no"><span>No</span></label></div>
+      <p class="err" id="timber-err"></p>
+      <div class="more" id="timber-more"><div class="f" style="margin:0"><label for="treat">Is it treated and marked?</label><select id="treat" name="treat" aria-describedby="treat-err"><option value="">Choose…</option><option>Yes, marked to the international standard (ISPM 15)</option><option>Treated, with a certificate</option><option>Not sure</option></select><p class="err" id="treat-err"></p></div></div>
+     </fieldset>
+     <fieldset id="docs" aria-describedby="docs-err"><legend>Which documents do you already have? <span class="opt">(tick all that apply)</span></legend>
+      <div class="yn"><label class="choice"><input type="checkbox" name="docs" value="Commercial invoice"><span>Commercial invoice</span></label><label class="choice"><input type="checkbox" name="docs" value="Packing list"><span>Packing list</span></label><label class="choice"><input type="checkbox" name="docs" value="Bill of lading or air waybill"><span>Bill of lading or air waybill</span></label><label class="choice"><input type="checkbox" name="docs" value="Certificate of origin"><span>Certificate of origin</span></label><label class="choice"><input type="checkbox" name="docs" value="None yet" id="docsnone"><span>None yet</span></label></div>
+      <p class="err" id="docs-err"></p>
+     </fieldset>
+    </section>
+
+    <!-- STEP 5 -->
+    <section data-step="5" data-name="Delivery and notes" aria-labelledby="h5s">
+     <h2 id="h5s" tabindex="-1">Delivery and notes</h2>
+     <p class="lead">Whether we should arrange transport once the goods are cleared.</p>
+     <fieldset class="q" id="deliver" aria-describedby="deliver-err"><legend>Do you need delivery after clearance?</legend>
+      <div class="yn"><label class="choice"><input type="radio" name="deliver" value="yes"><span>Yes</span></label><label class="choice"><input type="radio" name="deliver" value="no"><span>No, I will collect</span></label></div>
+      <p class="err" id="deliver-err"></p>
+      <div class="more" id="deliver-more">
+       <div class="f"><label for="dstreet">Delivery street address</label><input type="text" id="dstreet" name="dstreet" maxlength="120" aria-describedby="dstreet-err"><p class="err" id="dstreet-err"></p></div>
+       <div class="grid g2">
+        <div class="f"><label for="dtown">Town or suburb</label><input type="text" id="dtown" name="dtown" maxlength="60" aria-describedby="dtown-err"><p class="err" id="dtown-err"></p></div>
+        <div class="f"><label for="dpost">Postcode</label><input type="text" id="dpost" name="dpost" maxlength="10" aria-describedby="dpost-err"><p class="err" id="dpost-err"></p></div>
+       </div>
+       <fieldset id="forklift" aria-describedby="forklift-err" style="margin:0"><legend>Is there a forklift or loading dock on site?</legend>
+        <div class="yn"><label class="choice"><input type="radio" name="forklift" value="Yes"><span>Yes</span></label><label class="choice"><input type="radio" name="forklift" value="No, needs a tail-lift truck"><span>No, needs a tail-lift truck</span></label></div>
+        <p class="err" id="forklift-err"></p>
+       </fieldset>
+      </div>
+     </fieldset>
+     <div class="f"><label for="notes">Anything else we should know? <span class="opt">(optional)</span></label><textarea id="notes" name="notes" maxlength="500" aria-describedby="notes-count"></textarea><span class="counter" id="notes-count">0 of 500 characters</span></div>
+    </section>
+
+    <!-- STEP 6 -->
+    <section data-step="6" data-name="Confirm" aria-labelledby="h6s">
+     <h2 id="h6s" tabindex="-1">Confirm</h2>
+     <p class="lead">A real booking would be followed by the broker's own authority form; this step only confirms the request.</p>
+     <fieldset id="consent" aria-describedby="consent-err"><legend>Please confirm</legend>
+      <div class="yn" style="flex-direction:column;align-items:stretch">
+       <label class="choice"><input type="checkbox" name="consent" value="1"><span>The details above are correct to the best of my knowledge.</span></label>
+       <label class="choice"><input type="checkbox" name="consent" value="2"><span>I understand this is a request, not a customs entry, and the broker will confirm by phone or email.</span></label>
+      </div>
+      <p class="err" id="consent-err"></p>
+     </fieldset>
+     <div class="f"><label for="sig">Type your full name to confirm</label><input type="text" id="sig" name="sig" class="sig" maxlength="80" aria-describedby="sig-err"><p class="err" id="sig-err"></p></div>
+     <p class="hint">Date: <strong id="today"></strong></p>
+    </section>
+
+    <!-- STEP 7: REVIEW -->
+    <section data-step="7" data-name="Check your answers" aria-labelledby="h7s" class="review">
+     <h2 id="h7s" tabindex="-1">Check your answers</h2>
+     <p class="lead">Use <em>Change</em> to correct anything before you submit.</p>
+     <div id="reviewbody"></div>
+    </section>
+
+    <div class="nav">
+     <button type="button" class="btn ghost" id="back">Back</button>
+     <button type="submit" class="btn primary" id="next">Continue</button>
+    </div>
+   </div>
+
+   <!-- CONFIRMATION -->
+   <div id="doneview" hidden>
+    <div class="done-wrap">
+     <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+     <h1 id="donetitle" tabindex="-1">Thank you, <span id="donename"></span></h1>
+     <p class="intro">Your request is complete. At a real broker it would arrive in the operations inbox as the summary below, with the missing documents listed first.</p>
+     <div class="ref" id="ref"></div>
+    </div>
+    <div class="note"><strong>Demo:</strong> nothing was stored or sent. Closing or refreshing this page erases everything you entered.</div>
+    <div class="review" id="donebody"></div>
+    <div class="actions"><button type="button" class="btn primary" id="print">Print or save as PDF</button><button type="button" class="btn ghost" id="restart">Start again</button></div>
+   </div>
+  </form>
+ </div>
+</main>
+<footer>Fictional demo by Ankush Yadav · No real broker, shipment or data · Works offline</footer>
+<div id="printout" aria-hidden="true"></div>
+
+<script>
+(() => {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const form = $("#form"), sections = $$("section[data-step]"), TOTAL = sections.length;
+const DOCS = ["Commercial invoice", "Packing list", "Bill of lading or air waybill", "Certificate of origin"];
+let step = 1, attempted = new Set(), ref = "";
+const today = new Date(), iso = d => d.toISOString().slice(0, 10), DAY = 864e5;
+const fmt = s => { if (!s) return ""; const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }); };
+$("#today").textContent = fmt(iso(today));
+$("#steplist").innerHTML = sections.map(s => `<li>${s.dataset.name}</li>`).join("");
+
+// goods lines
+const ROW = { box: "#goodsrows", a: ["Goods description", "Invoice value"], max: 15 };
+let rowSeq = 0;
+function addRow(v1 = "", v2 = "") {
+  const box = $(ROW.box); if (box.children.length >= ROW.max) return;
+  const n = ++rowSeq, div = document.createElement("div"); div.className = "row";
+  div.innerHTML = `<div class="f"><label for="g${n}a">${ROW.a[0]}</label><input type="text" id="g${n}a" data-part="a" maxlength="100" aria-describedby="g${n}a-err"><p class="err" id="g${n}a-err"></p></div>
+  <div class="f"><label for="g${n}b">${ROW.a[1]}</label><input type="text" id="g${n}b" data-part="b" inputmode="decimal" maxlength="14" aria-describedby="g${n}b-err"><p class="err" id="g${n}b-err"></p></div>
+  <button type="button" class="link" data-remove aria-label="Remove this goods line">Remove</button>`;
+  $(`#g${n}a`, div).value = v1; $(`#g${n}b`, div).value = v2;
+  box.appendChild(div); syncRemove(); syncTotal(); return div;
+}
+function syncRemove() { const rows = $$(".row", $(ROW.box)); rows.forEach(r => $("[data-remove]", r).hidden = rows.length < 2); }
+const money = v => { const s = (v || "").replace(/[,\s]/g, ""); return /^\d{1,9}(\.\d{1,2})?$/.test(s) ? Number(s) : NaN; };
+const lines = () => $$(`${ROW.box} .row`).map(r => { const [a, b] = $$("input", r); return [a.value.trim(), b.value.trim(), a.id, b.id]; });
+const total = () => lines().reduce((t, [, b]) => t + (money(b) || 0), 0);
+function syncTotal() { $("#goodstotal").textContent = `${val("currency") || ""} ${total().toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`.trim(); }
+form.addEventListener("click", e => {
+  const b = e.target.closest("[data-remove]"); if (!b) return;
+  const row = b.closest(".row"), box = row.parentElement, idx = [...box.children].indexOf(row);
+  row.remove(); syncRemove(); syncTotal(); const left = $$(".row input[data-part=a]", box); (left[Math.max(0, idx - 1)] || left[0])?.focus();
+  say("Goods line removed");
+});
+$("#addgoods").onclick = () => { const r = addRow(); r && $("input", r).focus(); };
+
+// conditional parts
+function radio(name) { const c = $(`input[name="${name}"]:checked`); return c ? c.value : ""; }
+const isExport = () => radio("rtype") === "Export shipping instruction";
+function syncConditional() {
+  const m = radio("mode");
+  $("#fcl-more").classList.toggle("on", m.includes("FCL")); $("#loose-more").classList.toggle("on", !!m && !m.includes("FCL"));
+  ["dg", "timber", "deliver"].forEach(k => $(`#${k}-more`).classList.toggle("on", radio(k) === "yes"));
+  const x = isExport();
+  $("#country-l").textContent = x ? "Country the goods go to" : "Country the goods come from";
+  $("#port-l").textContent = x ? "Port or airport of discharge" : "Port or airport of loading";
+  $("#eta-l").textContent = x ? "Estimated departure date" : "Estimated arrival date";
+  if (!$("#goodsrows").children.length) addRow();
+}
+form.addEventListener("change", e => {
+  if (e.target.name === "docs") { const none = $("#docsnone"); if (e.target === none && none.checked) $$('input[name="docs"]').forEach(i => { if (i !== none) i.checked = false; }); else if (e.target !== none && e.target.checked) none.checked = false; }
+  syncConditional(); syncTotal(); if (attempted.has(step)) validate(step, false);
+});
+form.addEventListener("input", e => {
+  if (e.target.id === "notes") $("#notes-count").textContent = `${e.target.value.length} of 500 characters`;
+  if (e.target.dataset.part === "b") syncTotal();
+  if (attempted.has(step)) validate(step, false);
+});
+
+// validation
+const NAME = /^[\p{L}][\p{L}\p{M}' .-]*$/u, EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, POST = /^[A-Za-z0-9][A-Za-z0-9 -]{1,9}$/;
+const digits = s => (s || "").replace(/[\s()+.-]/g, "");
+const val = id => ($("#" + id)?.value || "").trim();
+const norm = s => s.toLowerCase().normalize("NFKC").replace(/\s+/g, " ").trim();
+const int = (v, lo, hi) => /^\d+$/.test(v) && +v >= lo && +v <= hi;
+function phoneErr(v) { if (!v) return "Enter your phone number"; const d = digits(v); if (!/^\d+$/.test(d)) return "Phone number can only contain numbers, spaces, brackets, dashes and +"; if (d.length < 8 || d.length > 15) return "Phone number should have 8 to 15 digits"; return ""; }
+function rules(s) {
+  const e = [];
+  const req = (id, msg, extra) => { const v = val(id); if (!v) e.push([id, msg]); else if (extra) { const m = extra(v); if (m) e.push([id, m]); } };
+  if (s === 1) {
+    if (!radio("rtype")) e.push(["rtype", "Choose what you need"]);
+    req("company", "Enter your business name");
+    const b = val("bizno"); if (b && !/^\d{11}$/.test(b.replace(/\s/g, ""))) e.push(["bizno", "Business number should be 11 digits, or leave it blank"]);
+    req("cname", "Enter your full name", v => NAME.test(v) ? "" : "Name can only contain letters, spaces, hyphens and apostrophes");
+    const p = phoneErr(val("phone")); if (p) e.push(["phone", p]);
+    req("email", "Enter your email address", v => EMAIL.test(v) ? "" : "Enter an email address like name@example.com");
+  }
+  if (s === 2) {
+    const m = radio("mode"); if (!m) e.push(["mode", "Choose how the goods are shipped"]);
+    req("country", isExport() ? "Choose the country the goods go to" : "Choose the country the goods come from");
+    req("port", "Enter the port or airport");
+    req("eta", isExport() ? "Enter the estimated departure date" : "Enter the estimated arrival date", v => {
+      const d = new Date(v + "T00:00:00"); if (isNaN(d)) return "Enter a real date";
+      const t0 = new Date(iso(today) + "T00:00:00"); if (d < t0 - 60 * DAY) return "The date is more than 60 days ago; call us for goods already held"; if (d > +t0 + 365 * DAY) return "The date should be within the next 12 months"; return ""; });
+    const br = val("billref"); if (br && !/^[A-Za-z0-9-]{6,30}$/.test(br.replace(/\s/g, ""))) e.push(["billref", "Use 6 to 30 letters and numbers, or leave it blank"]);
+    if (m.includes("FCL")) { req("ccount", "Enter the number of containers", v => int(v, 1, 99) ? "" : "Enter a whole number from 1 to 99"); req("csize", "Choose the container size"); }
+    else if (m) { req("pkgs", "Enter the number of packages", v => int(v, 1, 9999) ? "" : "Enter a whole number from 1 to 9999"); req("weight", "Enter the total gross weight", v => { const w = Number(v.replace(",", ".")); return /^\d+([.,]\d{1,2})?$/.test(v) && w > 0 && w <= 500000 ? "" : "Enter the weight in kilograms, for example 480 or 12.5"; }); }
+  }
+  if (s === 3) {
+    const ls = lines(), filled = ls.filter(([a, b]) => a || b);
+    if (!filled.length && ls[0]) e.push([ls[0][2], "Describe at least one type of goods"]);
+    filled.forEach(([a, b, ia, ib]) => {
+      if (a.length < 3) e.push([ia, "Describe the goods in a few words, for example \"steel shelving\""]);
+      if (!b) e.push([ib, `Enter the invoice value for ${a || "this line"}`]); else if (!(money(b) > 0)) e.push([ib, "Enter the value as a number, for example 12500 or 12,500.00"]);
+    });
+    req("currency", "Choose the invoice currency"); req("incoterm", "Choose the delivery terms, or \"Not sure\"");
+  }
+  if (s === 4) {
+    const dg = radio("dg"); if (!dg) e.push(["dg", "Tell us whether the shipment has dangerous goods"]); else if (dg === "yes") req("un", "Enter the UN number", v => /^UN ?\d{4}$/i.test(v) ? "" : "Enter UN followed by 4 digits, for example UN 3480");
+    const tb = radio("timber"); if (!tb) e.push(["timber", "Tell us whether timber packaging is used"]); else if (tb === "yes") req("treat", "Choose whether the timber is treated");
+    if (!$$('input[name="docs"]:checked').length) e.push(["docs", "Tick the documents you have, or \"None yet\""]);
+  }
+  if (s === 5) {
+    const d = radio("deliver"); if (!d) e.push(["deliver", "Tell us whether you need delivery"]);
+    else if (d === "yes") { req("dstreet", "Enter the delivery street address"); req("dtown", "Enter the town or suburb"); req("dpost", "Enter the postcode", v => POST.test(v) ? "" : "Enter a valid postcode"); if (!radio("forklift")) e.push(["forklift", "Tell us whether there is a forklift or dock"]); }
+  }
+  if (s === 6) {
+    const c = $$('input[name="consent"]:checked').length; if (c < 2) e.push(["consent", `Confirm both statements (${2 - c} left)`]);
+    req("sig", "Type your full name to confirm", v => norm(v) === norm(val("cname")) ? "" : `Type your name exactly as entered in step 1: ${val("cname")}`);
+  }
+  return e;
+}
+function clearErrors(sec) {
+  $$("[aria-invalid]", sec).forEach(x => x.removeAttribute("aria-invalid"));
+  $$(".err", sec).forEach(x => { x.textContent = ""; x.classList.remove("show"); });
+}
+function validate(s, focus) {
+  const sec = sections[s - 1]; clearErrors(sec);
+  const errs = rules(s);
+  errs.forEach(([id, msg]) => {
+    const el = $("#" + id), p = $("#" + id + "-err");
+    if (p) { p.textContent = msg; p.classList.add("show"); }
+    if (el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) el.setAttribute("aria-invalid", "true");
+    else if (el) $$("input", el).forEach(i => { if (!i.closest(".more")) i.setAttribute("aria-invalid", "true"); });
+  });
+  const sum = $("#errsum");
+  if (errs.length) {
+    $("#errlist").innerHTML = errs.map(([id, m]) => `<li><a href="#${id}" data-go="${id}">${esc(m)}</a></li>`).join("");
+    sum.classList.add("on"); if (focus) sum.focus();
+  } else sum.classList.remove("on");
+  return !errs.length;
+}
+$("#errlist").addEventListener("click", e => {
+  const a = e.target.closest("[data-go]"); if (!a) return; e.preventDefault();
+  const el = $("#" + a.dataset.go); const t = el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) ? el : el && $("input", el);
+  t?.focus(); t?.scrollIntoView({ block: "center" });
+});
+
+// navigation
+function say(t) { $("#live").textContent = ""; setTimeout(() => $("#live").textContent = t, 30); }
+function show(n, focus = true) {
+  step = n; sections.forEach((s, i) => s.classList.toggle("on", i === n - 1));
+  $("#errsum").classList.remove("on");
+  const name = sections[n - 1].dataset.name;
+  $("#stepname").textContent = name; $("#stepcount").textContent = `Step ${n} of ${TOTAL}`;
+  $("#barfill").style.width = `${Math.round((n - 1) / (TOTAL - 1) * 100)}%`;
+  $$("#steplist li").forEach((li, i) => { li.className = i < n - 1 ? "done" : i === n - 1 ? "now" : ""; li.toggleAttribute("aria-current", i === n - 1); });
+  $("#back").style.visibility = n === 1 ? "hidden" : "visible";
+  $("#next").textContent = n === TOTAL ? "Submit request" : n === TOTAL - 1 ? "Check answers" : "Continue";
+  $("#sample").hidden = n !== 1;
+  if (n === TOTAL) $("#reviewbody").innerHTML = summaryHTML(true);
+  if (focus) { const h = $("h2", sections[n - 1]); h.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); }
+  say(`Step ${n} of ${TOTAL}: ${name}`);
+}
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  if (step < TOTAL) { attempted.add(step); if (!validate(step, true)) return; show(step + 1); }
+  else finish();
+});
+$("#back").onclick = () => show(Math.max(1, step - 1));
+form.addEventListener("click", e => { const c = e.target.closest("[data-edit]"); if (c) show(+c.dataset.edit); });
+
+// summary
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const have = () => $$('input[name="docs"]:checked').map(i => i.value).filter(v => v !== "None yet");
+const missing = () => DOCS.filter(d => !have().includes(d) && !(d === "Certificate of origin"));
+function data() {
+  const m = radio("mode"), x = isExport(), cur = val("currency");
+  const goods = lines().filter(([a]) => a).map(([a, b]) => `${a}: ${cur} ${money(b).toLocaleString(undefined, { minimumFractionDigits: 2 })}`);
+  return [
+    [0, "Still needed before clearance", [["Documents", missing().length ? missing().join(", ") : "None, all key documents ready"]]],
+    [1, "Request and contact", [["Request", radio("rtype")], ["Business", val("company")], ["Business number", val("bizno") || "Not given"], ["Contact", val("cname")], ["Phone", val("phone")], ["Email", val("email")]]],
+    [2, "Shipment", [["Mode", m], [x ? "Destination" : "Origin", `${val("country")}, ${val("port")}`], [x ? "Departs" : "Arrives", fmt(val("eta"))], ["Bill or waybill", val("billref") || "Not yet known"],
+      m.includes("FCL") ? ["Containers", `${val("ccount")} × ${val("csize")}`] : ["Packages", `${val("pkgs")} packages, ${val("weight")} kg`]]],
+    [3, "Goods", [["Lines", goods.join("; ")], ["Invoice total", `${cur} ${total().toLocaleString(undefined, { minimumFractionDigits: 2 })}`], ["Terms", val("incoterm")]]],
+    [4, "Checks and documents", [["Dangerous goods", radio("dg") === "yes" ? `Yes, ${val("un").toUpperCase()}` : "No"], ["Timber packaging", radio("timber") === "yes" ? `Used; ${val("treat").replace(/^Yes, /, "")}` : "None used"], ["Documents ready", have().join(", ") || "None yet"]]],
+    [5, "Delivery and notes", [["Delivery", radio("deliver") === "yes" ? `${val("dstreet")}, ${val("dtown")} ${val("dpost")} (forklift: ${radio("forklift")})` : "Customer collects"], ["Notes", val("notes") || "None"]]],
+    [6, "Confirm", [["Statements confirmed", `${$$('input[name="consent"]:checked').length} of 2`], ["Confirmed by", val("sig")], ["Date", fmt(iso(today))]]]
+  ];
+}
+function summaryHTML(edit) {
+  return data().map(([n, t, rows]) => `<h3><span>${t}</span>${edit && n ? `<button type="button" class="link" data-edit="${n}" aria-label="Change ${t.toLowerCase()}">Change</button>` : ""}</h3><dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd${n === 0 && missing().length ? ' class="missing"' : ""}>${esc(v)}</dd>`).join("")}</dl>`).join("");
+}
+function finish() {
+  for (let s = 1; s < TOTAL; s++) { attempted.add(s); if (!validate(s, false)) { show(s); validate(s, true); return; } }
+  const a = new Uint8Array(4); crypto.getRandomValues(a);
+  ref = "DEMO-" + [...a].map(b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+  $("#donename").textContent = val("cname").split(" ")[0]; $("#ref").textContent = `Demo reference ${ref}`;
+  $("#donebody").innerHTML = summaryHTML(false);
+  $("#printout").innerHTML = `<h1>${esc(radio("rtype"))} · Example Customs &amp; Freight (fictional)</h1><p class="sub">${esc(ref)} · completed ${esc(fmt(iso(today)))} · demonstration only, not a real booking</p><div class="cols">${summaryHTML(false)}</div><p class="foot">Generated by a demo. Nothing was stored or sent.</p>`;
+  $("#formview").hidden = true; $("#doneview").hidden = false; window.scrollTo({ top: 0 }); $("#donetitle").focus();
+  say("Request complete");
+}
+$("#print").onclick = () => window.print();
+$("#restart").onclick = () => {
+  form.reset(); $("#goodsrows").innerHTML = ""; attempted.clear(); ref = "";
+  $("#printout").innerHTML = ""; $("#donebody").innerHTML = ""; $("#notes-count").textContent = "0 of 500 characters";
+  sections.forEach(clearErrors); syncConditional(); syncTotal(); $("#doneview").hidden = true; $("#formview").hidden = false; show(1);
+};
+
+// sample data (fictional)
+$("#sample").onclick = () => {
+  const set = (id, v) => { $("#" + id).value = v; };
+  $('input[name="rtype"][value="Import clearance booking"]').checked = true;
+  set("company", "Sample Trading Pty Ltd"); set("bizno", ""); set("cname", "Sam Example"); set("phone", "0400 000 321"); set("email", "sam@example.com");
+  $('input[name="mode"][value="Sea, full container (FCL)"]').checked = true; syncConditional();
+  set("country", "Vietnam"); set("port", "Sample Harbour"); set("eta", iso(new Date(+today + 21 * DAY))); set("billref", "DEMO1234567");
+  set("ccount", "1"); set("csize", "40 ft high cube");
+  $("#goodsrows").innerHTML = ""; addRow("Steel warehouse shelving", "18,400.00"); addRow("Plastic storage bins", "2,350.50");
+  set("currency", "USD"); set("incoterm", "FOB");
+  $('input[name="dg"][value="no"]').checked = true; $('input[name="timber"][value="yes"]').checked = true; set("treat", "Yes, marked to the international standard (ISPM 15)");
+  $$('input[name="docs"]').forEach(i => i.checked = i.value === "Commercial invoice" || i.value === "Packing list");
+  $('input[name="deliver"][value="yes"]').checked = true; set("dstreet", "8 Example Road"); set("dtown", "Sample Port"); set("dpost", "4000"); $('input[name="forklift"][value="Yes"]').checked = true;
+  $$('input[name="consent"]').forEach(i => i.checked = true); set("sig", "Sam Example");
+  syncConditional(); syncTotal(); say("Sample answers filled in. All of them are fictional.");
+};
+
+syncConditional(); show(1, false);
+})();
+</script>
+</body>
+</html>

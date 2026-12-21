@@ -1,6 +1,6 @@
 # Ankush Yadav
 
-> AI and software development studio in India, run by Ankush Yadav, an AI product developer with 2+ years of experience. Turns ideas into digital products: websites, web applications, mobile applications, SaaS products, e-commerce, AI agents, AI automation, custom software, business platforms and API integrations, from idea to launch and handover. Four shipped products, including two client projects, and two concept builds, each with a demo you can run on this site (mockups run on sample data only).
+> AI and software development studio in India, run by Ankush Yadav, an AI product developer with 2+ years of experience. Turns ideas into digital products: websites, web applications, mobile applications, SaaS products, e-commerce, AI agents, AI automation, custom software, business platforms and API integrations, from idea to launch and handover. Three shipped products, including one client project, and three concept builds, each with a demo you can run on this site (mockups run on sample data only).
 
 ## What he builds
 - Android apps: Kotlin, Jetpack Compose, AGSL shaders, accessibility and foreground services, Capacitor, React Native / Expo.
@@ -10,7 +10,6 @@
 ## Products (status as shown on the site)
 - Strikedeck (shipped; trades live behind a safety gate; not investment advice; no performance claims): options trading desk for Indian markets. Live broker ticks, engine consensus, safety gate, paper-to-live promotion. React, Express 5, Socket.IO, PostgreSQL, Flutter clients. 1,871 source files, 763 test files.
 - Mikazuki (shipped): a voice operating system for one person on Android. Wake word, cloud and on-device brains, vector memory, on-phone execution. Kotlin, Compose, Bun, Hono, sqlite-vec.
-- Sri Hari Docs (client project, delivered May 2026): truck paperwork for an agri-trading company. Photograph, extract, match the right truck, complete paper trail. React, Capacitor, Firebase. Hindi and English.
 - Inbox agent (concept build by the studio, not client work): a support inbox where an AI agent drafts each reply and a person approves it; rules block risky replies; every step is logged.
 - Storefront (concept build by the studio, not client work): a small online shop with stock checks, a basket, a test-mode checkout that fails safely, and order tracking.
 - Business toolkit (client project, delivered; name withheld): zero-budget programme with research, two-checker fact-checking, a repository validator with 14 tests, and an owner approval gate before any build phase.
@@ -53,9 +52,9 @@ Ways to work: discovery sprint, fixed-scope build, ongoing engineering.
 - Software for logistics and transport: https://ankushy961-lang.github.io/solutions/logistics-software.html
 
 ## Case studies (real screens from each demo)
-- Sri Hari Docs: https://ankushy961-lang.github.io/case-studies/sri-hari-docs.html
 - Mikazuki: https://ankushy961-lang.github.io/case-studies/mikazuki.html
 - Strikedeck: https://ankushy961-lang.github.io/case-studies/strikedeck.html
+- Customs booking form (build notes, concept): https://ankushy961-lang.github.io/case-studies/customs-booking-form.html
 - Inbox agent (build notes): https://ankushy961-lang.github.io/case-studies/inbox-agent.html
 - Storefront (build notes): https://ankushy961-lang.github.io/case-studies/storefront.html
 - Research toolkit: https://ankushy961-lang.github.io/case-studies/research-toolkit.html
@@ -65,5 +64,4 @@ Ways to work: discovery sprint, fixed-scope build, ongoing engineering.
 - A ₹0 business research toolkit that fact-checks before it builds: https://ankushy961-lang.github.io/blog/business-research-toolkit-fact-check-owner-gate.html
 - How an options desk earns the right to trade real money: https://ankushy961-lang.github.io/blog/options-desk-paper-to-live-safety-gate.html
 - A voice OS for one person, running on the phone itself: https://ankushy961-lang.github.io/blog/voice-os-for-one-person-android.html
-- Truck paperwork that files itself: https://ankushy961-lang.github.io/blog/truck-paperwork-that-files-itself.html
 - Making a 3D glass portfolio fast: https://ankushy961-lang.github.io/blog/fast-3d-glass-portfolio.html

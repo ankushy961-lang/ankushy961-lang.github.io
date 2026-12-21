@@ -110,7 +110,7 @@
 :root .show .tile.cw:hover { transform: rotateX(calc(var(--ty, 0) * -6deg)) rotateY(calc(var(--tx, 0) * 8deg)); box-shadow: 14px 16px 0 var(--k); }
 :root .show .tile.cw::before { display: none; }
 :root .show .tile.cw::after { content: "No. " attr(data-n); position: absolute; left: 26px; top: -15px; padding: 6px 12px; border: 2.5px solid var(--k); border-radius: 999px; background: #fff; color: var(--k); font: 600 12px/1 var(--font-m); }
-#srihari { --tc: var(--bl); --tk: #fff; } #strikedeck { --tc: var(--gr); } #mikazuki { --tc: var(--ye); } #toolkit { --tc: var(--co); } #inbox-agent { --tc: var(--li); } #storefront { --tc: var(--pi); }
+#strikedeck { --tc: var(--gr); } #mikazuki { --tc: var(--ye); } #toolkit { --tc: var(--co); } #inbox-agent { --tc: var(--li); } #storefront { --tc: var(--pi); }
 :root .show .tile.cw .k, :root .show .tile.cw p:not(.k), :root .show .tile.cw .case { color: inherit; }
 :root .show .tile.cw p:not(.k) { max-width: 21ch; font-weight: 500; }
 :root .show .tile.cw h3 { font-size: clamp(26px, 2.4vw, 32px); font-weight: 800; }
@@ -360,10 +360,6 @@
 :root:root .show .tile.cw .cw-gl { --fg: #15110F; --fg-2: #2E2824; --fg-3: #4F4640; --brand: #15110F; color: #15110F; border-color: rgba(255, 255, 255, .9); background: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .84)); box-shadow: 0 -10px 26px -16px rgba(255, 255, 255, .9), inset 0 1px 0 #fff; }
 :root:root .show .tile.cw .cl { border-color: rgba(21, 17, 15, .35); background: rgba(255, 255, 255, .55); color: #15110F; }
 :root:root .show .tile.cw .acts { border-top-color: rgba(21, 17, 15, .18); }
-:root:root .show #srihari.tile.cw::before { border-color: rgba(255, 255, 255, .85); background: radial-gradient(75% 90% at 88% 8%, #FFA093, transparent 62%), radial-gradient(60% 70% at 18% 100%, rgba(255, 255, 255, .28), transparent 70%), #FF6F61; box-shadow: 0 0 0 1px rgba(255,111,97, .9), 0 0 26px rgba(255,111,97, .75), 0 0 70px rgba(255,111,97, .42), 0 30px 50px -28px rgba(255,111,97, .8); }
-:root:root .show #srihari.tile.cw:hover::before, :root:root .show #srihari.tile.cw.mid::before { box-shadow: 0 0 0 1px #fff, 0 0 38px rgba(255,111,97, .95), 0 0 100px rgba(255,111,97, .6), 0 30px 50px -28px rgba(255,111,97, .8); }
-:root:root .show #srihari.tile.cw::after { background: #FFA093; border-color: rgba(255, 255, 255, .85); color: #15110F; }
-:root:root .show #srihari.tile.cw .open { background: #15110F; color: #fff; box-shadow: 0 0 0 1px rgba(255,111,97, .9), 0 0 16px rgba(255,111,97, .8); }
 :root:root .show #strikedeck.tile.cw::before { border-color: rgba(255, 255, 255, .85); background: radial-gradient(75% 90% at 88% 8%, #FFF38F, transparent 62%), radial-gradient(60% 70% at 18% 100%, rgba(255, 255, 255, .28), transparent 70%), #F5DF4D; box-shadow: 0 0 0 1px rgba(245,223,77, .9), 0 0 26px rgba(245,223,77, .75), 0 0 70px rgba(245,223,77, .42), 0 30px 50px -28px rgba(245,223,77, .8); }
 :root:root .show #strikedeck.tile.cw:hover::before, :root:root .show #strikedeck.tile.cw.mid::before { box-shadow: 0 0 0 1px #fff, 0 0 38px rgba(245,223,77, .95), 0 0 100px rgba(245,223,77, .6), 0 30px 50px -28px rgba(245,223,77, .8); }
 :root:root .show #strikedeck.tile.cw::after { background: #FFF38F; border-color: rgba(255, 255, 255, .85); color: #15110F; }
@@ -419,3 +415,7 @@
 /* 14. Always the bright look: opt out of a phone browser's forced dark mode */
 :root { color-scheme: only light; }
 html { overflow-x: clip; }
+
+/* Three products and three concepts: the third card of each group takes the full row on wide screens. */
+@media (min-width: 1101px) { :root:root .show #toolkit, :root:root .show #customs-form { grid-column: 1 / -1; } }
+#customs-form { --tc: var(--or, #FF4F1F); }

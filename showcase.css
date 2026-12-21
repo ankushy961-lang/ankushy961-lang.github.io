@@ -129,7 +129,7 @@
 @media (prefers-reduced-motion: reduce) { .ax-scr.on, .sx[open], .sx-fit > * { animation: none; } .ax *, .ax *::before, .ax *::after { animation: none !important; transition: none !important; } }
 
 /* =================================================================
-   01 · SRI HARI DOCS — logistics operations app (Android)
+   01 · RETIRED DEMO
    ================================================================= */
 .ax-sh { --sh-ink: #0F172A; --sh-mut: #64748B; --sh-line: #E2E8F0; --sh-bg: #F4F6FB; --sh-p: #1E40AF; --sh-p2: #2563EB; --sh-v: #7C3AED; --sh-ok: #047857; --sh-warn: #B45309; --sh-bad: #B91C1C;
   background: var(--sh-bg); color: var(--sh-ink); }

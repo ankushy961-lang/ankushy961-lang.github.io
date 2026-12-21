@@ -1,4 +1,4 @@
-/* Product showcase controller + six product mockups (four delivered products, two concept builds).
+/* Product showcase controller + five product mockups (three delivered products, two concept builds).
    Everything here runs on local, fictional sample data. Nothing connects to any client system,
    broker, payment provider, GPS or API, and no network request is made. */
 (function () {
@@ -10,143 +10,6 @@
   const SB = (dark) => `<div class="ax-sb"><b>9:41</b><i class="ax-isl"></i><span class="ax-ic" aria-hidden="true"><i></i><i></i><i></i></span></div>`;
   const HOME = '<i class="ax-home" aria-hidden="true"></i>';
   const icon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-
-  /* =================================================================
-     01 · SRI HARI DOCS
-     ================================================================= */
-  const SH = {
-    key: 'sh', ep: '02', name: 'Sri Hari Docs', device: 'phone', status: 'Delivered to client',
-    lede: 'Truck paperwork for an agri-trading company that moves steam rice by truck. Staff photograph each document; the app reads it, scores it against open trucks and files it.',
-    fine: 'Sample yard with fictional trucks, drivers and transporters. The real app shipped in May 2026 for an agri-trading client; client data never appears here.',
-    screens: [
-      ['trucks', 'Trucks', 'Every open truck with its paper count out of 7.', 'The yard at a glance: three open trucks, how many of their seven required documents each has, and what came in most recently. Tap a truck to open its record.'],
-      ['record', 'Truck record', 'One truck, its 7 required documents.', 'Which documents a truck already has and which are still missing, visible on the day the driver is still in the yard.'],
-      ['capture', 'Capture', 'One action: point the camera, press once.', 'The app detects the document type before the photo is taken. Press the shutter to capture the sample weighbridge slip.'],
-      ['extract', 'Extract and verify', 'Fields read with a confidence level.', 'Printed weights read with high confidence; the handwritten driver name reads low and asks for a second look. Confirm it to continue.'],
-      ['match', 'Match by score', 'The right truck chosen by agreement, with reasons.', 'Every open truck is scored against the slip: same driver +3, same transporter +2, same date +3. The reasons are shown so a clerk can overrule.'],
-      ['filed', 'Filed', 'Attached to the truck, count updated.', 'The slip is filed against the chosen truck and its record moves from 4 / 7 to 5 / 7.'],
-      ['review', 'Review queue', 'Duplicates wait for a person.', 'A gate pass photographed twice does not file itself. Keep both, replace or discard; routine paper never reaches this screen.'],
-    ],
-    html() {
-      const tabs = (cur) => `<nav class="sh-tabs" aria-label="Sri Hari Docs">
-        <button type="button" data-go="trucks" ${cur === 'trucks' ? 'aria-current="page"' : ''}>${icon('<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>')}<span data-en="Trucks" data-hi="ट्रक">Trucks</span></button>
-        <button type="button" data-go="capture" ${cur === 'capture' ? 'aria-current="page"' : ''}>${icon('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/>')}<span data-en="Capture" data-hi="फ़ोटो">Capture</span></button>
-        <button type="button" data-go="review" ${cur === 'review' ? 'aria-current="page"' : ''}>${icon('<path d="M4 5h16v14H4zM8 10h8M8 14h5"/>')}<span data-en="Review" data-hi="जाँच">Review</span><span class="ax-badge sh-rc">1</span></button>
-      </nav>`;
-      const bar = (title, back, lang) => `<div class="sh-bar">${back ? `<button class="sh-back" type="button" data-go="${back}" aria-label="Back">‹</button>` : ''}<h3>${title}</h3>${lang ? `<div class="sh-lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="hi" aria-pressed="false">हिं</button></div><span class="sh-av" aria-hidden="true">RK</span>` : ''}</div>`;
-      return `<div class="ax ax-sh">${SB()}
-      <section class="ax-scr" data-s="trucks" aria-label="Trucks">${bar('Sri Hari Docs', '', true)}
-        <div class="sh-body">
-          <div class="sh-stats"><div><b>3</b><small data-en="Open trucks" data-hi="खुले ट्रक">Open trucks</small></div><div><b class="sh-docs">13</b><small data-en="Documents" data-hi="दस्तावेज़">Documents</small></div><div><b>1</b><small data-en="Complete" data-hi="पूरे">Complete</small></div></div>
-          <div class="sh-sec"><h4 data-en="Today · 14 Nov" data-hi="आज · 14 नवं">Today · 14 Nov</h4><small>Steam rice</small></div>
-          <button class="sh-truck" type="button" data-go="record"><span class="row"><span class="sh-plate">UP 53 AB 1234</span><span class="sh-count"><span class="sh-n">4</span> / 7</span></span><span class="sh-bar2"><i class="sh-fill" style="--w:57%"></i></span><small>Nautanwa → factory · Mahesh P.</small></button>
-          <div class="sh-truck done"><span class="row"><span class="sh-plate">UP 56 CD 5678</span><span class="sh-count">7 / 7 ✓</span></span><span class="sh-bar2"><i style="--w:100%"></i></span><small data-en="Complete · every paper filed" data-hi="पूरा · सभी कागज़ जमा">Complete · every paper filed</small></div>
-          <div class="sh-truck"><span class="row"><span class="sh-plate">UP 32 EF 9012</span><span class="sh-count">2 / 7</span></span><span class="sh-bar2"><i style="--w:29%"></i></span><small>Gate pass, bilty · Ganga Roadways</small></div>
-          <div class="sh-sec"><h4 data-en="Recent" data-hi="हाल ही में">Recent</h4></div>
-          <div class="sh-feed"><p><i>B</i><span>Bilty<em>UP 53 AB 1234</em></span><time>2 min</time></p><p><i>G</i><span>Gate pass<em>UP 32 EF 9012</em></span><time>18 min</time></p><p><i>W</i><span>Weighbridge slip · तौल पर्ची<em>UP 56 CD 5678</em></span><time>1 h</time></p></div>
-        </div>${tabs('trucks')}</section>
-
-      <section class="ax-scr" data-s="record" aria-label="Truck record">${bar('UP 53 AB 1234', 'trucks')}
-        <div class="sh-body">
-          <div class="sh-hero"><div class="row"><span class="sh-plate">UP 53 AB 1234</span><span class="sh-count"><span class="sh-n">4</span> / 7</span></div><span class="sh-bar2"><i class="sh-fill" style="--w:57%"></i></span>
-            <div class="sh-meta"><div><small>Load</small>Steam rice</div><div><small>Route</small>Nautanwa → factory</div><div><small>Driver</small>Mahesh P.</div><div><small>Transporter</small>Ganga Roadways</div></div></div>
-          <div class="sh-sec"><h4>Required documents</h4><small><span class="sh-n">4</span> of 7</small></div>
-          <div class="sh-slots">
-            <div class="sh-slot ok"><i>✓</i><span>Bilty</span><em>2 min ago</em></div>
-            <div class="sh-slot ok"><i>✓</i><span>Gate pass</span><em>Today 08:40</em></div>
-            <div class="sh-slot sh-ws"><i>·</i><span>Weighbridge slip</span><em class="sh-wst">Missing</em></div>
-            <div class="sh-slot ok"><i>2</i><span>Other required documents</span><em>2 of 4 filed</em></div>
-          </div>
-          <p class="sh-note">The company requires seven document types per truck; three are named here, the other four are grouped.</p>
-          <button class="sh-cta" type="button" data-go="capture">Photograph the missing slip</button>
-        </div></section>
-
-      <section class="ax-scr" data-s="capture" aria-label="Capture"><div class="sh-cam">
-          <div class="sh-paper" aria-hidden="true"><h5>DHARAM KANTA · WEIGHBRIDGE</h5><div class="hi">तौल पर्ची · Slip no. 4471 (sample)</div>
-            <p><span>Date</span><span>08-05-2026</span></p><p><span>Vehicle</span><span>UP53AB1234</span></p><p><span>Gross</span><span>42,670 kg</span></p><p><span>Tare</span><span>14,210 kg</span></p><p><span>Net</span><span>28,460 kg</span></p><p><span>Driver</span><span class="hand">Mahesh P.</span></p><p><span>Transporter</span><span>Ganga Roadways</span></p><span class="stamp">SAMPLE<br>STAMP</span></div>
-          <div class="sh-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="sh-scan" aria-hidden="true"></div>
-          <p class="sh-detect" role="status">Detected: <b>Weighbridge slip</b> · 1 of 7 types</p></div>
-        <div class="sh-shoot"><span>Tap to capture</span><button class="sh-shutter" type="button" data-act="shoot" aria-label="Capture document"></button><span style="text-align:right">Auto type</span></div></section>
-
-      <section class="ax-scr" data-s="extract" aria-label="Extract and verify">${bar('Read the slip', 'capture')}
-        <div class="sh-body">
-          <div class="sh-thumb"><div class="mini" aria-hidden="true"></div><div><b>Weighbridge slip</b><small>Photo just now · 7 fields</small><span class="sh-type">तौल पर्ची</span></div></div>
-          <div class="sh-sec"><h4>Extracted fields</h4><small class="sh-xprog">Reading…</small></div>
-          <div class="sh-fields">
-            <div class="sh-field pending"><small>Date</small><b>08 May 2026</b><span class="conf h">High</span></div>
-            <div class="sh-field pending"><small>Gross weight</small><b>42,670 kg</b><span class="conf h">High</span></div>
-            <div class="sh-field pending"><small>Tare weight</small><b>14,210 kg</b><span class="conf h">High</span></div>
-            <div class="sh-field pending"><small>Net weight</small><b>28,460 kg</b><span class="conf h">High</span></div>
-            <div class="sh-field pending"><small>Transporter</small><b>Ganga Roadways</b><span class="conf m">Medium</span></div>
-            <div class="sh-field pending low sh-lowf"><small>Driver · handwritten</small><b class="sh-drv">Mahesh P.</b><span class="conf l sh-lowc">Low</span>
-              <div class="fix"><button class="yes" type="button" data-act="confirm">Looks right</button><button type="button" data-act="edit">Edit</button></div></div>
-          </div>
-          <button class="sh-cta sh-tomatch" type="button" data-go="match" disabled>Confirm 1 low-confidence field first</button>
-        </div></section>
-
-      <section class="ax-scr" data-s="match" aria-label="Match by score">${bar('Which truck?', 'extract')}
-        <div class="sh-body">
-          <p class="sh-note">Scored against every open truck. Same driver +3 · same transporter +2 · same date +3.</p>
-          <div class="sh-cands" role="radiogroup" aria-label="Candidate trucks">
-            <button class="sh-cand" type="button" role="radio" aria-checked="true" data-pick="UP 53 AB 1234"><span class="radio"></span><span class="sh-plate">UP 53 AB 1234</span><span class="score">8</span><span class="why"><span class="y">driver +3</span><span class="y">transporter +2</span><span class="y">date +3</span></span></button>
-            <button class="sh-cand" type="button" role="radio" aria-checked="false" data-pick="UP 32 EF 9012"><span class="radio"></span><span class="sh-plate">UP 32 EF 9012</span><span class="score">2</span><span class="why"><span>driver 0</span><span class="y">transporter +2</span><span>date 0</span></span></button>
-            <button class="sh-cand" type="button" role="radio" aria-checked="false" data-pick="UP 56 CD 5678" disabled><span class="radio"></span><span class="sh-plate">UP 56 CD 5678</span><span class="score">–</span><span class="why"><span>complete · not open</span></span></button>
-          </div>
-          <button class="sh-cta" type="button" data-act="attach">Attach to <span class="sh-pickd">UP 53 AB 1234</span></button>
-        </div></section>
-
-      <section class="ax-scr" data-s="filed" aria-label="Filed">${bar('Filed', '')}
-        <div class="sh-body">
-          <div class="sh-done"><span class="sh-tick" aria-hidden="true">✓</span><h4>Filed to <span class="sh-pickd">UP 53 AB 1234</span></h4><p class="sh-filedline">Weighbridge slip · record now 5 / 7</p></div>
-          <div class="sh-steps" aria-label="Completed steps"><span>Captured</span><span>Extracted</span><span>Reviewed</span><span>Matched</span><span>Filed</span></div>
-          <div class="sh-slots"><div class="sh-slot ok new"><i>✓</i><span>Weighbridge slip</span><em>Just now</em></div></div>
-          <button class="sh-cta" type="button" data-go="trucks">Back to trucks</button>
-          <button class="sh-cta ghost" type="button" data-go="review">Open review queue</button>
-        </div></section>
-
-      <section class="ax-scr" data-s="review" aria-label="Review queue">${bar('Review', '')}
-        <div class="sh-body">
-          <div class="sh-dup"><div class="sh-row"><b>Possible duplicate</b></div><p class="sh-note">Gate pass for UP 32 EF 9012 looks like a copy of one filed 18 min ago. It was not filed automatically.</p>
-            <div class="pair" aria-hidden="true"><div><span>Filed 18 min ago</span></div><div><span>New photo</span></div></div>
-            <div class="acts"><button type="button" data-act="dup" data-v="Kept both">Keep both</button><button type="button" class="pri" data-act="dup" data-v="Replaced">Replace</button><button type="button" data-act="dup" data-v="Discarded">Discard</button></div></div>
-          <div class="sh-empty" hidden><i>✓</i><b>Nothing to review</b><span class="sh-dupres"></span><span>Routine paper files itself; only odd cases wait here.</span></div>
-        </div>${tabs('review')}</section>
-      ${HOME}</div>`;
-    },
-    init(app, api) {
-      const S = { n: 4, conf: false, pick: 'UP 53 AB 1234', filed: false, dup: false };
-      const setN = (n) => { $$('.sh-n', app).forEach((e) => { e.textContent = n; }); $$('.sh-fill', app).forEach((e) => e.style.setProperty('--w', Math.round(n / 7 * 100) + '%')); };
-      app.addEventListener('click', async (e) => {
-        const lang = e.target.closest('[data-lang]');
-        if (lang) { const hi = lang.dataset.lang === 'hi'; $$('[data-lang]', app).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang.dataset.lang))); $$('[data-en]', app).forEach((el) => { el.textContent = hi ? el.dataset.hi : el.dataset.en; }); api.say(hi ? 'Interface switched to Hindi' : 'Interface switched to English'); return; }
-        const pick = e.target.closest('[data-pick]');
-        if (pick && !pick.disabled) { $$('[data-pick]', app).forEach((b) => b.setAttribute('aria-checked', String(b === pick))); S.pick = pick.dataset.pick; $$('.sh-pickd', app).forEach((x) => { x.textContent = S.pick; }); return; }
-        const a = e.target.closest('[data-act]'); if (!a) return;
-        const act = a.dataset.act;
-        if (act === 'shoot') {
-          const cam = $('.sh-cam', app); cam.classList.add('busy'); a.disabled = true; api.say('Capturing and reading the slip');
-          await wait(1100); cam.classList.remove('busy'); a.disabled = false; api.go('extract');
-        } else if (act === 'confirm' || act === 'edit') {
-          if (act === 'edit') { $('.sh-drv', app).textContent = 'Mahesh Prasad'; }
-          const f = $('.sh-lowf', app); f.classList.remove('low'); $('.sh-lowc', app).className = 'conf h sh-lowc'; $('.sh-lowc', app).textContent = act === 'edit' ? 'Edited' : 'Confirmed'; $('.fix', f).remove();
-          S.conf = true; const b = $('.sh-tomatch', app); b.disabled = false; b.textContent = 'Find the truck'; api.say('Driver name confirmed. Ready to match.');
-        } else if (act === 'attach') {
-          if (S.pick === 'UP 53 AB 1234' && !S.filed) { S.filed = true; S.n = 5; setN(5); const ws = $('.sh-ws', app); ws.classList.add('ok'); $('i', ws).textContent = '✓'; $('.sh-wst', ws).textContent = 'Just now'; $('.sh-docs', app).textContent = '14'; }
-          $('.sh-filedline', app).textContent = S.pick === 'UP 53 AB 1234' ? 'Weighbridge slip · record now 5 / 7' : 'Weighbridge slip · attached by clerk choice';
-          api.go('filed');
-        } else if (act === 'dup') {
-          $('.sh-dup', app).hidden = true; const em = $('.sh-empty', app); em.hidden = false; $('.sh-dupres', app).textContent = `${a.dataset.v}: gate pass, UP 32 EF 9012.`;
-          $$('.sh-rc', app).forEach((x) => x.remove()); api.say(`${a.dataset.v}. Review queue is empty.`);
-        }
-      });
-    },
-    enter(id, app) {
-      if (id === 'extract') {
-        const fs = $$('.sh-field.pending', app); if (!fs.length) return;
-        (async () => { for (const f of fs) { await wait(170); f.classList.remove('pending'); } const p = $('.sh-xprog', app); if (p) p.textContent = '7 fields · 1 needs a look'; })();
-      }
-    },
-  };
 
   /* =================================================================
      02 · MIKAZUKI
@@ -795,8 +658,8 @@
     },
   };
 
-  const PRODUCTS = { sd: SD, sh: SH, mz: MZ, tk: TK, ia: IA, sf: SF };
-  const ORDER = ['sd', 'sh', 'mz', 'tk', 'ia', 'sf'];
+  const PRODUCTS = { sd: SD, mz: MZ, tk: TK, ia: IA, sf: SF };
+  const ORDER = ['sd', 'mz', 'tk', 'ia', 'sf'];
 
   /* =================================================================
      Controller: dialog, device, screen navigation, sizing, a11y

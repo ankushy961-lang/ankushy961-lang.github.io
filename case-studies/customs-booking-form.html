@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Booking form demo: a guided form instead of a PDF &#183; Ankush Yadav</title>
+<meta name="description" content="Build notes: a concept customs booking form by Ankush Yadav. One question at a time, a list of what is still missing, and a one-page summary. Sample data only.">
+<meta name="author" content="Ankush Yadav">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F4F2EE">
+<meta name="color-scheme" content="only light">
+<link rel="canonical" href="https://ankushy961-lang.github.io/case-studies/customs-booking-form.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ankush Yadav">
+<meta property="og:title" content="Booking form demo: a guided form instead of a PDF">
+<meta property="og:description" content="Build notes: a concept customs booking form by Ankush Yadav. One question at a time, a list of what is still missing, and a one-page summary. Sample data only.">
+<meta property="og:url" content="https://ankushy961-lang.github.io/case-studies/customs-booking-form.html">
+<meta property="og:image" content="https://ankushy961-lang.github.io/og.png?v=20261215">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Booking form demo: a guided form instead of a PDF">
+<meta name="twitter:description" content="Build notes: a concept customs booking form by Ankush Yadav. One question at a time, a list of what is still missing, and a one-page summary. Sample data only.">
+<meta name="twitter:image" content="https://ankushy961-lang.github.io/og.png?v=20261215">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Inter:opsz,wght@14..32,400..700&amp;family=Cormorant+Garamond:ital,wght@1,600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../studio.css?v=20261215b">
+<link rel="stylesheet" href="../crew.css?v=20261215w">
+<script defer src="../crew.js?v=20261215w"></script>
+<link rel="stylesheet" href="../case.css?v=20261215b">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"SoftwareApplication","@id":"https://ankushy961-lang.github.io/case-studies/customs-booking-form.html#app","name":"Customs booking form","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Concept customs booking form by Ankush Yadav.","url":"https://ankushy961-lang.github.io/case-studies/customs-booking-form.html","author":{"@id":"https://ankushy961-lang.github.io/#person"}},
+ {"@type":"Article","@id":"https://ankushy961-lang.github.io/case-studies/customs-booking-form.html#case","headline":"Booking form demo: a guided form instead of a PDF","description":"Build notes: a concept customs booking form by Ankush Yadav. One question at a time, a list of what is still missing, and a one-page summary. Sample data only.","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@id":"https://ankushy961-lang.github.io/#person"},"publisher":{"@id":"https://ankushy961-lang.github.io/#person"},"mainEntityOfPage":"https://ankushy961-lang.github.io/case-studies/customs-booking-form.html","image":"https://ankushy961-lang.github.io/shots/ia-0.webp","isPartOf":{"@id":"https://ankushy961-lang.github.io/#website"}},
+ {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ankushy961-lang.github.io/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://ankushy961-lang.github.io/#work"},{"@type":"ListItem","position":3,"name":"Customs booking form","item":"https://ankushy961-lang.github.io/case-studies/customs-booking-form.html"}]}
+]}
+</script>
+</head>
+<body>
+
+<!--shell:nav-->
+<header class="nav" id="nav">
+  <a class="brand" href="../" aria-label="Ankush Yadav, home"><img src="../favicon.svg" alt="" width="26" height="26">Ankush Yadav</a>
+  <nav class="nav-links" aria-label="Site"><a href="../#work">Work</a><a href="../#services">Services</a><a href="../studio.html#ai">AI</a><a href="../studio.html#process">Process</a><a href="../studio.html#faq">Questions</a><a href="../blog/">Writing</a></nav>
+  <a class="btn btn-s" href="../studio.html#enquiry">Start a project</a>
+  <details class="menu"><summary aria-label="Menu"><i></i></summary><nav aria-label="Site menu"><a href="../#work">Work</a><a href="../#services">Services</a><a href="../studio.html#ai">AI</a><a href="../studio.html#process">Process</a><a href="../studio.html#faq">Questions</a><a href="../blog/">Writing</a><a href="../studio.html#enquiry">Start a project</a></nav></details>
+</header>
+<!--/shell:nav-->
+
+<main class="cs">
+<header class="cs-head"><div class="in">
+<p class="eyebrow">Concept build &#183; Online form &#183; built by the studio, not client work</p>
+<h1>Customs booking form</h1>
+<p class="cs-lead">A guided form instead of a PDF.</p>
+<p class="cs-acts"><a class="btn" href="../demos/customs-booking.html">Open the demo</a> <a class="btn ghost" href="../studio.html#enquiry">Start a project like this</a></p>
+<dl class="cs-facts"><div><dt>Type</dt><dd>Seven-step booking form</dd></div><div><dt>Platform</dt><dd>Web, phone and desktop</dd></div><div><dt>Built with</dt><dd>HTML, CSS and JavaScript, no server</dd></div><div><dt>Status</dt><dd>Concept build, working demo on sample data</dd></div></dl>
+</div></header>
+<section class="cs-stage ph" aria-labelledby="cs-screens"><div class="in">
+<h2 id="cs-screens">Inside the form. <span>Real screens from the working demo.</span></h2>
+<div class="cs-figs" role="group" aria-label="Screens of the customs booking form" tabindex="0">
+<figure class="cs-fig"><span class="cs-ph"><img src="../shots/cb-0.webp" alt="Customs booking form screen: one step at a time" width="450" height="974" decoding="async"></span><figcaption><h3>One step at a time</h3><p>Seven short steps instead of one crowded page.</p></figcaption></figure>
+<figure class="cs-fig"><span class="cs-ph"><img src="../shots/cb-1.webp" alt="Customs booking form screen: goods, line by line" width="450" height="974" loading="lazy" decoding="async"></span><figcaption><h3>Goods, line by line</h3><p>Each line has a value, and the total adds itself up.</p></figcaption></figure>
+<figure class="cs-fig"><span class="cs-ph"><img src="../shots/cb-2.webp" alt="Customs booking form screen: what is still missing" width="450" height="974" loading="lazy" decoding="async"></span><figcaption><h3>What is still missing</h3><p>The review step lists the papers still needed before clearance.</p></figcaption></figure>
+</div>
+</div></section>
+<div class="cs-body"><div class="in">
+<section class="cs-row"><h2>The problem</h2><div><p>Some booking forms are PDF files. The customer has to work out which boxes matter, and a missing answer may only show up later.</p></div></section>
+<section class="cs-row"><h2>What we built</h2><div><p>A form that asks one group of questions at a time. It checks each answer before moving on, asks about dangerous goods and wooden packaging, lists the papers still needed, and ends with a one-page summary to print or save.</p></div></section>
+<section class="cs-row"><h2>Decisions that matter</h2><div><ul><li>Errors are explained in plain words, next to the field.</li><li>Questions appear only when they apply.</li><li>Missing papers are listed, not blocked.</li><li>It works from a phone and with a keyboard.</li></ul></div></section>
+<section class="cs-row"><h2>About the demo</h2><div><p>A concept build by the studio, not a client project. The customs broker, the shipment and the people are fictional. Nothing you type leaves your browser. It is not customs or legal advice.</p></div></section>
+</div></div>
+<section class="cs-cta"><div class="in">
+<h2>Still using a PDF form? <span>Tell us which one.</span></h2>
+<p class="cs-acts"><a class="btn" href="../studio.html#enquiry">Start a project</a> <a class="btn ghost" href="../demos/customs-booking.html">Open the demo</a></p>
+<p class="cs-next"><span>Related services: </span><a href="../solutions/logistics-software.html">Software for logistics&nbsp;&#8250;</a> <a href="../solutions/web-apps-and-dashboards.html">Web apps and dashboards&nbsp;&#8250;</a> <a href="inbox-agent.html">Next: Inbox agent&nbsp;&#8250;</a> <a href="../#work">All work</a></p>
+</div></section>
+</main>
+
+<!--shell:foot-->
+<footer class="foot">
+  <div class="in">
+    <nav class="foot-links" aria-label="Footer"><a href="../#services" aria-label="Services" title="Services"><svg class="sg" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="3.5"/><rect x="4" y="13" width="7" height="7" rx="3.5"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></a><a href="../#work" aria-label="Work" title="Work"><svg class="sg" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 8 4-8 4-8-4 8-4z"/><path d="m4 12 8 4 8-4M4 16l8 4 8-4"/></svg></a><a href="../studio.html#ai" aria-label="AI" title="AI"><svg class="sg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="m12 8 1.3 2.7L16 12l-2.7 1.3L12 16l-1.3-2.7L8 12l2.7-1.3z"/></svg></a><a href="../studio.html#process" aria-label="Process" title="Process"><svg class="sg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h4a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3"/></svg></a><a href="../studio.html#faq" aria-label="Questions" title="Questions"><svg class="sg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10h-7l-4 4v-4H5z"/><path d="M9 10h6"/></svg></a><a href="../blog/" aria-label="Writing" title="Writing"><svg class="sg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 1-4L16 5l3 3L9 18l-4 1z"/><path d="m14 7 3 3"/></svg></a><a href="../privacy.html" aria-label="Privacy" title="Privacy"><svg class="sg" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="m9.5 12 2 2 3.5-4"/></svg></a><a href="../terms.html" aria-label="Terms" title="Terms"><svg class="sg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></a></nav>
+    <nav class="foot-soc" aria-label="Profiles"><a href="https://www.linkedin.com/in/ankushbuilds" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="sg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="4.5"/><circle cx="15" cy="12" r="4.5"/></svg></a><a href="https://x.com/ankushyadavdev" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><svg class="sg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></a><a href="https://www.youtube.com/@ankushyadavdev" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg class="sg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="4"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg></a><a href="https://www.instagram.com/ankush.ydv.dev/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg class="sg" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><path d="M16.800 7.200v.01"/></svg></a><a href="https://github.com/ankushy961-lang" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="sg" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></a><a href="https://dev.to/ankushyadavdev" target="_blank" rel="noopener noreferrer" aria-label="DEV" title="DEV"><svg class="sg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="m7.5 10 2.5 2-2.5 2M12.5 14.5h4"/></svg></a></nav>
+    <p class="legal">&#169; 2026 Ankush Yadav. All rights reserved.</p>
+  </div>
+</footer>
+<!--/shell:foot-->
+</body>
+</html>
