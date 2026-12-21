@@ -183,8 +183,8 @@ if (window.top !== window.self) { try { window.top.location = window.location; }
             method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({ access_key: key, subject, from_name: who, name: who, email: reply, message: text }),
           }).then((r) => r.json().then((j) => { if (!r.ok || !j.success) throw new Error('refused'); }))
-            .then(() => { enqForm.reset(); result.hidden = true; say('Sent. Thank you, ' + who + '. We reply within a day, to ' + reply + '.'); })
-            .catch(() => byEmail('We could not send it from this page, so we are using your email app instead. '))
+            .then(() => { enqForm.reset(); result.hidden = true; say('Sent. Thank you, ' + who + '. I reply within a day, to ' + reply + '.'); })
+            .catch(() => byEmail('I could not send it from this page, so I am using your email app instead. '))
             .then(() => { btn.disabled = false; });
         });
 

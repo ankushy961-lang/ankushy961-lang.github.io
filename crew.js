@@ -434,7 +434,7 @@
       work: 'Every demo runs in your browser.',
       mockups: shown.length + ' concepts so far. Open one.',
       services: 'Bring the idea.',
-      start: 'We reply within a day.'
+      start: 'I reply within a day.'
     };
     var cur = '', tm = 0;
     var tip = function (id) {
