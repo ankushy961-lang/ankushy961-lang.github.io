@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>New patient form · Example Dental (demo)</title>
+<style>
+:root{--bg:#f6f7f9;--card:#ffffff;--tx:#12151c;--mut:#4b5263;--dim:#6b7285;--line:#dde1e8;--line2:#c4cad6;--acc:#0f766e;--acc-tx:#ffffff;--acc-soft:#e6f4f2;--err:#b42318;--err-soft:#fdecea;--ok:#15803d;--warn-soft:#fff6e0;--warn-tx:#6b4a00;--focus:#0f766e;--shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);--r:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0f14;--card:#141821;--tx:#e8eaf0;--mut:#b4bac8;--dim:#9aa1b2;--line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.20);--acc:#5eead4;--acc-tx:#06201c;--acc-soft:rgba(94,234,212,.10);--err:#ff8a80;--err-soft:rgba(255,138,128,.10);--ok:#4ade80;--warn-soft:rgba(224,164,88,.12);--warn-tx:#f3c98b;--focus:#5eead4;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+@media (prefers-color-scheme:dark){body{background:radial-gradient(1100px 520px at 85% -10%,rgba(94,234,212,.07),transparent 60%),radial-gradient(800px 480px at -10% 110%,rgba(122,167,255,.06),transparent 60%),var(--bg)}}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--card);padding:8px 12px;border-radius:8px;z-index:9}.skip:focus{left:8px}
+.demo{background:var(--warn-soft);color:var(--warn-tx);font-size:14px;padding:10px 16px;text-align:center;border-bottom:1px solid var(--line)}
+.demo strong{font-weight:650}
+header{max-width:760px;margin:0 auto;padding:22px 18px 6px;display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--acc),#7aa7ff);display:grid;place-items:center;flex:none}
+.logo svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand b{display:block;font-size:17px;letter-spacing:.2px}.brand span{color:var(--dim);font-size:13.5px}
+.tag{margin-left:auto;font-size:12px;border:1px solid var(--line2);border-radius:99px;padding:3px 10px;color:var(--mut);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:6px 14px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 18px}
+@media (min-width:640px){.card{padding:30px 32px}}
+h1{font-size:24px;line-height:1.25;margin:4px 0 6px;letter-spacing:-.2px}
+.intro{color:var(--mut);margin:0 0 14px}
+.progress{margin:14px 0 18px}
+.progress .meta{display:flex;justify-content:space-between;font-size:13.5px;color:var(--dim);margin-bottom:8px}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .35s ease}
+.steps{display:none;list-style:none;margin:12px 0 0;padding:0;gap:6px;flex-wrap:wrap}
+@media (min-width:640px){.steps{display:flex}}
+.steps li{font-size:12.5px;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.steps li.done{color:var(--ok);border-color:transparent;background:var(--acc-soft)}.steps li.now{color:var(--tx);border-color:var(--acc);font-weight:600}
+section[data-step]{display:none}section[data-step].on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:20px;margin:0 0 4px;outline:none}.lead{color:var(--mut);margin:0 0 18px;font-size:15px}
+fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}legend{font-weight:600;padding:0;margin:0 0 8px;font-size:15.5px}
+.grid{display:grid;gap:14px}@media (min-width:640px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:2fr 1fr 1fr}}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+label,.lbl{font-weight:600;font-size:15px}.opt{font-weight:400;color:var(--dim);font-size:13.5px}
+.hint{color:var(--dim);font-size:13.5px;margin-top:-2px}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;min-height:48px;border:1.5px solid var(--line2);border-radius:11px;background:var(--card);color:var(--tx);padding:11px 13px;font:inherit;font-size:16px;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 28%,transparent)}
+[aria-invalid=true]{border-color:var(--err)!important;background:var(--err-soft)}
+.err{color:var(--err);font-size:14px;font-weight:600;margin:0;display:none}.err.show{display:flex;gap:6px;align-items:flex-start}
+.err.show::before{content:"!";flex:none;width:18px;height:18px;border-radius:50%;background:var(--err);color:var(--card);font-size:12px;display:grid;place-items:center;margin-top:2px}
+.yn{display:flex;gap:8px;flex-wrap:wrap}
+.choice{position:relative}.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice span{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 16px;border:1.5px solid var(--line2);border-radius:11px;cursor:pointer;user-select:none;font-weight:500;transition:background .15s,border-color .15s}
+.choice input:checked+span{border-color:var(--acc);background:var(--acc-soft);font-weight:600}
+.choice input:focus-visible+span{box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 35%,transparent)}
+.choice input[type=checkbox]+span::before,.choice input[type=radio]+span::before{content:"";width:18px;height:18px;border:1.5px solid var(--line2);border-radius:5px;flex:none;background:var(--card)}
+.choice input[type=radio]+span::before{border-radius:50%}
+.choice input:checked+span::before{background:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 3px var(--card)}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.q legend{font-weight:600;font-size:15px;float:left;width:100%;margin-bottom:10px}.q legend+*{clear:both}
+.q .more{margin-top:12px;display:none}.q .more.on{display:block}
+.rows .row{display:grid;grid-template-columns:1fr;gap:10px;border:1px dashed var(--line2);border-radius:12px;padding:12px;margin-bottom:10px;position:relative}
+@media (min-width:640px){.rows .row{grid-template-columns:1fr 1fr auto;align-items:end}}
+.rows .row .f{margin:0}
+.btn{appearance:none;border:1.5px solid transparent;border-radius:12px;min-height:48px;padding:11px 20px;font:inherit;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.primary{background:var(--acc);color:var(--acc-tx)}.primary:hover{filter:brightness(1.05)}
+.ghost{background:transparent;border-color:var(--line2);color:var(--tx)}.ghost:hover{background:var(--acc-soft)}
+.link{background:none;border:0;color:var(--acc);font-weight:600;cursor:pointer;padding:6px 2px;min-height:44px;font:inherit;text-decoration:underline;text-underline-offset:3px}
+.nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.nav .btn{flex:1}@media (min-width:640px){.nav .btn{flex:0 0 auto;min-width:150px}}
+.summary-err{display:none;border:1.5px solid var(--err);background:var(--err-soft);border-radius:12px;padding:14px 16px;margin-bottom:18px;outline:none}
+.summary-err.on{display:block}.summary-err h3{margin:0 0 6px;font-size:16px;color:var(--err)}.summary-err ul{margin:0;padding-left:20px}.summary-err a{color:var(--err);font-weight:600}
+.counter{font-size:13px;color:var(--dim);text-align:right}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:6px 0 16px}summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+.sig{font-family:"Segoe Script","Brush Script MT",cursive;font-size:22px}
+.review h3{display:flex;justify-content:space-between;align-items:center;font-size:16px;margin:18px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+dl{display:grid;grid-template-columns:minmax(120px,40%) 1fr;gap:6px 14px;margin:0;font-size:15px}dt{color:var(--dim)}dd{margin:0;overflow-wrap:anywhere}
+.done-wrap{text-align:center;padding:8px 0 4px}.tick{width:64px;height:64px;border-radius:50%;background:var(--acc-soft);display:grid;place-items:center;margin:0 auto 12px}
+.tick svg{width:32px;height:32px;stroke:var(--acc);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ref{display:inline-block;font-family:Consolas,ui-monospace,monospace;background:var(--acc-soft);padding:4px 10px;border-radius:8px;margin:6px 0 10px}
+.note{background:var(--warn-soft);color:var(--warn-tx);border-radius:12px;padding:12px 14px;font-size:14px;text-align:left;margin:14px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+footer{max-width:760px;margin:0 auto;padding:0 18px 36px;color:var(--dim);font-size:13px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#printout{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff!important;color:#000;font-size:10.5pt;line-height:1.35}
+  .demo,header,main,footer{display:none!important}
+  #printout{display:block}
+  #printout h1{font-size:15pt;margin:0 0 2mm}#printout .sub{font-size:9.5pt;color:#333;margin:0 0 3mm}
+  #printout h3{font-size:11pt;margin:3mm 0 1mm;border-bottom:.6pt solid #999;padding-bottom:.6mm}
+  #printout dl{grid-template-columns:42mm 1fr;gap:.6mm 4mm;font-size:9.5pt}#printout dt{color:#444}
+  #printout .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}
+  #printout .foot{margin-top:4mm;font-size:8.5pt;color:#444;border-top:.6pt solid #999;padding-top:1.5mm}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#form">Skip to the form</a>
+<div class="demo" role="note"><strong>Demonstration only.</strong> Example Dental is a fictional practice. Please don't enter real health information. Nothing you type is stored or sent anywhere.</div>
+<header>
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 5 2 8 .4 2.4 1 5.5 2.5 5.5S9.5 18 10 16.5c.4-1.2 1-2 2-2s1.6.8 2 2c.5 1.5 1 4.5 2.5 4.5s2.1-3.1 2.5-5.5c.5-3 2-5 2-8C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg></div>
+  <div class="brand"><b>Example Dental</b><span>Sample Town · fictional practice</span></div>
+  <span class="tag">Demo</span>
+</header>
+
+<main id="main">
+ <div class="card">
+  <form id="form" novalidate autocomplete="off" aria-labelledby="title">
+   <div id="formview">
+    <h1 id="title">New patient form</h1>
+    <p class="intro">About 5 minutes. Please complete this before your first visit so the dentist has your details ready.</p>
+    <button type="button" class="link" id="sample">Fill with sample (fictional) answers</button>
+    <div class="progress" aria-hidden="true">
+      <div class="meta"><span id="stepname">Your details</span><span id="stepcount">Step 1 of 7</span></div>
+      <div class="bar"><i id="barfill"></i></div>
+      <ol class="steps" id="steplist"></ol>
+    </div>
+    <p class="sr" id="live" aria-live="polite"></p>
+
+    <div class="summary-err" id="errsum" tabindex="-1" role="alert" aria-labelledby="errsum-h">
+      <h3 id="errsum-h">Please check the following</h3><ul id="errlist"></ul>
+    </div>
+
+    <!-- STEP 1 -->
+    <section data-step="1" data-name="Your details" aria-labelledby="h1s">
+     <h2 id="h1s" tabindex="-1">Your details</h2>
+     <p class="lead">We use these to identify you and to contact you about appointments.</p>
+     <div class="grid g2">
+      <div class="f"><label for="first">First name</label><input type="text" id="first" name="first" autocomplete="given-name" maxlength="60" aria-describedby="first-err"><p class="err" id="first-err"></p></div>
+      <div class="f"><label for="last">Last name</label><input type="text" id="last" name="last" autocomplete="family-name" maxlength="60" aria-describedby="last-err"><p class="err" id="last-err"></p></div>
+     </div>
+     <div class="f"><label for="dob">Date of birth</label><input type="date" id="dob" name="dob" aria-describedby="dob-err"><p class="err" id="dob-err"></p></div>
+     <div class="grid g2">
+      <div class="f"><label for="phone">Mobile number</label><span class="hint" id="phone-hint">Include the area or country code if outside Sample Town.</span><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="phone-hint phone-err"><p class="err" id="phone-err"></p></div>
+      <div class="f"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="email-err"><p class="err" id="email-err"></p></div>
+     </div>
+     <div class="f"><label for="street">Street address</label><input type="text" id="street" name="street" autocomplete="street-address" maxlength="120" aria-describedby="street-err"><p class="err" id="street-err"></p></div>
+     <div class="grid g2">
+      <div class="f"><label for="town">Town or suburb</label><input type="text" id="town" name="town" autocomplete="address-level2" maxlength="60" aria-describedby="town-err"><p class="err" id="town-err"></p></div>
+      <div class="f"><label for="postcode">Postcode</label><input type="text" id="postcode" name="postcode" autocomplete="postal-code" maxlength="10" aria-describedby="postcode-err"><p class="err" id="postcode-err"></p></div>
+     </div>
+     <fieldset id="contactpref" aria-describedby="contactpref-err"><legend>How should we contact you?</legend>
+      <div class="yn"><label class="choice"><input type="radio" name="contactpref" value="Phone call"><span>Phone call</span></label><label class="choice"><input type="radio" name="contactpref" value="Text message"><span>Text message</span></label><label class="choice"><input type="radio" name="contactpref" value="Email"><span>Email</span></label></div>
+      <p class="err" id="contactpref-err"></p>
+     </fieldset>
+    </section>
+
+    <!-- STEP 2 -->
+    <section data-step="2" data-name="Emergency contact" aria-labelledby="h2s">
+     <h2 id="h2s" tabindex="-1">Emergency contact</h2>
+     <p class="lead">Someone we can call if you become unwell during treatment.</p>
+     <div class="f"><label for="ecname">Full name</label><input type="text" id="ecname" name="ecname" maxlength="80" aria-describedby="ecname-err"><p class="err" id="ecname-err"></p></div>
+     <div class="grid g2">
+      <div class="f"><label for="ecrel">Relationship to you</label><select id="ecrel" name="ecrel" aria-describedby="ecrel-err"><option value="">Choose…</option><option>Partner or spouse</option><option>Parent</option><option>Child</option><option>Brother or sister</option><option>Friend</option><option>Carer</option><option>Other</option></select><p class="err" id="ecrel-err"></p></div>
+      <div class="f"><label for="ecphone">Their phone number</label><input type="tel" id="ecphone" name="ecphone" inputmode="tel" maxlength="20" aria-describedby="ecphone-err"><p class="err" id="ecphone-err"></p></div>
+     </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section data-step="3" data-name="Medical history" aria-labelledby="h3s">
+     <h2 id="h3s" tabindex="-1">Medical history</h2>
+     <p class="lead">Some conditions change how dental treatment is planned. Answer each question; if you answer yes, add a short note.</p>
+     <div id="medq"></div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section data-step="4" data-name="Medicines and allergies" aria-labelledby="h4s">
+     <h2 id="h4s" tabindex="-1">Medicines and allergies</h2>
+     <p class="lead">Include tablets, inhalers, injections and supplements.</p>
+     <fieldset class="q" id="meds" aria-describedby="meds-err"><legend>Do you take any medicines?</legend>
+      <div class="yn"><label class="choice"><input type="radio" name="meds" value="yes"><span>Yes</span></label><label class="choice"><input type="radio" name="meds" value="no"><span>No</span></label></div>
+      <p class="err" id="meds-err"></p>
+      <div class="more" id="meds-more"><div class="rows" id="medrows"></div><button type="button" class="btn ghost" id="addmed">+ Add another medicine</button></div>
+     </fieldset>
+     <fieldset class="q" id="allergy" aria-describedby="allergy-err"><legend>Do you have any allergies?</legend>
+      <p class="hint">For example to medicines, latex, foods or anaesthetics.</p>
+      <div class="yn"><label class="choice"><input type="radio" name="allergy" value="yes"><span>Yes</span></label><label class="choice"><input type="radio" name="allergy" value="no"><span>No</span></label></div>
+      <p class="err" id="allergy-err"></p>
+      <div class="more" id="allergy-more"><div class="rows" id="allrows"></div><button type="button" class="btn ghost" id="addall">+ Add another allergy</button></div>
+     </fieldset>
+    </section>
+
+    <!-- STEP 5 -->
+    <section data-step="5" data-name="Your visit" aria-labelledby="h5s">
+     <h2 id="h5s" tabindex="-1">Your visit</h2>
+     <p class="lead">Helps us plan the time you need.</p>
+     <div class="f"><label for="lastvisit">When did you last see a dentist?</label><select id="lastvisit" name="lastvisit" aria-describedby="lastvisit-err"><option value="">Choose…</option><option>In the last 6 months</option><option>6 to 12 months ago</option><option>1 to 2 years ago</option><option>More than 2 years ago</option><option>Never</option><option>Not sure</option></select><p class="err" id="lastvisit-err"></p></div>
+     <fieldset id="reasons" aria-describedby="reasons-err"><legend>What is the visit for? <span class="opt">(choose all that apply)</span></legend>
+      <div class="yn">
+       <label class="choice"><input type="checkbox" name="reasons" value="Check-up and clean"><span>Check-up and clean</span></label>
+       <label class="choice"><input type="checkbox" name="reasons" value="Pain or discomfort"><span>Pain or discomfort</span></label>
+       <label class="choice"><input type="checkbox" name="reasons" value="Broken or chipped tooth"><span>Broken or chipped tooth</span></label>
+       <label class="choice"><input type="checkbox" name="reasons" value="Bleeding gums"><span>Bleeding gums</span></label>
+       <label class="choice"><input type="checkbox" name="reasons" value="Cosmetic"><span>Cosmetic</span></label>
+       <label class="choice"><input type="checkbox" name="reasons" value="Second opinion"><span>Second opinion</span></label>
+      </div>
+      <p class="err" id="reasons-err"></p>
+     </fieldset>
+     <div class="f"><label for="notes">Anything else we should know? <span class="opt">(optional)</span></label><textarea id="notes" name="notes" maxlength="500" aria-describedby="notes-count"></textarea><span class="counter" id="notes-count">0 of 500 characters</span></div>
+     <fieldset id="comfort"><legend>How do you feel about dental visits? <span class="opt">(optional)</span></legend>
+      <div class="yn"><label class="choice"><input type="radio" name="comfort" value="Relaxed"><span>Relaxed</span></label><label class="choice"><input type="radio" name="comfort" value="A little nervous"><span>A little nervous</span></label><label class="choice"><input type="radio" name="comfort" value="Very anxious"><span>Very anxious</span></label></div>
+     </fieldset>
+    </section>
+
+    <!-- STEP 6 -->
+    <section data-step="6" data-name="Consent" aria-labelledby="h6s">
+     <h2 id="h6s" tabindex="-1">Consent and signature</h2>
+     <p class="lead">Please read and confirm each statement.</p>
+     <details><summary>Privacy notice (fictional practice)</summary><p>Example Dental would use your details only to provide and plan your dental care, contact you about appointments and meet its legal record-keeping duties. A real practice would publish its own privacy policy here. In this demo nothing is stored or sent.</p></details>
+     <fieldset id="consent" aria-describedby="consent-err"><legend>I confirm that:</legend>
+      <div class="grid">
+       <label class="choice"><input type="checkbox" name="consent" value="accurate"><span>The information I have given is correct to the best of my knowledge.</span></label>
+       <label class="choice"><input type="checkbox" name="consent" value="update"><span>I will tell the practice if my health or medicines change.</span></label>
+       <label class="choice"><input type="checkbox" name="consent" value="privacy"><span>I have read the privacy notice.</span></label>
+      </div>
+      <p class="err" id="consent-err"></p>
+     </fieldset>
+     <fieldset><legend>Reminders <span class="opt">(optional)</span></legend>
+      <label class="choice"><input type="checkbox" name="reminders" value="yes"><span>Send me appointment reminders by text message.</span></label>
+     </fieldset>
+     <div class="f"><label for="sig">Type your full name to sign</label><span class="hint" id="sig-hint">As entered in step 1.</span><input type="text" id="sig" name="sig" class="sig" maxlength="120" aria-describedby="sig-hint sig-err"><p class="err" id="sig-err"></p></div>
+     <p class="hint">Date: <strong id="today"></strong></p>
+    </section>
+
+    <!-- STEP 7: REVIEW -->
+    <section data-step="7" data-name="Check your answers" aria-labelledby="h7s" class="review">
+     <h2 id="h7s" tabindex="-1">Check your answers</h2>
+     <p class="lead">Use <em>Change</em> to correct anything before you submit.</p>
+     <div id="reviewbody"></div>
+    </section>
+
+    <div class="nav">
+     <button type="button" class="btn ghost" id="back">Back</button>
+     <button type="submit" class="btn primary" id="next">Continue</button>
+    </div>
+   </div>
+
+   <!-- CONFIRMATION -->
+   <div id="doneview" hidden>
+    <div class="done-wrap">
+     <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+     <h1 id="donetitle" tabindex="-1">Thank you, <span id="donename"></span></h1>
+     <p class="intro">Your form is complete. In a real practice it would now arrive in the reception inbox as the summary below.</p>
+     <div class="ref" id="ref"></div>
+    </div>
+    <div class="note"><strong>Demo:</strong> nothing was stored or sent. Closing or refreshing this page erases everything you entered.</div>
+    <div class="review" id="donebody"></div>
+    <div class="actions"><button type="button" class="btn primary" id="print">Print or save as PDF</button><button type="button" class="btn ghost" id="restart">Start again</button></div>
+   </div>
+  </form>
+ </div>
+</main>
+<footer>Fictional demo by Ankush Yadav · No real clinic, patient or data · Works offline</footer>
+<div id="printout" aria-hidden="true"></div>
+
+<script>
+(() => {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const form = $("#form"), sections = $$("section[data-step]"), TOTAL = sections.length;
+const MED_Q = [
+  ["heart", "Heart condition, heart surgery or an artificial heart valve"],
+  ["bp", "High or low blood pressure"],
+  ["diabetes", "Diabetes"],
+  ["breathing", "Asthma or other breathing problems"],
+  ["bleeding", "Bleeding problems, or taking blood-thinning medicine"],
+  ["joint", "Joint replacement in the last two years"],
+  ["pregnant", "Pregnant or breastfeeding"],
+  ["other", "Any other condition the dentist should know about"]
+];
+let step = 1, attempted = new Set(), ref = "";
+const today = new Date(), iso = d => d.toISOString().slice(0, 10);
+const fmt = s => { if (!s) return ""; const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }); };
+$("#today").textContent = fmt(iso(today)); $("#dob").max = iso(today);
+
+// build medical questions
+$("#medq").innerHTML = MED_Q.map(([k, q]) => `
+ <fieldset class="q" id="mq-${k}" aria-describedby="mq-${k}-err"><legend>${q}</legend>
+  <div class="yn"><label class="choice"><input type="radio" name="mq-${k}" value="yes"><span>Yes</span></label><label class="choice"><input type="radio" name="mq-${k}" value="no"><span>No</span></label></div>
+  <p class="err" id="mq-${k}-err"></p>
+  <div class="more" id="mq-${k}-more"><div class="f" style="margin:0"><label for="mq-${k}-d">Please give a few details</label><input type="text" id="mq-${k}-d" name="mq-${k}-d" maxlength="200" aria-describedby="mq-${k}-d-err"><p class="err" id="mq-${k}-d-err"></p></div></div>
+ </fieldset>`).join("");
+$("#steplist").innerHTML = sections.map(s => `<li>${s.dataset.name}</li>`).join("");
+
+// repeatable rows
+const ROWS = { med: { box: "#medrows", a: ["Medicine name", "Dose and how often (optional)"], max: 10 }, all: { box: "#allrows", a: ["What are you allergic to?", "What happens? (optional)"], max: 10 } };
+let rowSeq = 0;
+function addRow(kind, v1 = "", v2 = "") {
+  const cfg = ROWS[kind], box = $(cfg.box);
+  if (box.children.length >= cfg.max) return;
+  const n = ++rowSeq, div = document.createElement("div");
+  div.className = "row";
+  div.innerHTML = `<div class="f"><label for="${kind}${n}a">${cfg.a[0]}</label><input type="text" id="${kind}${n}a" data-kind="${kind}" data-part="a" maxlength="80" aria-describedby="${kind}${n}a-err"><p class="err" id="${kind}${n}a-err"></p></div>
+  <div class="f"><label for="${kind}${n}b">${cfg.a[1]}</label><input type="text" id="${kind}${n}b" data-kind="${kind}" data-part="b" maxlength="80"></div>
+  <button type="button" class="link" data-remove aria-label="Remove this entry">Remove</button>`;
+  $(`#${kind}${n}a`, div).value = v1; $(`#${kind}${n}b`, div).value = v2;
+  box.appendChild(div); syncRemove(kind); return div;
+}
+function syncRemove(kind) { const rows = $$(".row", $(ROWS[kind].box)); rows.forEach(r => $("[data-remove]", r).hidden = rows.length < 2); }
+form.addEventListener("click", e => {
+  const b = e.target.closest("[data-remove]"); if (!b) return;
+  const row = b.closest(".row"), kind = $("input", row).dataset.kind, box = row.parentElement, idx = [...box.children].indexOf(row);
+  row.remove(); syncRemove(kind); const left = $$(".row input[data-part=a]", box); (left[Math.max(0, idx - 1)] || left[0])?.focus();
+  say("Entry removed");
+});
+$("#addmed").onclick = () => { const r = addRow("med"); r && $("input", r).focus(); };
+$("#addall").onclick = () => { const r = addRow("all"); r && $("input", r).focus(); };
+
+// show/hide conditional parts
+function radio(name) { const c = $(`input[name="${name}"]:checked`); return c ? c.value : ""; }
+function syncConditional() {
+  MED_Q.forEach(([k]) => $(`#mq-${k}-more`).classList.toggle("on", radio(`mq-${k}`) === "yes"));
+  const m = radio("meds") === "yes", a = radio("allergy") === "yes";
+  $("#meds-more").classList.toggle("on", m); $("#allergy-more").classList.toggle("on", a);
+  if (m && !$("#medrows").children.length) addRow("med");
+  if (a && !$("#allrows").children.length) addRow("all");
+}
+form.addEventListener("change", e => { syncConditional(); if (attempted.has(step)) validate(step, false); });
+form.addEventListener("input", e => {
+  if (e.target.id === "notes") $("#notes-count").textContent = `${e.target.value.length} of 500 characters`;
+  if (attempted.has(step)) validate(step, false);
+});
+
+// validation
+const NAME = /^[\p{L}][\p{L}\p{M}' .-]*$/u, EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, POST = /^[A-Za-z0-9][A-Za-z0-9 -]{1,9}$/;
+const digits = s => (s || "").replace(/[\s()+.-]/g, "");
+const val = id => ($("#" + id)?.value || "").trim();
+const norm = s => s.toLowerCase().normalize("NFKC").replace(/\s+/g, " ").trim();
+function phoneErr(v, label) { if (!v) return `Enter ${label}`; const d = digits(v); if (!/^\d+$/.test(d)) return `${label[0].toUpperCase() + label.slice(1)} can only contain numbers, spaces, brackets, dashes and +`; if (d.length < 8 || d.length > 15) return `${label[0].toUpperCase() + label.slice(1)} should have 8 to 15 digits`; return ""; }
+function rules(s) {
+  const e = [];
+  const req = (id, msg, extra) => { const v = val(id); if (!v) e.push([id, msg]); else if (extra) { const m = extra(v); if (m) e.push([id, m]); } };
+  if (s === 1) {
+    req("first", "Enter your first name", v => NAME.test(v) ? "" : "First name can only contain letters, spaces, hyphens and apostrophes");
+    req("last", "Enter your last name", v => NAME.test(v) ? "" : "Last name can only contain letters, spaces, hyphens and apostrophes");
+    req("dob", "Enter your date of birth", v => { const d = new Date(v + "T00:00:00"); if (isNaN(d)) return "Enter a real date"; if (d > today) return "Date of birth must be in the past"; if (today.getFullYear() - d.getFullYear() > 120) return "Check the year of your date of birth"; return ""; });
+    const p = phoneErr(val("phone"), "your mobile number"); if (p) e.push(["phone", p]);
+    req("email", "Enter your email address", v => EMAIL.test(v) ? "" : "Enter an email address like name@example.com");
+    req("street", "Enter your street address");
+    req("town", "Enter your town or suburb");
+    req("postcode", "Enter your postcode", v => POST.test(v) ? "" : "Enter a valid postcode");
+    if (!radio("contactpref")) e.push(["contactpref", "Choose how we should contact you"]);
+  }
+  if (s === 2) {
+    req("ecname", "Enter your emergency contact's name", v => NAME.test(v) ? "" : "Name can only contain letters, spaces, hyphens and apostrophes");
+    req("ecrel", "Choose their relationship to you");
+    const p = phoneErr(val("ecphone"), "their phone number");
+    if (p) e.push(["ecphone", p]); else if (digits(val("ecphone")) === digits(val("phone"))) e.push(["ecphone", "Enter a different number from your own"]);
+  }
+  if (s === 3) MED_Q.forEach(([k, q]) => {
+    const r = radio(`mq-${k}`);
+    if (!r) e.push([`mq-${k}`, `Answer yes or no: ${q.toLowerCase()}`]);
+    else if (r === "yes" && val(`mq-${k}-d`).length < 3) e.push([`mq-${k}-d`, `Add a few details about: ${q.toLowerCase()}`]);
+  });
+  if (s === 4) [["meds", "med", "Tell us whether you take any medicines", "Enter the medicine name"], ["allergy", "all", "Tell us whether you have any allergies", "Enter what you are allergic to"]].forEach(([n, kind, m1, m2]) => {
+    const r = radio(n);
+    if (!r) e.push([n, m1]);
+    else if (r === "yes") { const ins = $$(`${ROWS[kind].box} input[data-part=a]`); const filled = ins.filter(i => i.value.trim()); if (!filled.length) e.push([ins[0]?.id || n, m2]); }
+  });
+  if (s === 5) { req("lastvisit", "Choose when you last saw a dentist"); if (!$$('input[name="reasons"]:checked').length) e.push(["reasons", "Choose at least one reason for the visit"]); }
+  if (s === 6) {
+    const c = $$('input[name="consent"]:checked').length; if (c < 3) e.push(["consent", `Confirm all three statements (${3 - c} left)`]);
+    const full = `${val("first")} ${val("last")}`;
+    req("sig", "Type your full name to sign", v => norm(v) === norm(full) ? "" : `Type your name exactly as entered in step 1: ${full}`);
+  }
+  return e;
+}
+function clearErrors(sec) {
+  $$("[aria-invalid]", sec).forEach(x => x.removeAttribute("aria-invalid"));
+  $$(".err", sec).forEach(x => { x.textContent = ""; x.classList.remove("show"); });
+}
+function validate(s, focus) {
+  const sec = sections[s - 1]; clearErrors(sec);
+  const errs = rules(s);
+  errs.forEach(([id, msg]) => {
+    const el = $("#" + id), p = $("#" + id + "-err");
+    if (p) { p.textContent = msg; p.classList.add("show"); }
+    if (el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) el.setAttribute("aria-invalid", "true");
+    else if (el) $$("input", el).forEach(i => { if (!i.closest(".more")) i.setAttribute("aria-invalid", "true"); });
+  });
+  const sum = $("#errsum");
+  if (errs.length) {
+    $("#errlist").innerHTML = errs.map(([id, m]) => `<li><a href="#${id}" data-go="${id}">${m}</a></li>`).join("");
+    sum.classList.add("on"); if (focus) sum.focus();
+  } else sum.classList.remove("on");
+  return !errs.length;
+}
+$("#errlist").addEventListener("click", e => {
+  const a = e.target.closest("[data-go]"); if (!a) return; e.preventDefault();
+  const el = $("#" + a.dataset.go); const t = el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) ? el : el && $("input", el);
+  t?.focus(); t?.scrollIntoView({ block: "center" });
+});
+
+// navigation
+function say(t) { $("#live").textContent = ""; setTimeout(() => $("#live").textContent = t, 30); }
+function show(n, focus = true) {
+  step = n; sections.forEach((s, i) => s.classList.toggle("on", i === n - 1));
+  $("#errsum").classList.remove("on");
+  const name = sections[n - 1].dataset.name;
+  $("#stepname").textContent = name; $("#stepcount").textContent = `Step ${n} of ${TOTAL}`;
+  $("#barfill").style.width = `${Math.round((n - 1) / (TOTAL - 1) * 100)}%`;
+  $$("#steplist li").forEach((li, i) => { li.className = i < n - 1 ? "done" : i === n - 1 ? "now" : ""; li.toggleAttribute("aria-current", i === n - 1); });
+  $("#back").style.visibility = n === 1 ? "hidden" : "visible";
+  $("#next").textContent = n === TOTAL ? "Submit form" : n === TOTAL - 1 ? "Check answers" : "Continue";
+  $("#sample").hidden = n !== 1;
+  if (n === TOTAL) $("#reviewbody").innerHTML = summaryHTML(true);
+  if (focus) { const h = $("h2", sections[n - 1]); h.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); }
+  say(`Step ${n} of ${TOTAL}: ${name}`);
+}
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  if (step < TOTAL) { attempted.add(step); if (!validate(step, true)) return; show(step + 1); }
+  else finish();
+});
+$("#back").onclick = () => show(Math.max(1, step - 1));
+form.addEventListener("click", e => { const c = e.target.closest("[data-edit]"); if (c) show(+c.dataset.edit); });
+
+// summary
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function rowsList(kind) { return $$(`${ROWS[kind].box} .row`).map(r => { const [a, b] = $$("input", r).map(i => i.value.trim()); return a ? (b ? `${a} (${b})` : a) : ""; }).filter(Boolean); }
+function data() {
+  return [
+    [1, "Your details", [["Name", `${val("first")} ${val("last")}`], ["Date of birth", fmt(val("dob"))], ["Mobile", val("phone")], ["Email", val("email")], ["Address", `${val("street")}, ${val("town")} ${val("postcode")}`], ["Contact by", radio("contactpref")]]],
+    [2, "Emergency contact", [["Name", val("ecname")], ["Relationship", val("ecrel")], ["Phone", val("ecphone")]]],
+    [3, "Medical history", MED_Q.map(([k, q]) => [q, radio(`mq-${k}`) === "yes" ? `Yes: ${val(`mq-${k}-d`)}` : "No"])],
+    [4, "Medicines and allergies", [["Medicines", radio("meds") === "yes" ? rowsList("med").join("; ") : "None"], ["Allergies", radio("allergy") === "yes" ? rowsList("all").join("; ") : "None"]]],
+    [5, "Your visit", [["Last dental visit", val("lastvisit")], ["Reason", $$('input[name="reasons"]:checked').map(i => i.value).join(", ")], ["Notes", val("notes") || "None"], ["Feelings about visits", radio("comfort") || "Not answered"]]],
+    [6, "Consent", [["Statements confirmed", `${$$('input[name="consent"]:checked').length} of 3`], ["Text reminders", $('input[name="reminders"]').checked ? "Yes" : "No"], ["Signed", val("sig")], ["Date", fmt(iso(today))]]]
+  ];
+}
+function summaryHTML(edit) {
+  return data().map(([n, t, rows]) => `<h3><span>${t}</span>${edit ? `<button type="button" class="link" data-edit="${n}" aria-label="Change ${t.toLowerCase()}">Change</button>` : ""}</h3><dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`).join("");
+}
+function finish() {
+  for (let s = 1; s < TOTAL; s++) { attempted.add(s); if (!validate(s, false)) { show(s); validate(s, true); return; } }
+  const a = new Uint8Array(4); crypto.getRandomValues(a);
+  ref = "DEMO-" + [...a].map(b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+  $("#donename").textContent = val("first"); $("#ref").textContent = `Demo reference ${ref}`;
+  $("#donebody").innerHTML = summaryHTML(false);
+  $("#printout").innerHTML = `<h1>New patient form · Example Dental (fictional)</h1><p class="sub">${esc(ref)} · completed ${esc(fmt(iso(today)))} · demonstration only, not a real record</p><div class="cols">${summaryHTML(false)}</div><p class="foot">Generated by a demo. Nothing was stored or sent.</p>`;
+  $("#formview").hidden = true; $("#doneview").hidden = false; window.scrollTo({ top: 0 }); $("#donetitle").focus();
+  say("Form complete");
+}
+$("#print").onclick = () => window.print();
+$("#restart").onclick = () => {
+  form.reset(); $("#medrows").innerHTML = ""; $("#allrows").innerHTML = ""; attempted.clear(); ref = "";
+  $("#printout").innerHTML = ""; $("#donebody").innerHTML = ""; $("#notes-count").textContent = "0 of 500 characters";
+  sections.forEach(clearErrors); syncConditional(); $("#doneview").hidden = true; $("#formview").hidden = false; show(1);
+};
+
+// sample data (fictional)
+$("#sample").onclick = () => {
+  const set = (id, v) => { $("#" + id).value = v; };
+  set("first", "Alex"); set("last", "Sample"); set("dob", "1988-04-12"); set("phone", "0400 000 123"); set("email", "alex.sample@example.com");
+  set("street", "12 Example Street"); set("town", "Sample Town"); set("postcode", "1234");
+  $('input[name="contactpref"][value="Text message"]').checked = true;
+  set("ecname", "Jordan Sample"); set("ecrel", "Partner or spouse"); set("ecphone", "0400 000 456");
+  MED_Q.forEach(([k]) => $(`input[name="mq-${k}"][value="${k === "breathing" ? "yes" : "no"}"]`).checked = true); set("mq-breathing-d", "Mild asthma, uses an inhaler when needed");
+  $('input[name="meds"][value="yes"]').checked = true; $('input[name="allergy"][value="yes"]').checked = true;
+  $("#medrows").innerHTML = ""; $("#allrows").innerHTML = ""; addRow("med", "Salbutamol inhaler", "As needed"); addRow("all", "Penicillin", "Rash");
+  set("lastvisit", "1 to 2 years ago"); $('input[name="reasons"][value="Check-up and clean"]').checked = true;
+  $('input[name="comfort"][value="A little nervous"]').checked = true;
+  $$('input[name="consent"]').forEach(i => i.checked = true); set("sig", "Alex Sample");
+  syncConditional(); say("Sample answers filled in. All of them are fictional.");
+};
+
+syncConditional(); show(1, false);
+})();
+</script>
+</body>
+</html>
