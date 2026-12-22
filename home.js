@@ -17,8 +17,10 @@
   }
   // If the 3D library cannot load, show the still phones.
   if (document.documentElement.classList.contains("gl")) setTimeout(() => { if (!document.documentElement.classList.contains("gl-on")) document.documentElement.classList.remove("gl"); }, 15000);
-  // What I build: the picture follows the line you point at.
-  const pv = $(".pv img"); if (pv.length) $(".can a").forEach((a, i) => ["pointerenter", "focus"].forEach(n => a.addEventListener(n, () => pv.forEach((p, k) => p.classList.toggle("on", k === i)))));
+  // What I build: a small scene acts out the line you point at. Untouched, it moves on by itself, but only while you can see it.
+  const pv = document.querySelector(".pv"), rows = $(".can a"); if (pv) { const sc = $(".pv .scn"); let at = 0, held = false, vis = false; const go = i => { at = i; sc.forEach((e, k) => e.classList.toggle("on", k === i)); rows.forEach((e, k) => e.classList.toggle("on", k === i)); pv.dataset.at = i; }; rows.forEach((a, i) => { a.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { held = true; if (i !== at) go(i); } }); a.addEventListener("pointerleave", () => { held = false; }); a.addEventListener("focus", () => go(i)); }); go(0); new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { threshold: .3 }).observe(pv); if (!calm) setInterval(() => { if (vis && !held && !document.hidden) go((at + 1) % sc.length); }, 4600); }
+  // By hand, or with an app: drag anywhere on the picture. It nudges once so you know it moves.
+  $(".cmp").forEach(c => { const r = c.querySelector("input"), set = v => c.style.setProperty("--p", v + "%"); r.addEventListener("input", () => { c.classList.add("used"); set(r.value); }); if (!calm) new IntersectionObserver((es, ob) => { if (!es[0].isIntersecting) return; ob.disconnect(); const t0 = performance.now(), f = t => { if (c.classList.contains("used")) return; const u = Math.min(1, (t - t0) / 1900); set(52 + Math.sin(u * Math.PI * 2) * 17 * (1 - u * .35)); if (u < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }, { threshold: .6 }).observe(c); });
   // An app opens over the page: inside a phone on larger screens, full screen with a Close button on phones.
   const d = document.querySelector(".dlg");
   if (d && d.showModal) {
@@ -39,7 +41,7 @@
   const pk = document.querySelector(".pick"); if (pk) { const move = () => { const b = pk.querySelector("[aria-pressed=true]"); if (b) { pk.style.setProperty("--x", b.offsetLeft + "px"); pk.style.setProperty("--w", b.offsetWidth + "px"); pk.classList.add("run"); } }; new MutationObserver(move).observe(pk, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] }); addEventListener("resize", move); (document.fonts ? document.fonts.ready : Promise.resolve()).then(move); }
   if (fine && !calm) {
     // Pictures lean towards the pointer.
-    $(".wk .im, .pv").forEach(e => { e.addEventListener("pointermove", q => { const r = e.getBoundingClientRect(); e.style.transform = `perspective(900px) rotateX(${((.5 - (q.clientY - r.top) / r.height) * 7).toFixed(2)}deg) rotateY(${(((q.clientX - r.left) / r.width - .5) * 9).toFixed(2)}deg)`; }); e.addEventListener("pointerleave", () => { e.style.transform = ""; }); });
+    $(".wk .im").forEach(e => { e.addEventListener("pointermove", q => { const r = e.getBoundingClientRect(); e.style.transform = `perspective(900px) rotateX(${((.5 - (q.clientY - r.top) / r.height) * 7).toFixed(2)}deg) rotateY(${(((q.clientX - r.left) / r.width - .5) * 9).toFixed(2)}deg)`; }); e.addEventListener("pointerleave", () => { e.style.transform = ""; }); });
     // Buttons follow the pointer a little.
     $(".btn").forEach(e => { e.addEventListener("pointermove", q => { const r = e.getBoundingClientRect(); e.style.translate = `${((q.clientX - r.left - r.width / 2) * .16).toFixed(1)}px ${((q.clientY - r.top - r.height / 2) * .24).toFixed(1)}px`; }); e.addEventListener("pointerleave", () => { e.style.translate = ""; }); });
   }

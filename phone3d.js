@@ -70,7 +70,7 @@ else f=k;}`));
     function runShow() {
       const caps = [...story.querySelectorAll(".cap>*")], grab = story.querySelector(".grab"); let sel = 0, open = false, left = N - 1, timer = 0, shutUntil = 0, px = 0, pt = 0;
       const fit = () => { vw = cv.clientWidth; vh = cv.clientHeight; asp = vw / vh; const n = .5, f = 20; camM = mul(new Float32Array([FOC / asp, 0, 0, 0, 0, FOC, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]), pos(0, 0, -FOC)); size(); };
-      const label = () => { CH.forEach((q, i) => q.el.setAttribute("aria-pressed", String(i === sel))); caps.forEach((e, i) => { e.hidden = i !== sel; }); };
+      const label = () => { CH.forEach((q, i) => q.el.setAttribute("aria-pressed", String(i === sel))); caps.forEach((e, i) => { e.hidden = i !== sel; }); story.dataset.sel = sel; story.querySelectorAll("[data-i]").forEach(e => { e.hidden = +e.dataset.i !== sel; }); };
       const pick = i => { if (i === sel && open) return; sel = i; open = true; label(); go(); }, later = ms => { clearTimeout(timer); timer = setTimeout(() => { if (document.hidden || !seen) return later(1500); left--; pick((sel + 1) % N); if (left > 0) later(5200); }, ms); };
       const go = () => { if (!raf && seen) raf = requestAnimationFrame(frame); };
       function frame(t) {
