@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>StayDesk demo · Shared housing manager</title>
+<meta name="description" content="StayDesk: a working sample app. Fictional company, sample data, nothing stored or sent.">
+<link rel="canonical" href="https://ankushyadav.com/demos/staydesk.html">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>:root{--h:#4F46E5}
+:root{--bg:#0b0d10;--panel:#12161c;--raise:#1a1f27;--line:rgba(255,255,255,.12);--tx:#e9edf2;--mut:#a2abba;--acc:#ff8a1f;--acc-tx:#1a0d00;--out:#1d5b3d;--out-tx:#eafff2;--in:#232830;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--note:#3a2a10;--note-tx:#ffe2b8;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#efeae2;--panel:#fff;--raise:#f6f3ee;--line:rgba(0,0,0,.14);--tx:#14171c;--mut:#4f5765;--acc:#b85400;--acc-tx:#fff;--out:#d9fdd3;--out-tx:#0f2a17;--in:#fff;--ok:#15803d;--warn:#8a5a00;--bad:#b42318;--note:#fff4e0;--note-tx:#5b3a00;color-scheme:light}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.45 "Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;display:flex;justify-content:center}
+.app{width:100%;max-width:520px;height:100dvh;display:flex;flex-direction:column;background:var(--panel);border-inline:1px solid var(--line)}
+.demo{background:var(--note);color:var(--note-tx);font-size:13px;padding:8px 14px;display:flex;justify-content:space-between;gap:10px}
+.demo a{color:inherit;white-space:nowrap}
+header{padding:12px 16px 6px}
+h1{font-size:20px;margin:0}header p{margin:0;color:var(--mut);font-size:14px}
+h2{font-size:16px;margin:18px 0 8px}h2:first-child{margin-top:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tabs{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.tab{flex:1;min-height:44px;border:1px solid var(--line);background:transparent;border-radius:12px;font-weight:600;font-size:15px;color:var(--mut)}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-tx)}
+#v{flex:1;min-height:0;overflow-y:auto;padding:14px 16px 28px;outline:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:8px;margin-bottom:14px}
+.stat{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:23px;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row>div:first-child{flex:1 1 150px;min-width:0}.row b{display:block;overflow-wrap:anywhere}.row small{color:var(--mut);font-size:13.5px}
+.btn{min-height:44px;min-width:44px;padding:8px 14px;border-radius:11px;border:1px solid var(--line);background:var(--raise);font-weight:600;font-size:14.5px}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--acc-tx)}.btn.w{width:100%;margin-top:12px}
+.btn[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.btn:disabled{opacity:.5;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.ok{color:var(--ok)!important}.warn{color:var(--warn)!important}.bad{color:var(--bad)!important}
+.box{background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.box p{margin:4px 0}.hint{color:var(--mut);font-size:14px;margin:6px 0 12px}
+.empty{color:var(--mut);padding:22px 0;text-align:center}
+label{display:block;font-size:14px;font-weight:600;margin-top:12px}
+input,select{display:block;width:100%;min-height:46px;margin-top:5px;padding:9px 12px;border-radius:11px;border:1px solid var(--mut);background:var(--panel);font-size:16px}
+.err{color:var(--bad);font-size:14px;margin:10px 0 0;min-height:1px}
+.bub{background:var(--out);color:var(--out-tx);border-radius:14px 4px 14px 14px;padding:10px 13px;white-space:pre-line;overflow-wrap:anywhere}
+dialog{width:min(100% - 24px,460px);max-height:86dvh;overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--tx);padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);max-width:min(92vw,440px);width:max-content;background:var(--tx);color:var(--panel);padding:11px 16px;border-radius:12px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Shared look of the demo apps, version 2 (22 Dec 2026): grouped cards, one colour per app (--h), no outlines. */
+:root{--acc:color-mix(in srgb,var(--h) 58%,#fff);--acc-tx:#0b0d10;--bg:#000;--panel:#0e0f12;--raise:#1b1d22;--line:rgba(255,255,255,.1);--mut:#a6adb9;--tint:color-mix(in srgb,var(--h) 30%,#1b1d22);--sh:none}
+@media (prefers-color-scheme:light){:root{--acc:var(--h);--acc-tx:#fff;--bg:#e4e5ea;--panel:#f3f4f7;--raise:#fff;--line:rgba(17,18,22,.09);--tx:#14151a;--mut:#5a606c;--tint:color-mix(in srgb,var(--h) 11%,#fff);--sh:0 1px 2px rgba(20,21,26,.05),0 6px 18px rgba(20,21,26,.05)}}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI",Roboto,system-ui,sans-serif;letter-spacing:-.008em;-webkit-font-smoothing:antialiased}
+.app{border:0}
+.framed .demo{display:none}.framed .app{padding-top:50px;max-width:none}.framed .app header{padding-top:8px}
+header{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:12px;align-items:center;padding:14px 16px 8px}
+header::before{content:attr(data-i);grid-row:1/3;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(150deg,color-mix(in srgb,var(--h) 72%,#fff),var(--h));color:#fff;font-weight:700;font-size:21px;box-shadow:0 6px 14px color-mix(in srgb,var(--h) 30%,transparent)}
+h1{font-size:22px;line-height:1.15;letter-spacing:-.03em;align-self:end}header p{align-self:start;font-size:14px;line-height:1.3}
+h2{font-size:18px;letter-spacing:-.02em;margin:22px 0 10px}
+.tabs{gap:3px;margin:8px 16px 4px;padding:4px;border:0;border-radius:15px;background:color-mix(in srgb,var(--tx) 8%,transparent)}
+.tab{border:0;border-radius:12px;font-size:15px}.tab[aria-selected=true]{background:var(--raise);color:var(--acc);box-shadow:0 1px 3px rgba(20,21,26,.14)}
+#v{padding:12px 16px 32px}
+.stats{gap:10px;margin-bottom:16px}.stat{border:0;border-radius:18px;padding:13px 14px;box-shadow:var(--sh)}.stat b{font-size:26px;line-height:1.15;letter-spacing:-.035em}.stat span{display:block;margin-top:2px;line-height:1.25}
+.stat:first-child{background:var(--acc)}.stat:first-child :is(b,span){color:var(--acc-tx)!important}
+.row{padding:12px 14px;border:0;border-radius:18px;background:var(--raise);box-shadow:var(--sh);margin-bottom:8px}.row b{font-size:16.5px;letter-spacing:-.015em}
+.row[data-i]::before{content:attr(data-i);width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--tint);color:var(--acc);font-weight:700;font-size:14.5px}
+:is(.box,dialog) .row{box-shadow:none;background:transparent;padding-inline:0;border-radius:0;margin:0;border-bottom:1px solid var(--line)}:is(.box,dialog) .row:last-child{border-bottom:0}
+.btn{border:0;border-radius:13px;background:var(--tint);color:var(--acc);font-size:15px}.btn.p{color:var(--acc-tx)}.btn[aria-pressed=true]{background:var(--acc);color:var(--acc-tx);box-shadow:none}
+.stats+.hint{margin-top:-4px}.box{border:0;border-radius:20px;padding:15px 16px;box-shadow:var(--sh)}
+input,select{border:1px solid color-mix(in srgb,var(--tx) 48%,transparent);border-radius:13px;background:var(--raise)}
+dialog{border:0;border-radius:26px;padding:22px;background:var(--panel)}
+.demo{font-size:12.5px;background:var(--tint);color:var(--tx)}
+</style>
+</head>
+<body>
+<main class="app">
+<div class="demo"><span>Demo. Made-up business and names. Nothing is stored or sent.</span><a href="./">All demos</a></div>
+<header data-i="S"><h1>StayDesk</h1><p>Maple House · Shared housing manager</p></header>
+<div class="tabs" role="tablist" aria-label="StayDesk sections"><button class="tab" id="t-rooms" role="tab" type="button" data-tab="rooms" aria-controls="v">Rooms</button><button class="tab" id="t-rent" role="tab" type="button" data-tab="rent" aria-controls="v">Rent</button><button class="tab" id="t-meter" role="tab" type="button" data-tab="meter" aria-controls="v">Meter</button></div>
+<section id="v" role="tabpanel" tabindex="-1"></section>
+</main>
+<dialog id="sh" aria-labelledby="sh-t"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+
+if (self !== top) document.documentElement.classList.add("framed");
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const rs = n => "$" + (Math.abs(n) < 1 && n ? Number(n).toFixed(2) : Math.round(n).toLocaleString("en-US"));
+const day = off => { const d = new Date(); d.setDate(d.getDate() + off); return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
+const clock = () => new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+const stat = (n, t, c = "") => `<div class="stat"><b class="${c}">${n}</b><span>${t}</span></div>`;
+const btn = (act, text, cls = "", extra = "") => `<button class="btn ${cls}" type="button" data-do="${esc(act)}" ${extra}>${text}</button>`;
+const seg = (act, opts, cur) => `<div class="acts" style="margin-bottom:12px">${opts.map(([v, t]) => btn(act + ":" + v, t, "", `aria-pressed="${String(v) === String(cur)}"`)).join("")}</div>`;
+const ini = s => { const w = String(s).replace(/<[^>]*>/g, "").trim(); return /^[A-Z][a-z]+ [A-Z][a-z]+$/.test(w) ? ` data-i="${w.split(" ").map(x => x[0]).join("")}"` : ""; };
+const row = (title, sub, right = "") => `<div class="row"${ini(title)}><div><b>${title}</b><small>${sub}</small></div>${right ? `<div class="acts">${right}</div>` : ""}</div>`;
+const none = t => `<p class="empty">${t}</p>`;
+const field = (label, name, extra = "") => `<label>${label}<input name="${name}" autocomplete="off" ${extra}></label>`;
+const pick = (label, name, opts) => `<label>${label}<select name="${name}">${opts.map(o => `<option>${o}`).join("")}</select></label>`;
+function speak(text, lang) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = lang; speechSynthesis.speak(u); } catch (e) { toast("This phone cannot read it aloud"); } }
+let tab = document.querySelector(".tab").dataset.tab, VIEWS = {}, ACT = {}, AFTER = () => {};
+let toastT;
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2600); }
+function render() {
+  const a = document.activeElement, key = a && $("#v").contains(a) ? (a.id ? "#" + a.id : a.dataset.do ? `#v [data-do="${CSS.escape(a.dataset.do)}"]` : "") : "";
+  $("#v").innerHTML = VIEWS[tab]();
+  document.querySelectorAll(".tab").forEach(b => { const on = b.dataset.tab === tab; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on) $("#v").setAttribute("aria-labelledby", b.id); });
+  if (key) { const n = $(key); (n && !n.disabled ? n : $("#v")).focus({ preventScroll: true }); }
+  AFTER();
+}
+function go(t, focus) { tab = t; $("#v").scrollTop = 0; render(); if (focus) $("#t-" + t).focus(); }
+function sheet(title, html) { const s = $("#sh"); s.innerHTML = `<h2 id="sh-t">${title}</h2>${html}`; if (!s.open) s.showModal(); }
+const preview = (to, text, sentAct) => sheet("Message to " + esc(to), `<div class="bub">${esc(text)}</div><p class="hint">Preview only. This demo does not send anything.</p><div class="acts">${sentAct ? btn(sentAct, "Mark as sent", "p") : ""}${btn("close", "Close")}</div>`);
+const form = (name, fields, submit) => `<form data-form="${name}" novalidate>${fields}<p class="err" role="alert"></p><div class="acts"><button class="btn p">${submit}</button>${btn("close", "Cancel")}</div></form>`;
+document.addEventListener("click", e => {
+  const t = e.target.closest(".tab"); if (t) return go(t.dataset.tab);
+  const b = e.target.closest("[data-do]"); if (!b || b.disabled) return;
+  const [f, ...args] = b.dataset.do.split(":");
+  if (f === "close") return $("#sh").close();
+  ACT[f](...args); render();
+});
+document.addEventListener("keydown", e => {
+  const t = e.target.closest && e.target.closest(".tab"); if (!t || !/^Arrow(Left|Right)$/.test(e.key)) return;
+  const all = [...document.querySelectorAll(".tab")], n = all[(all.indexOf(t) + (e.key === "ArrowRight" ? 1 : all.length - 1)) % all.length];
+  go(n.dataset.tab, true);
+});
+document.addEventListener("submit", e => {
+  e.preventDefault(); const f = e.target, bad = ACT[f.dataset.form](Object.fromEntries(new FormData(f)));
+  if (bad) { const p = f.querySelector(".err"); if (p) p.textContent = bad; const i = f.querySelector("input"); if (i) i.focus(); return; }
+  if ($("#sh").open) $("#sh").close(); render();
+});
+
+const RATE = 0.32;
+const t = (n, rent, due) => ({ n, rent, due, light: 0 });
+const R = [
+  { no: "101", meter: 4210, beds: [t("Oliver Hayes", 950, 950), t("Lucas Meyer", 950, 0)] },
+  { no: "102", meter: 3895, beds: [t("Adam Novak", 820, 820), t("Ethan Price", 820, 0), null] },
+  { no: "201", meter: 5120, beds: [t("Harry Voss", 1400, 0)] },
+  { no: "202", meter: 2764, beds: [t("Dylan Scott", 880, 1760), null] }
+].map(r => ({ ...r, bill: null }));
+const all = () => R.flatMap((r, ri) => r.beds.map((b, bi) => ({ r, ri, b, bi })));
+const people = () => all().filter(x => x.b);
+
+VIEWS.rooms = () => {
+  const full = people().length, beds = all().length;
+  return `<div class="stats">${stat(full + "/" + beds, "beds filled")}${stat(beds - full, "vacant", beds - full ? "warn" : "ok")}${stat(rs(people().reduce((s, x) => s + x.b.due, 0)), "rent due")}</div>
+  ${R.map((r, ri) => `<div class="box"><b>Room ${r.no}</b><div class="acts" style="margin-top:8px">${r.beds.map((b, bi) => b
+    ? btn(`who:${ri}:${bi}`, esc(b.n.split(" ")[0]) + (b.due ? ' <span class="bad">· due</span>' : ""), "", `aria-label="${esc(b.n)}, room ${r.no}${b.due ? ", rent due" : ""}"`)
+    : btn(`add:${ri}:${bi}`, "+ Vacant bed", "p", `aria-label="Add a tenant to room ${r.no}"`)).join("")}</div></div>`).join("")}`;
+};
+VIEWS.rent = () => {
+  const due = people().filter(x => x.b.due).sort((a, b) => b.b.due - a.b.due);
+  return `<div class="stats">${stat(due.length, "people to pay", due.length ? "warn" : "ok")}${stat(rs(due.reduce((s, x) => s + x.b.due, 0)), "to collect")}</div>
+  ${due.map(({ r, ri, b, bi }) => `<div class="row"><div><b>${esc(b.n)}</b><small>Room ${r.no} · <span class="bad">${rs(b.due)}</span>${b.light ? ` (with ${rs(b.light)} electricity)` : ""}</small></div><div class="acts">${btn(`remind:${ri}:${bi}`, "Reminder", "", `aria-label="Reminder to ${esc(b.n)}"`)}${btn(`paid:${ri}:${bi}`, "Mark as paid", "p", `aria-label="Mark ${esc(b.n)} as paid"`)}</div></div>`).join("") || `<p class="empty">Everyone has paid. Nothing is due.</p>`}`;
+};
+VIEWS.meter = () => `<p class="hint">Enter this month's reading. The bill is split between the people in the room at ${rs(RATE)} a unit and added to their dues.</p>
+  ${R.map((r, ri) => `<div class="row"><div><b>Room ${r.no}</b><small>${r.bill ? `${r.bill.units} units, ${rs(r.bill.total)}: <span class="ok">${rs(r.bill.each)} each added</span>` : `Last reading ${r.meter}`}</small></div>${btn("read:" + ri, r.bill ? "Done" : "Add reading", r.bill ? "" : "p", `aria-label="Add reading for room ${r.no}" ${r.bill ? "disabled" : ""}`)}</div>`).join("")}`;
+
+let at;
+ACT.who = (ri, bi) => { const b = R[ri].beds[bi]; sheet(esc(b.n), `<p>Room ${R[ri].no} · rent ${rs(b.rent)} a month</p><p class="${b.due ? "bad" : "ok"}">${b.due ? rs(b.due) + " due" : "Nothing due"}</p><div class="acts">${b.due ? btn(`paid:${ri}:${bi}`, "Mark as paid", "p") : ""}${btn("close", "Close")}</div>`); };
+ACT.add = (ri, bi) => { at = [ri, bi]; sheet(`New tenant, room ${R[ri].no}`, form("tenant", `<label>Name<input name="n" autocomplete="off" maxlength="40"></label><label>Monthly rent ($)<input name="rent" inputmode="numeric" value="900"></label>`, "Add tenant")); };
+ACT.tenant = d => {
+  const n = d.n.trim(), rent = Number(d.rent);
+  if (n.length < 2) return "Enter the tenant's name.";
+  if (!(rent >= 100 && rent <= 20000)) return "Enter a monthly rent between $100 and $20,000.";
+  R[at[0]].beds[at[1]] = t(n, rent, rent); toast(`${n} added. First month's rent is due.`);
+};
+ACT.remind = (ri, bi) => { const b = R[ri].beds[bi]; preview(b.n, `Hi ${b.n.split(" ")[0]}, your payment for room ${R[ri].no} is ${rs(b.due)}${b.light ? ` (${rs(b.light)} of it is electricity)` : ""}.\nPay here: [payment link]\nThank you, Maple House`); };
+ACT.paid = (ri, bi) => { const b = R[ri].beds[bi]; toast(`${rs(b.due)} received from ${b.n.split(" ")[0]}`); b.due = b.light = 0; if ($("#sh").open) $("#sh").close(); };
+ACT.read = ri => { at = ri; sheet("Meter, room " + R[ri].no, `<p class="hint">Last reading: ${R[ri].meter}</p>` + form("reading", `<label>New reading<input name="v" inputmode="numeric" autocomplete="off"></label>`, "Split the bill")); };
+ACT.reading = d => {
+  const r = R[at], v = Number(d.v), who = r.beds.filter(Boolean);
+  if (!d.v.trim() || !Number.isInteger(v)) return "Enter the number on the meter.";
+  if (v < r.meter) return `The new reading cannot be lower than the last one (${r.meter}).`;
+  if (v - r.meter > 2000) return "That is over 2,000 units. Check the reading.";
+  const units = v - r.meter, total = units * RATE, each = Math.round(total / who.length);
+  r.bill = { units, total, each }; r.meter = v; who.forEach(b => { b.due += each; b.light += each; });
+  toast(`${rs(each)} added for each person in room ${r.no}`);
+};
+
+render();
+}
+</script>
+</body>
+</html>
