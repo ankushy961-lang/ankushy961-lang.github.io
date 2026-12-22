@@ -23,6 +23,15 @@
       if (matchMedia("(hover: hover) and (pointer: fine)").matches) addEventListener("pointermove", e => { if (live) { inner.style.setProperty("--mx", (e.clientX / innerWidth * 2 - 1).toFixed(2)); inner.style.setProperty("--my", (e.clientY / innerHeight * 2 - 1).toFixed(2)); } }, { passive: true });
     }
   }
+  // On larger screens the real app can be used inside the phone. It is loaded only when asked for.
+  if (matchMedia("(min-width: 901px)").matches) $(".pan").forEach(p => {
+    const a = p.querySelector(".btn"), v = p.querySelector(".v"), b = document.createElement("button");
+    b.type = "button"; b.className = "btn try"; b.textContent = "Use it in this phone"; a.classList.add("q"); a.before(b);
+    b.addEventListener("click", () => {
+      const fr = document.createElement("iframe"); fr.src = a.getAttribute("href"); fr.title = p.querySelector("h3").textContent + ", working sample app"; fr.tabIndex = 0;
+      v.querySelector(".sc>img").after(fr); v.removeAttribute("aria-hidden"); v.classList.add("live"); b.remove(); a.classList.remove("q"); fr.addEventListener("load", () => fr.focus({ preventScroll: true }), { once: true });
+    });
+  });
   const f = document.getElementById("talk-form"); if (!f) return;
   f.addEventListener("submit", e => {
     e.preventDefault(); const v = n => f.elements[n].value.trim(), er = f.querySelector(".er"), miss = ["business", "need"].find(n => !v(n));
