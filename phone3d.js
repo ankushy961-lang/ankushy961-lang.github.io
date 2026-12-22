@@ -52,11 +52,14 @@ function start() {
   const mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ramp = (v, a, b) => ease(clamp((v - a) / (b - a), 0, 1));
   const pose = k => { if (small) return { x: 0, y: 0, s: Math.min(1.14, asp * 2 / W * .74), rx: .02, ry: -.34 }; const x = Math.min(asp * .47, .84); return k <= 0 ? { x: 0, y: -.45, s: .95, rx: -.1, ry: -.5 } : { x, y: k > N ? 1.9 : -.02, s: 1.0, rx: .05, ry: -.46 }; };
   const now = { x: 0, y: -.9, s: .9, rx: -.5, ry: -2.2, th: .9 }, tip = { x: 0, y: 0, tx: 0, ty: 0 }, spin = { a: 0, v: 0, on: false }, col = CH[0].hue.clone(); let k = 0, raf = 0, seen = true, last = 0, born = 0;
-  function measure() { const w = cv.clientWidth, h = cv.clientHeight, sm = innerWidth < 901; if (w !== vw || h !== vh || sm !== small) { vw = w; vh = h; small = sm; asp = vw / vh; cam.aspect = asp; cam.updateProjectionMatrix(); R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(vw, vh, false); } top = story.getBoundingClientRect().top + scrollY; box = innerHeight; }
+  // keeps it smooth: if frames are slow, draw fewer pixels, in steps, and stay there
+  const steps = [2, 1.5, 1.15, .85]; let lvl = 0, slow = 0, count = 0;
+  function pace(ms) { count++; if (ms < 400) slow += ms > 26 ? 1 : 0; if (count >= 16) { if (slow > 9 && lvl < steps.length - 1) { lvl++; R.setPixelRatio(Math.min(devicePixelRatio || 1, steps[lvl])); R.setSize(vw, vh, false); } count = slow = 0; } }
+  function measure() { const w = cv.clientWidth, h = cv.clientHeight, sm = innerWidth < 901; if (w !== vw || h !== vh || sm !== small) { vw = w; vh = h; small = sm; asp = vw / vh; cam.aspect = asp; cam.updateProjectionMatrix(); R.setPixelRatio(Math.min(devicePixelRatio || 1, steps[lvl])); R.setSize(vw, vh, false); } top = story.getBoundingClientRect().top + scrollY; box = innerHeight; }
   const step = () => { if (small) return 1 + clamp(row.scrollLeft / Math.max(1, row.clientWidth), 0, N - 1); let i = 0; const y = scrollY + 1; for (; i < N; i++) if (y < CH[i].el.offsetTop + row.offsetTop + top) break; const o = n => CH[n].el.offsetTop + row.offsetTop, a = i === 0 ? 0 : o(i - 1), b = i < N ? o(i) : o(N - 1) + CH[N - 1].el.offsetHeight; return clamp(i + (scrollY - top - a) / Math.max(1, b - a), 0, N + 1); };
   const pills = [...story.querySelectorAll(".jump a")], jump = story.querySelector(".jump"); let hot = -1;
   function paint(t) {
-    raf = 0; const dt = Math.min(.05, (t - last) / 1000 || .016); last = t; born += dt; k = step();
+    raf = 0; const gap = last ? t - last : 16, dt = Math.min(.09, gap / 1000 || .016); last = t; pace(gap); born += dt; k = step();
     const i = Math.floor(k), f = k - i, e = ramp(f, .1, .9), first = i === 0 && !small, A = pose(i), B = pose(i + 1), idx = clamp(Math.round(k) - 1, 0, N - 1);
     // how far it is folded: shut on the first screen, shut half way between two apps
     let shut = first ? 1 - ramp(f, .3, .86) : i > N - 1 ? 0 : ramp(f, .1, .44) * (1 - ramp(f, .56, .9)); const lift = small ? ramp(scrollY, 24, Math.max(120, lay.getBoundingClientRect().top + scrollY - 90)) : 1; if (small) shut = Math.max(shut, 1 - lift);
@@ -88,5 +91,5 @@ function start() {
   cv.addEventListener("webglcontextlost", e => { e.preventDefault(); fail(); });
   measure(); wake(); root.classList.add("gl-on"); setTimeout(() => CH.forEach((_, i) => load(i).catch(() => {})), 1500);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); wake(); }); addEventListener("load", () => { measure(); wake(); });
-  window.__phone = { get k() { return k; }, get shown() { return shown; }, get busy() { return !!raf; }, get th() { return now.th; } };
+  window.__phone = { get k() { return k; }, get shown() { return shown; }, get busy() { return !!raf; }, get th() { return now.th; }, get level() { return lvl; } };
 }
