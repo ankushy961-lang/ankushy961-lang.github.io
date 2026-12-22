@@ -87,3 +87,4 @@ u{text-decoration:none;background:linear-gradient(var(--u,var(--or)),var(--u,var
 ::view-transition-old(root){animation:.2s ease-in both out}::view-transition-new(root){animation:.42s .06s var(--e,ease-out) both in}@keyframes out{to{opacity:0;transform:translateY(-14px)}}@keyframes in{from{opacity:0;transform:translateY(26px)}}.bar{view-transition-name:bar}
 @media(max-width:900px){.tap{right:9%;top:9%}.copy{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.tap{animation:none!important}.bar.away{transform:none}}
+@media(max-width:380px){.hd{flex-wrap:wrap;gap:0 20px}}
