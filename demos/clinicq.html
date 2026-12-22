@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>ClinicQ · book a clinic token by chat (demo)</title>
+<link rel="canonical" href="https://ankushyadav.com/demos/clinicq.html">
+<style>
+:root{--bg:#0b0d10;--panel:#12161c;--raise:#1a1f27;--line:rgba(255,255,255,.09);--tx:#e9edf2;--mut:#a2abba;--acc:#ff8a1f;--acc-tx:#1a0d00;--out:#1d5b3d;--out-tx:#eafff2;--in:#232830;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--focus:#ffb066;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#efeae2;--panel:#ffffff;--raise:#f6f3ee;--line:rgba(0,0,0,.10);--tx:#14171c;--mut:#4f5765;--acc:#b85400;--acc-tx:#ffffff;--out:#d9fdd3;--out-tx:#0f2a17;--in:#ffffff;--ok:#15803d;--warn:#a16207;--bad:#b42318;--focus:#b85400;color-scheme:light}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.45 "Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased;display:flex;justify-content:center}
+.app{width:100%;max-width:460px;height:100dvh;display:flex;flex-direction:column;background:var(--panel);border-inline:1px solid var(--line)}
+.demo{background:#3a2a10;color:#ffe2b8;font-size:13px;padding:8px 14px;text-align:center}
+@media (prefers-color-scheme:light){.demo{background:#fff4e0;color:#5b3a00}}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.tabs{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tab{flex:1;min-height:44px;border:1px solid var(--line);background:transparent;border-radius:12px;font-weight:600;color:var(--mut)}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-tx)}
+.panel{flex:1;display:flex;flex-direction:column;min-height:0}
+.panel[hidden]{display:none}
+.chathead{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.av{width:38px;height:38px;border-radius:50%;background:var(--acc);color:var(--acc-tx);display:grid;place-items:center;font-weight:700;flex:none}
+.chathead b{display:block;font-size:16px}.chathead span{font-size:13px;color:var(--mut)}
+.log{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.msg{max-width:84%;padding:8px 11px;border-radius:14px;font-size:15px;word-wrap:break-word;animation:pop .18s ease}
+.msg.in{align-self:flex-start;background:var(--in);border-top-left-radius:4px}
+.msg.out{align-self:flex-end;background:var(--out);color:var(--out-tx);border-top-right-radius:4px}
+.msg .t{display:block;text-align:right;font-size:11px;opacity:.7;margin-top:2px}
+.msg.sys{align-self:center;background:transparent;color:var(--mut);font-size:12.5px;text-align:center;max-width:92%}
+.voice{display:flex;align-items:center;gap:8px;min-width:190px}
+.play{width:34px;height:34px;border-radius:50%;border:0;background:var(--out-tx);color:var(--out);display:grid;place-items:center;flex:none}
+.play svg{width:14px;height:14px;fill:currentColor}
+.wave{flex:1;height:26px;display:flex;align-items:center;gap:2px}
+.wave i{flex:1;background:currentColor;opacity:.55;border-radius:2px}
+.wave.on i{animation:bar .9s ease-in-out infinite alternate}
+.tr{display:block;font-size:14px;margin-top:4px;font-style:italic}
+.card{border:1px solid var(--line);background:var(--raise);border-radius:12px;padding:10px 12px;margin-top:6px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font-size:14px}.card dt{color:var(--mut)}.card dd{margin:0;font-weight:600}
+.tok{font-size:28px;font-weight:800;color:var(--acc);letter-spacing:.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;align-self:flex-start;max-width:92%}
+.chip{min-height:40px;padding:6px 12px;border-radius:99px;border:1px solid var(--acc);background:transparent;color:var(--tx);font-size:14px}
+.chip:disabled{opacity:.45;cursor:default}
+.chip.free::after{content:" · free";color:var(--mut);font-size:12px}
+.typing{align-self:flex-start;background:var(--in);border-radius:14px;padding:10px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--mut);animation:blink 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.samples{padding:8px 10px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.samples button{flex:none;min-height:40px;max-width:270px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px dashed var(--line);background:var(--raise);border-radius:99px;padding:6px 12px;font-size:13.5px;color:var(--mut)}
+.samples .lab{flex:none;align-self:center;font-size:12px;color:var(--mut);padding-right:2px}
+.composer{display:flex;gap:8px;padding:8px 10px calc(10px + env(safe-area-inset-bottom));align-items:center}
+.composer input{flex:1;min-width:0;min-height:46px;border-radius:99px;border:1px solid var(--line);background:var(--raise);color:var(--tx);padding:10px 16px;font:inherit;font-size:16px}
+.round{width:46px;height:46px;border-radius:50%;border:0;background:var(--acc);color:var(--acc-tx);display:grid;place-items:center;flex:none}
+.round[hidden]{display:none}
+.log{background:var(--bg)}
+.round svg{width:20px;height:20px;fill:currentColor}
+.round.rec{background:var(--bad);animation:pulse 1s infinite}
+.note{font-size:12px;color:var(--mut);padding:0 14px 6px;text-align:center}
+/* reception */
+.qhead{padding:12px 14px;border-bottom:1px solid var(--line)}
+.qhead h2{font-size:18px;margin:0 0 8px;outline:none}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mut);font-size:14px}
+.seg button[aria-pressed=true]{border-color:var(--acc);color:var(--tx);font-weight:600;background:var(--raise)}
+.qbody{flex:1;overflow-y:auto;padding:12px 14px 20px}
+.now{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.now small{display:block;color:var(--mut);font-size:12.5px}.now strong{font-size:24px}
+.btn{min-height:44px;padding:8px 14px;border-radius:12px;border:0;background:var(--acc);color:var(--acc-tx);font-weight:700}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--tx);font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.stats{display:flex;gap:8px;margin-bottom:10px;font-size:13px;color:var(--mut);flex-wrap:wrap}
+.stats b{color:var(--tx)}
+.ql{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ql li{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;border:1px solid var(--line);font-size:14.5px}
+.ql li.cur{border-color:var(--acc)}
+.ql .tn{font-weight:800;font-size:16px}
+.ql .nm{font-weight:600}.ql .sub{display:block;color:var(--mut);font-size:12.5px;font-weight:400}
+.st{font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.st.w{color:var(--mut)}.st.c{color:var(--acc)}.st.d{color:var(--ok)}.st.n{color:var(--bad)}
+.new{color:var(--acc);font-size:11.5px;font-weight:700}
+.ql .x{background:transparent;border:0;color:var(--mut);font-size:12.5px;text-decoration:underline;min-height:32px;padding:0 4px}
+.empty{color:var(--mut);text-align:center;padding:24px 8px}
+.how{font-size:13px;color:var(--mut);border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.how b{color:var(--tx)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes bar{to{transform:scaleY(.35)}}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(248,113,113,.18)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="demo" role="note"><strong>Demo with sample data.</strong> City Care Clinic and every name here are fictional. Nothing is stored or sent anywhere.</div>
+ <div class="tabs" role="tablist" aria-label="Choose a view">
+  <button class="tab" role="tab" id="t-chat" aria-controls="p-chat" aria-selected="true">Patient chat</button>
+  <button class="tab" role="tab" id="t-queue" aria-controls="p-queue" aria-selected="false" tabindex="-1">Reception queue</button>
+ </div>
+
+ <section class="panel" id="p-chat" role="tabpanel" aria-labelledby="t-chat">
+  <div class="chathead"><div class="av" aria-hidden="true">C</div><div><b>City Care Clinic</b><span>bookings · replies in seconds</span></div></div>
+  <div class="log" id="log" role="log" aria-live="polite" aria-label="Chat with the clinic"></div>
+  <div class="samples" id="samples"><span class="lab">Try a sample voice note:</span></div>
+  <form class="composer" id="composer" autocomplete="off">
+   <label class="sr" for="text">Type a message</label>
+   <input id="text" maxlength="200" placeholder="Type, or tap the mic" enterkeyhint="send">
+   <button type="button" class="round" id="mic" aria-label="Send the next sample voice note"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg></button>
+   <button type="submit" class="round" id="send" aria-label="Send message" hidden><svg viewBox="0 0 24 24"><path d="M3 20.5 21 12 3 3.5 3 10l12 2-12 2z"/></svg></button>
+  </form>
+  <p class="note">The mic sends a sample voice note. A real version would transcribe the patient's own recording on WhatsApp.</p>
+ </section>
+
+ <section class="panel" id="p-queue" role="tabpanel" aria-labelledby="t-queue" hidden>
+  <div class="qhead">
+   <h2 id="qtitle" tabindex="-1">Today's tokens</h2>
+   <div class="seg" role="group" aria-label="Day" id="days"><button type="button" data-day="0" aria-pressed="true">Today</button><button type="button" data-day="1" aria-pressed="false">Tomorrow</button></div>
+   <div class="seg" role="group" aria-label="Doctor" id="docs" style="margin-top:6px"></div>
+  </div>
+  <div class="qbody">
+   <div class="now" id="now"></div>
+   <div class="stats" id="stats"></div>
+   <ul class="ql" id="ql"></ul>
+   <div class="how"><b>How it works in a real clinic:</b> patients book on the clinic's WhatsApp number by voice or text, get a token at once, and get a message when their turn is near. Reception runs this queue on any phone or PC.</div>
+  </div>
+ </section>
+</div>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<script>
+(() => {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const DOCS = { mehra: { name: "Dr. Mehra", spec: "General physician" }, kapoor: { name: "Dr. Kapoor", spec: "Child specialist" } };
+const SESS = { morning: { label: "morning", from: 10 * 60 }, evening: { label: "evening", from: 17 * 60 } };
+const SLOTS_PER = 12, MIN = 15;
+const SAMPLES = ["Kal subah Dr. Mehra se milna hai, naam Ramesh", "Aaj shaam Dr. Kapoor ko dikhana hai, mera naam Sunita hai", "Tomorrow evening Dr. Mehra please, my name is Arjun"];
+const PEOPLE = ["Aarav", "Priya", "Mohit", "Neha", "Kavita", "Rohan", "Imran", "Pooja", "Deepak", "Sana", "Vikram", "Anjali", "Farhan", "Meena", "Gaurav", "Ritu"];
+const pad = n => String(n).padStart(2, "0");
+const hm = m => { const h = Math.floor(m / 60), mm = m % 60, h12 = ((h + 11) % 12) + 1; return `${h12}:${pad(mm)} ${h < 12 ? "AM" : "PM"}`; };
+const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+const dayName = d => d === 0 ? "today" : "tomorrow";
+const clock = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+
+// ---- bookings: book[day][doc] = array of 24 slots (morning 0-11, evening 12-23) or null
+const book = [0, 1].map(day => Object.fromEntries(Object.keys(DOCS).map((doc, di) => {
+  const arr = Array(SLOTS_PER * 2).fill(null);
+  arr.forEach((_, i) => { if ((i * 7 + di * 3 + day * 5) % 5 < 2) arr[i] = { name: PEOPLE[(i * 3 + di * 5 + day) % PEOPLE.length], via: "phone", status: "w" }; });
+  return [doc, arr];
+})));
+const slotMin = i => (i < SLOTS_PER ? SESS.morning.from : SESS.evening.from) + (i % SLOTS_PER) * MIN;
+// today: past slots are done (one no-show), the first booked slot from now on is with the doctor
+Object.values(book[0]).forEach(arr => {
+  const t = nowMin(); let cur = false;
+  arr.forEach((b, i) => { if (!b) return; if (slotMin(i) + MIN <= t) b.status = i % 9 === 4 ? "n" : "d"; else if (!cur && slotMin(i) <= t + MIN) { b.status = "c"; cur = true; } });
+});
+
+// ---- chat
+const log = $("#log"), input = $("#text");
+let convo = {}, mine = [], sampleIdx = 0, busy = false;
+function scroll() { log.scrollTop = log.scrollHeight; }
+function add(html, cls) { const d = document.createElement("div"); d.className = "msg " + cls; d.innerHTML = html; log.appendChild(d); scroll(); return d; }
+function bot(html, chips) {
+  return new Promise(res => {
+    const t = document.createElement("div"); t.className = "typing"; t.setAttribute("aria-label", "Clinic is typing"); t.innerHTML = "<i></i><i></i><i></i>";
+    log.appendChild(t); scroll();
+    setTimeout(() => { t.remove(); const m = add(`${html}<span class="t">${clock()}</span>`, "in"); if (chips) addChips(chips); res(m); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 50 : 650);
+  });
+}
+function addChips(list) {
+  const w = document.createElement("div"); w.className = "chips";
+  list.forEach(([label, fn, cls]) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip " + (cls || ""); b.textContent = label; b.onclick = () => { $$("button", w).forEach(x => x.disabled = true); fn(label); }; w.appendChild(b); });
+  log.appendChild(w); scroll(); w.querySelector("button")?.focus({ preventScroll: true });
+}
+function userText(t) { add(`${esc(t)}<span class="t">${clock()}</span>`, "out"); }
+function userVoice(t) {
+  const bars = Array.from({ length: 26 }, (_, i) => `<i style="height:${30 + ((i * 37) % 60)}%"></i>`).join("");
+  const m = add(`<div class="voice"><button type="button" class="play" aria-label="Play sample voice note (no sound in the demo)"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><div class="wave" aria-hidden="true">${bars}</div><span>0:0${4 + (t.length % 5)}</span></div><span class="tr">"${esc(t)}"</span><span class="t">${clock()}</span>`, "out");
+  const p = $(".play", m), w = $(".wave", m); p.onclick = () => { w.classList.add("on"); setTimeout(() => w.classList.remove("on"), 2200); };
+}
+
+// ---- understanding (rule-based in the demo; a real version uses speech-to-text and a language model)
+function parse(raw) {
+  const s = " " + raw.toLowerCase().replace(/[.,!?]/g, " ") + " ", o = {};
+  if (/mehra/.test(s)) o.doc = "mehra"; else if (/kapoor/.test(s)) o.doc = "kapoor";
+  if (/ (aaj|today) /.test(s)) o.day = 0; else if (/ (kal|tomorrow|tmrw) /.test(s)) o.day = 1;
+  if (/(subah|savere|morning| am )/.test(s)) o.sess = "morning"; else if (/(shaam|sham|evening|raat| pm )/.test(s)) o.sess = "evening";
+  const n = s.match(/(?:mera naam|my name is|naam|name is|name)\s+([a-zऀ-ॿ]{2,20})/);
+  if (n && !["hai", "is", "kya"].includes(n[1])) o.name = n[1][0].toUpperCase() + n[1].slice(1);
+  if (/ (cancel|radd|cancle) /.test(s)) o.cancel = true;
+  if (/ (status|kitna|kitne|kab|turn|number|kitni der) /.test(s)) o.status = true;
+  if (/ (hi|hello|namaste|hey) /.test(s)) o.hello = true;
+  return o;
+}
+function handle(text) {
+  const o = parse(text);
+  if (o.cancel) return cancelLast();
+  if (o.status && mine.length && !o.doc && o.day === undefined) return statusReply();
+  ["doc", "day", "sess", "name"].forEach(k => { if (o[k] !== undefined) convo[k] = o[k]; });
+  if (!convo.name && !o.doc && o.day === undefined && !o.sess && !o.name && convo.asked === "name" && /^[a-zऀ-ॿ ]{2,30}$/i.test(text.trim())) convo.name = text.trim().split(/\s+/)[0].replace(/^./, c => c.toUpperCase());
+  if (!convo.doc && !convo.day && !convo.sess && !convo.name) return bot(o.hello ? "Namaste! Tell me the doctor, the day and the patient's name, by voice or text. For example: <i>\"Kal subah Dr. Mehra, naam Ramesh\"</i>." : "Sorry, I didn't catch that. Which doctor would you like to see?", docChips());
+  next();
+}
+const docChips = () => Object.entries(DOCS).map(([k, d]) => [`${d.name} · ${d.spec}`, () => { userText(d.name); convo.doc = k; next(); }]);
+function next() {
+  const c = convo;
+  if (!c.doc) { c.asked = "doc"; return bot("Which doctor would you like to see?", docChips()); }
+  if (c.day === undefined) { c.asked = "day"; return bot(`${DOCS[c.doc].name} — which day?`, [["Today", () => { userText("Today"); c.day = 0; next(); }], ["Tomorrow", () => { userText("Tomorrow"); c.day = 1; next(); }]]); }
+  if (!c.sess) { c.asked = "sess"; return bot("Morning (10 AM to 1 PM) or evening (5 PM to 8 PM)?", [["Morning", () => { userText("Morning"); c.sess = "morning"; next(); }], ["Evening", () => { userText("Evening"); c.sess = "evening"; next(); }]]); }
+  if (!c.name) { c.asked = "name"; return bot("What is the patient's name?"); }
+  c.asked = "";
+  offerSlots();
+}
+function freeSlots(day, doc, sess) {
+  const base = sess === "morning" ? 0 : SLOTS_PER, t = nowMin(), out = [];
+  for (let i = base; i < base + SLOTS_PER; i++) if (!book[day][doc][i] && (day > 0 || slotMin(i) > t + 10)) out.push(i);
+  return out;
+}
+async function offerSlots() {
+  const { doc, day, sess, name } = convo, free = freeSlots(day, doc, sess);
+  await bot(`Got it. Checking ${dayName(day)}'s ${sess} slots for ${esc(DOCS[doc].name)}…`);
+  if (!free.length) {
+    const alt = [];
+    if (day === 0) alt.push(["Tomorrow " + sess, () => { userText("Tomorrow " + sess); convo.day = 1; offerSlots(); }]);
+    const other = sess === "morning" ? "evening" : "morning";
+    if (freeSlots(day, doc, other).length) alt.push([`${dayName(day)[0].toUpperCase() + dayName(day).slice(1)} ${other}`, () => { userText(other); convo.sess = other; offerSlots(); }]);
+    return bot(`Sorry, no ${sess} slots left ${dayName(day)}. Shall I look at another time?`, alt);
+  }
+  bot(`Earliest free times for <b>${esc(name)}</b>. Tap one:`, free.slice(0, 4).map(i => [hm(slotMin(i)), () => confirm(i)]));
+}
+function confirm(i) {
+  const { doc, day, name } = convo;
+  userText(hm(slotMin(i)));
+  if (book[day][doc][i]) { bot("That time was just taken. Here are the next ones:"); return offerSlots(); }
+  const b = { name, via: "chat", status: "w", new: true }; book[day][doc][i] = b;
+  mine.push({ day, doc, i, b }); convo = {}; renderQueue(); say(`Token ${i + 1} booked`);
+  bot(`Booked ✅<div class="card"><div class="tok">Token ${i + 1}</div><dl><dt>Patient</dt><dd>${esc(name)}</dd><dt>Doctor</dt><dd>${esc(DOCS[doc].name)}</dd><dt>When</dt><dd>${dayName(day)[0].toUpperCase() + dayName(day).slice(1)}, ${hm(slotMin(i))}</dd><dt>Clinic</dt><dd>City Care Clinic, Sample Nagar (fictional)</dd></dl></div>Please come 10 minutes early. I'll message you when your turn is near. Reply <b>CANCEL</b> to cancel, or <b>STATUS</b> to check your turn.`);
+}
+function cancelLast() {
+  const m = mine.filter(x => x.b.status === "w").pop();
+  if (!m) return bot("You have no upcoming booking to cancel.");
+  book[m.day][m.doc][m.i] = null; mine = mine.filter(x => x !== m); renderQueue();
+  bot(`Cancelled token ${m.i + 1} for ${esc(m.b.name)} (${esc(DOCS[m.doc].name)}, ${dayName(m.day)} ${hm(slotMin(m.i))}). The slot is free again.`);
+}
+function ahead(m) { return book[m.day][m.doc].slice(0, m.i).filter(b => b && (b.status === "w" || b.status === "c")).length; }
+function statusReply() {
+  const m = mine[mine.length - 1];
+  if (m.b.status === "d") return bot(`Token ${m.i + 1} is done. Get well soon, ${esc(m.b.name)}!`);
+  if (m.b.status === "c") return bot(`It's your turn now, ${esc(m.b.name)}. Please go in to ${esc(DOCS[m.doc].name)}.`);
+  if (m.day === 1) return bot(`Token ${m.i + 1} is tomorrow at ${hm(slotMin(m.i))}. I'll message you tomorrow when your turn is near.`);
+  const n = ahead(m); bot(`Token ${m.i + 1}: ${n === 0 ? "you're next" : n + (n === 1 ? " patient" : " patients") + " before you"}. Expected around ${hm(Math.max(slotMin(m.i), nowMin() + n * 12))}.`);
+}
+
+$("#composer").addEventListener("submit", e => { e.preventDefault(); const t = input.value.trim(); if (!t) return; input.value = ""; syncSend(); userText(t); handle(t); });
+function syncSend() { const has = !!input.value.trim(); $("#send").hidden = !has; $("#mic").hidden = has; }
+input.addEventListener("input", syncSend);
+function sendVoice(t) {
+  if (busy) return; busy = true; const mic = $("#mic"); mic.classList.add("rec"); mic.setAttribute("aria-label", "Recording sample voice note"); say("Recording");
+  setTimeout(() => { mic.classList.remove("rec"); mic.setAttribute("aria-label", "Send the next sample voice note"); busy = false; userVoice(t); handle(t); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 50 : 1100);
+}
+$("#mic").onclick = () => { sendVoice(SAMPLES[sampleIdx % SAMPLES.length]); sampleIdx++; };
+SAMPLES.forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = "🎤 " + t; b.setAttribute("aria-label", "Send sample voice note: " + t); b.onclick = () => sendVoice(t); $("#samples").appendChild(b); });
+
+// ---- reception queue
+let qDay = 0, qDoc = "mehra";
+$("#docs").innerHTML = Object.entries(DOCS).map(([k, d]) => `<button type="button" data-doc="${k}" aria-pressed="${k === qDoc}">${d.name}</button>`).join("");
+$("#days").onclick = e => { const b = e.target.closest("[data-day]"); if (!b) return; qDay = +b.dataset.day; $$("#days button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderQueue(); };
+$("#docs").onclick = e => { const b = e.target.closest("[data-doc]"); if (!b) return; qDoc = b.dataset.doc; $$("#docs button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderQueue(); };
+const ST = { w: ["Waiting", "w"], c: ["With doctor", "c"], d: ["Done", "d"], n: ["No-show", "n"] };
+function renderQueue() {
+  const arr = book[qDay][qDoc], rows = arr.map((b, i) => b && { b, i }).filter(Boolean);
+  $("#qtitle").textContent = `${qDay ? "Tomorrow's" : "Today's"} tokens · ${DOCS[qDoc].name}`;
+  const cur = rows.find(r => r.b.status === "c"), waiting = rows.filter(r => r.b.status === "w").length;
+  $("#now").innerHTML = qDay ? `<div><small>Tomorrow</small><strong>${rows.length} booked</strong></div><span class="st w">Opens 10 AM</span>`
+    : `<div><small>Now serving</small><strong>${cur ? "Token " + (cur.i + 1) + " · " + esc(cur.b.name) : "No one"}</strong></div><button type="button" class="btn" id="callnext" ${waiting || cur ? "" : "disabled"}>Call next</button>`;
+  $("#stats").innerHTML = `<span><b>${rows.length}</b> booked</span><span><b>${waiting}</b> waiting</span><span><b>${rows.filter(r => r.b.status === "d").length}</b> done</span><span><b>${rows.filter(r => r.b.via === "chat").length}</b> via chat</span>`;
+  $("#ql").innerHTML = rows.length ? rows.map(({ b, i }) => `<li class="${b.status === "c" ? "cur" : ""}"><span class="tn">T${i + 1}</span><span><span class="nm">${esc(b.name)}</span>${b.new ? ' <span class="new">NEW · via chat</span>' : ""}<span class="sub">${hm(slotMin(i))} · ${b.via === "chat" ? "booked on WhatsApp" : "booked by phone"}</span></span><span>${!qDay && b.status === "w" ? `<button type="button" class="x" data-noshow="${i}" aria-label="Mark token ${i + 1} as no-show">No-show</button> ` : ""}<span class="st ${ST[b.status][1]}">${ST[b.status][0]}</span></span></li>`).join("") : `<li class="empty">No tokens yet.</li>`;
+  const cn = $("#callnext"); if (cn) cn.onclick = callNext;
+}
+function callNext() {
+  const arr = book[0][qDoc]; const ci = arr.findIndex(b => b && b.status === "c"); if (ci > -1) arr[ci].status = "d";
+  const ni = arr.findIndex(b => b && b.status === "w"); if (ni > -1) arr[ni].status = "c";
+  renderQueue(); say(ni > -1 ? `Calling token ${ni + 1}` : "Queue finished");
+  // tell the chat patient when they are close
+  mine.filter(m => m.day === 0 && m.doc === qDoc).forEach(m => {
+    if (m.b.status === "c" && !m.toldNow) { m.toldNow = true; add(`🔔 It's your turn now, ${esc(m.b.name)}. Please go in to ${esc(DOCS[m.doc].name)}.<span class="t">${clock()}</span>`, "in"); bump(); }
+    else if (m.b.status === "w" && ahead(m) <= 2 && !m.toldNear) { m.toldNear = true; add(`🔔 Your turn is near: ${ahead(m) === 0 ? "you're next" : ahead(m) + " patients before you"} (token ${m.i + 1}). Please be at the clinic.<span class="t">${clock()}</span>`, "in"); bump(); }
+  });
+  $("#queue-live")?.remove();
+}
+$("#ql").addEventListener("click", e => { const b = e.target.closest("[data-noshow]"); if (!b) return; book[0][qDoc][+b.dataset.noshow].status = "n"; renderQueue(); say("Marked no-show"); });
+function bump() { const t = $("#t-chat"); if (t.getAttribute("aria-selected") !== "true" && !/•/.test(t.textContent)) t.textContent = "Patient chat •"; }
+
+// ---- tabs
+function tab(which) {
+  $$(".tab").forEach(t => { const on = t.id === "t-" + which; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
+  $("#p-chat").hidden = which !== "chat"; $("#p-queue").hidden = which !== "queue";
+  if (which === "chat") { $("#t-chat").textContent = "Patient chat"; scroll(); } else { renderQueue(); $("#qtitle").focus({ preventScroll: true }); }
+}
+$("#t-chat").onclick = () => tab("chat"); $("#t-queue").onclick = () => tab("queue");
+$(".tabs").addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const to = $("#t-chat").getAttribute("aria-selected") === "true" ? "queue" : "chat"; tab(to); $("#t-" + to).focus(); } });
+function say(t) { $("#live").textContent = ""; setTimeout(() => $("#live").textContent = t, 30); }
+
+add("Today · demo chat. Patients would see this inside WhatsApp.", "sys");
+bot("Namaste! 🙏 I book tokens for City Care Clinic. Send a voice note or type, for example: <i>\"Kal subah Dr. Mehra se milna hai, naam Ramesh\"</i>.");
+renderQueue();
+})();
+</script>
+</body>
+</html>

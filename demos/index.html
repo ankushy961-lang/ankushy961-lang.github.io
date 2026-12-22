@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; base-uri 'self'; form-action 'none'">
+<title>Working demos · Ankush Yadav</title>
+<meta name="description" content="Working demos you can try on your phone: clinic token booking by WhatsApp-style chat, pet registration, dental new-patient form and customs booking form. Fictional businesses, sample data, nothing stored or sent.">
+<link rel="canonical" href="https://ankushyadav.com/demos/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fbf8f4;--card:#fff;--tx:#17130f;--mut:#5b534a;--line:#e7dfd5;--acc:#c2410c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#120f0c;--card:#1b1713;--tx:#f3ede6;--mut:#b5aca1;--line:#2e2822;--acc:#fb923c;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 18px 48px}
+a{color:var(--acc)}
+.top{font-size:14px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:18px 0 10px}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 26px}
+ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+li b{font-size:19px}
+.for{font-size:13px;color:var(--acc);font-weight:600}
+li p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.go{display:inline-block;margin-top:6px;font-weight:700;text-decoration:none;min-height:44px;line-height:44px}
+.go:focus-visible,.top a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.note{margin-top:28px;font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="/">← Ankush Yadav</a></p>
+<h1>Working demos</h1>
+<p class="lead">Try them on your phone. Every business, name and detail here is made up, and nothing you type is stored or sent anywhere. If one fits your business, I can build the real version for you.</p>
+<ul id="list"></ul>
+<p class="note">Want one of these for your business? Write to <a href="mailto:studio@ankushyadav.com">studio@ankushyadav.com</a>.</p>
+</main>
+<script>
+{
+const DEMOS = [
+  ["ClinicQ", "Clinics", "Patients book a clinic token by voice note or text in a WhatsApp-style chat. Reception sees the queue and calls the next token.", "clinicq.html"],
+  ["Pet registration", "Vet clinics and boarding kennels", "New clients register a pet before the first visit or stay. Out-of-date vaccinations are caught before boarding.", "pet-registration.html"],
+  ["New patient form", "Dental and medical practices", "Patients fill in their details, medical history and consent on their phone before the first visit.", "dental-form.html"],
+  ["Customs booking form", "Customs brokers and freight forwarders", "Exporters book a shipment with goods, documents and pickup details, and get a printable summary.", "customs-booking.html"]
+];
+const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+document.getElementById("list").innerHTML = DEMOS.map(([n, f, d, u]) => `<li><span class="for">For ${esc(f)}</span><b>${esc(n)}</b><p>${esc(d)}</p><a class="go" href="${u}">Open the demo →</a></li>`).join("");
+}
+</script>
+</body>
+</html>
