@@ -1,5 +1,5 @@
-Contact: mailto:ankushy961@gmail.com
+Contact: mailto:studio@ankushyadav.com
 Expires: 2027-11-06T00:00:00.000Z
 Preferred-Languages: en, hi
-Canonical: https://ankushy961-lang.github.io/.well-known/security.txt
-Policy: https://ankushy961-lang.github.io/#contact
+Canonical: https://ankushyadav.com/.well-known/security.txt
+Policy: https://ankushyadav.com/#contact

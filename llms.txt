@@ -28,40 +28,40 @@
 Ways to work: discovery sprint, fixed-scope build, ongoing engineering.
 
 ## Contact
-- Email: ankushy961@gmail.com
+- Email: studio@ankushyadav.com
 - GitHub: https://github.com/ankushy961-lang
 - LinkedIn: https://www.linkedin.com/in/ankushbuilds
 - X: https://x.com/ankushyadavdev
 - YouTube: https://www.youtube.com/@ankushyadavdev
 - Instagram: https://www.instagram.com/ankush.ydv.dev/
 - DEV (articles): https://dev.to/ankushyadavdev
-- Site: https://ankushy961-lang.github.io/
-- Blog: https://ankushy961-lang.github.io/blog/
+- Site: https://ankushyadav.com/
+- Blog: https://ankushyadav.com/blog/
 
 ## How the studio works (process, AI, questions, project form)
-- https://ankushy961-lang.github.io/studio.html
+- https://ankushyadav.com/studio.html
 
 ## Services and industries in depth
-- Android app development: https://ankushy961-lang.github.io/solutions/android-app-development.html
-- AI agents and automation: https://ankushy961-lang.github.io/solutions/ai-agents-and-automation.html
-- Web apps and dashboards: https://ankushy961-lang.github.io/solutions/web-apps-and-dashboards.html
-- Document reading and data extraction: https://ankushy961-lang.github.io/solutions/document-data-extraction.html
-- MVP development for startups: https://ankushy961-lang.github.io/solutions/mvp-for-startups.html
-- Retail and e-commerce apps: https://ankushy961-lang.github.io/solutions/retail-and-ecommerce-apps.html
-- Finance dashboards and trading tools: https://ankushy961-lang.github.io/solutions/finance-and-trading-tools.html
-- Software for logistics and transport: https://ankushy961-lang.github.io/solutions/logistics-software.html
+- Android app development: https://ankushyadav.com/solutions/android-app-development.html
+- AI agents and automation: https://ankushyadav.com/solutions/ai-agents-and-automation.html
+- Web apps and dashboards: https://ankushyadav.com/solutions/web-apps-and-dashboards.html
+- Document reading and data extraction: https://ankushyadav.com/solutions/document-data-extraction.html
+- MVP development for startups: https://ankushyadav.com/solutions/mvp-for-startups.html
+- Retail and e-commerce apps: https://ankushyadav.com/solutions/retail-and-ecommerce-apps.html
+- Finance dashboards and trading tools: https://ankushyadav.com/solutions/finance-and-trading-tools.html
+- Software for logistics and transport: https://ankushyadav.com/solutions/logistics-software.html
 
 ## Case studies (real screens from each demo)
-- Mikazuki: https://ankushy961-lang.github.io/case-studies/mikazuki.html
-- Strikedeck: https://ankushy961-lang.github.io/case-studies/strikedeck.html
-- Customs booking form (build notes, concept): https://ankushy961-lang.github.io/case-studies/customs-booking-form.html
-- Inbox agent (build notes): https://ankushy961-lang.github.io/case-studies/inbox-agent.html
-- Storefront (build notes): https://ankushy961-lang.github.io/case-studies/storefront.html
-- Research toolkit: https://ankushy961-lang.github.io/case-studies/research-toolkit.html
+- Mikazuki: https://ankushyadav.com/case-studies/mikazuki.html
+- Strikedeck: https://ankushyadav.com/case-studies/strikedeck.html
+- Customs booking form (build notes, concept): https://ankushyadav.com/case-studies/customs-booking-form.html
+- Inbox agent (build notes): https://ankushyadav.com/case-studies/inbox-agent.html
+- Storefront (build notes): https://ankushyadav.com/case-studies/storefront.html
+- Research toolkit: https://ankushyadav.com/case-studies/research-toolkit.html
 
 ## Writing
-- An offline retail app with four roles in one Android build: https://ankushy961-lang.github.io/blog/offline-retail-app-four-roles-android.html
-- A ₹0 business research toolkit that fact-checks before it builds: https://ankushy961-lang.github.io/blog/business-research-toolkit-fact-check-owner-gate.html
-- How an options desk earns the right to trade real money: https://ankushy961-lang.github.io/blog/options-desk-paper-to-live-safety-gate.html
-- A voice OS for one person, running on the phone itself: https://ankushy961-lang.github.io/blog/voice-os-for-one-person-android.html
-- Making a 3D glass portfolio fast: https://ankushy961-lang.github.io/blog/fast-3d-glass-portfolio.html
+- An offline retail app with four roles in one Android build: https://ankushyadav.com/blog/offline-retail-app-four-roles-android.html
+- A ₹0 business research toolkit that fact-checks before it builds: https://ankushyadav.com/blog/business-research-toolkit-fact-check-owner-gate.html
+- How an options desk earns the right to trade real money: https://ankushyadav.com/blog/options-desk-paper-to-live-safety-gate.html
+- A voice OS for one person, running on the phone itself: https://ankushyadav.com/blog/voice-os-for-one-person-android.html
+- Making a 3D glass portfolio fast: https://ankushyadav.com/blog/fast-3d-glass-portfolio.html

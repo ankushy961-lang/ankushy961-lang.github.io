@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ankushy961-lang.github.io/sitemap.xml
+Sitemap: https://ankushyadav.com/sitemap.xml
