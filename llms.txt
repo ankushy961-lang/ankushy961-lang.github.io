@@ -42,6 +42,15 @@ Ways to work: discovery sprint, fixed-scope build, ongoing engineering.
 - https://ankushyadav.com/studio.html
 
 ## Services and industries in depth
+- Gym management software, built around your gym: https://ankushyadav.com/solutions/gym-management-software.html
+- PG and hostel management software for owners: https://ankushyadav.com/solutions/pg-management-software.html
+- Clinic appointment and token software: https://ankushyadav.com/solutions/clinic-appointment-software.html
+- Coaching class software for attendance and fees: https://ankushyadav.com/solutions/coaching-class-software.html
+- Study library software with a live seat map: https://ankushyadav.com/solutions/study-library-software.html
+- Tiffin service software for daily counts and dues: https://ankushyadav.com/solutions/tiffin-service-software.html
+- Website and app development in Gurgaon: https://ankushyadav.com/solutions/website-development-gurgaon.html
+- What decides the cost of a business app in India? https://ankushyadav.com/blog/business-app-cost-india.html
+- What decides the cost of a business website in India? https://ankushyadav.com/blog/business-website-cost-india.html
 - Android app development: https://ankushyadav.com/solutions/android-app-development.html
 - AI agents and automation: https://ankushyadav.com/solutions/ai-agents-and-automation.html
 - Web apps and dashboards: https://ankushyadav.com/solutions/web-apps-and-dashboards.html
