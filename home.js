@@ -9,8 +9,8 @@
   const m = document.querySelector(".mn");
   if (m) { m.addEventListener("click", e => { if (e.target.closest("a")) m.open = false; }); document.addEventListener("keydown", e => { if (e.key === "Escape") m.open = false; }); document.addEventListener("click", e => { if (!m.contains(e.target)) m.open = false; }); }
   // Sections below the story arrive once.
-  const rv = $(".s h2, .s .sub, .make>li, .steps li, .wk li, .say p, .qa, .ct .box, .facts dl>div").filter(e => e.getBoundingClientRect().top > innerHeight), laps = $(".lap");
-  if (!calm && "IntersectionObserver" in window) {
+  const rv = $(".s h2, .s .sub, .make>li, .steps li, .wk, .say p, .qa, .ct .box, .facts dl>div").filter(e => e.getBoundingClientRect().top > innerHeight), laps = $(".lap");
+  if (!calm && innerWidth > 900 && "IntersectionObserver" in window) {
     rv.forEach(e => e.classList.add("rv")); document.documentElement.classList.add("js");
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
     [...rv, ...laps].forEach(e => io.observe(e));
