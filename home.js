@@ -30,6 +30,23 @@
     d.addEventListener("close", () => { const fr = sc.querySelector("iframe"); if (fr) fr.remove(); });
     d.addEventListener("click", e => { if (e.target === d || e.target.closest(".x")) d.close(); });
   }
+  // ---- small touches. Each one also works, or is simply absent, without a mouse and with reduced motion
+  const root = document.documentElement, fine = matchMedia("(hover: hover) and (pointer: fine)").matches, bar = document.querySelector(".bar");
+  // The header wears the colour of the section under it, and steps aside while you scroll down on a phone.
+  const zones = $(".hero, .lead, .story, .sec, .s, .ft"); let lastY = scrollY, tick = 0;
+  if (bar && zones.length) { const look = () => { tick = 0; const y = scrollY, h = bar.offsetHeight; let z = zones[0]; for (const e of zones) if (e.getBoundingClientRect().top <= h * .6) z = e; bar.dataset.on = z.matches(".ink, .ft") ? "ink" : z.matches(".lime") ? "lime" : z.matches(".hero, .lead") || (z.matches(".story") && z.getBoundingClientRect().top > -200) ? "lil" : "white"; bar.classList.toggle("away", innerWidth < 901 && y > 500 && y > lastY + 2 && !(m && m.open)); if (Math.abs(y - lastY) > 2) lastY = y; }; addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(look); }, { passive: true }); look(); }
+  // The dark pill slides to the app you choose.
+  const pk = document.querySelector(".pick"); if (pk) { const move = () => { const b = pk.querySelector("[aria-pressed=true]"); if (b) { pk.style.setProperty("--x", b.offsetLeft + "px"); pk.style.setProperty("--w", b.offsetWidth + "px"); pk.classList.add("run"); } }; new MutationObserver(move).observe(pk, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] }); addEventListener("resize", move); (document.fonts ? document.fonts.ready : Promise.resolve()).then(move); }
+  if (fine && !calm) {
+    // Pictures lean towards the pointer.
+    $(".wk .im, .pv").forEach(e => { e.addEventListener("pointermove", q => { const r = e.getBoundingClientRect(); e.style.transform = `perspective(900px) rotateX(${((.5 - (q.clientY - r.top) / r.height) * 7).toFixed(2)}deg) rotateY(${(((q.clientX - r.left) / r.width - .5) * 9).toFixed(2)}deg)`; }); e.addEventListener("pointerleave", () => { e.style.transform = ""; }); });
+    // Buttons follow the pointer a little.
+    $(".btn").forEach(e => { e.addEventListener("pointermove", q => { const r = e.getBoundingClientRect(); e.style.translate = `${((q.clientX - r.left - r.width / 2) * .16).toFixed(1)}px ${((q.clientY - r.top - r.height / 2) * .24).toFixed(1)}px`; }); e.addEventListener("pointerleave", () => { e.style.translate = ""; }); });
+  }
+  // Copy the address, and say so.
+  $(".copy").forEach(b => b.addEventListener("click", async () => { const t = b.dataset.text, s = b.querySelector("i"); try { await navigator.clipboard.writeText(t); s.textContent = "Copied. Your move"; } catch (e) { s.textContent = "Press and hold to copy"; } b.classList.add("ok"); clearTimeout(b._t); b._t = setTimeout(() => { s.textContent = "Copy"; b.classList.remove("ok"); }, 2600); }));
+  // The time where I am, so nobody has to work it out.
+  const ck = document.querySelector(".clock"); if (ck) { const say = () => { const d = new Date(), o = { timeZone: "Asia/Kolkata" }, hr = +new Intl.DateTimeFormat("en-GB", { ...o, hour: "2-digit", hourCycle: "h23" }).format(d), tm = new Intl.DateTimeFormat("en-US", { ...o, hour: "numeric", minute: "2-digit" }).format(d); ck.textContent = `It’s ${tm} in Gurgaon. ` + (hr < 7 ? "I’m asleep, so write now and I’ll read it with my first chai." : hr < 23 ? "I’m up." : "Up late, probably still coding."); }; say(); setInterval(say, 30000); }
   const f = document.getElementById("talk-form"); if (!f) return;
   f.addEventListener("submit", e => {
     e.preventDefault(); const v = n => f.elements[n].value.trim(), er = f.querySelector(".er"), miss = ["business", "need"].find(n => !v(n));
