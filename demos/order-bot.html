@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Order bot demo · Restaurant orders by chat</title>
+<meta name="description" content="Restaurant demo: customers order in a WhatsApp-style chat and the order lands on the kitchen screen. Fictional business, sample data, nothing stored or sent.">
+<link rel="canonical" href="https://ankushyadav.com/demos/order-bot.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0b0d10;--panel:#12161c;--raise:#1a1f27;--line:rgba(255,255,255,.12);--tx:#e9edf2;--mut:#a2abba;--acc:#ff8a1f;--acc-tx:#1a0d00;--out:#1d5b3d;--out-tx:#eafff2;--in:#232830;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--note:#3a2a10;--note-tx:#ffe2b8;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#efeae2;--panel:#fff;--raise:#f6f3ee;--line:rgba(0,0,0,.14);--tx:#14171c;--mut:#4f5765;--acc:#b85400;--acc-tx:#fff;--out:#d9fdd3;--out-tx:#0f2a17;--in:#fff;--ok:#15803d;--warn:#8a5a00;--bad:#b42318;--note:#fff4e0;--note-tx:#5b3a00;color-scheme:light}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.45 "Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;display:flex;justify-content:center}
+.app{width:100%;max-width:520px;height:100dvh;display:flex;flex-direction:column;background:var(--panel);border-inline:1px solid var(--line)}
+.demo{background:var(--note);color:var(--note-tx);font-size:13px;padding:8px 14px;display:flex;justify-content:space-between;gap:10px}
+.demo a{color:inherit;white-space:nowrap}
+header{padding:12px 16px 6px}
+h1{font-size:20px;margin:0}header p{margin:0;color:var(--mut);font-size:14px}
+h2{font-size:16px;margin:18px 0 8px}h2:first-child{margin-top:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tabs{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.tab{flex:1;min-height:44px;border:1px solid var(--line);background:transparent;border-radius:12px;font-weight:600;font-size:15px;color:var(--mut)}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-tx)}
+#v{flex:1;min-height:0;overflow-y:auto;padding:14px 16px 28px;outline:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:8px;margin-bottom:14px}
+.stat{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:23px;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row>div:first-child{flex:1 1 150px;min-width:0}.row b{display:block;overflow-wrap:anywhere}.row small{color:var(--mut);font-size:13.5px}
+.btn{min-height:44px;padding:8px 14px;border-radius:11px;border:1px solid var(--line);background:var(--raise);font-weight:600;font-size:14.5px}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--acc-tx)}.btn.w{width:100%;margin-top:12px}
+.btn[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.btn:disabled{opacity:.5;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.ok{color:var(--ok)!important}.warn{color:var(--warn)!important}.bad{color:var(--bad)!important}
+.box{background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.box p{margin:4px 0}.hint{color:var(--mut);font-size:14px;margin:6px 0 12px}
+.empty{color:var(--mut);padding:22px 0;text-align:center}
+label{display:block;font-size:14px;font-weight:600;margin-top:12px}
+input,select{display:block;width:100%;min-height:46px;margin-top:5px;padding:9px 12px;border-radius:11px;border:1px solid var(--mut);background:var(--panel);font-size:16px}
+.err{color:var(--bad);font-size:14px;margin:10px 0 0;min-height:1px}
+.bub{background:var(--out);color:var(--out-tx);border-radius:14px 4px 14px 14px;padding:10px 13px;white-space:pre-line;overflow-wrap:anywhere}
+dialog{width:min(100% - 24px,460px);max-height:86dvh;overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--tx);padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);max-width:min(92vw,440px);width:max-content;background:var(--tx);color:var(--panel);padding:11px 16px;border-radius:12px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+<div class="demo"><span>Demo. Made-up business and names. Nothing is stored or sent.</span><a href="./">All demos</a></div>
+<header><h1>Order bot</h1><p>Spice Corner · Restaurant orders by chat</p></header>
+<div class="tabs" role="tablist" aria-label="Order bot sections"><button class="tab" id="t-chat" role="tab" type="button" data-tab="chat" aria-controls="v">Customer chat</button><button class="tab" id="t-kit" role="tab" type="button" data-tab="kit" aria-controls="v">Kitchen</button></div>
+<section id="v" role="tabpanel" tabindex="-1"></section>
+</main>
+<dialog id="sh" aria-labelledby="sh-t"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const rs = n => "₹" + Number(n).toLocaleString("en-IN");
+const day = off => { const d = new Date(); d.setDate(d.getDate() + off); return d.toLocaleDateString("en-IN", { day: "numeric", month: "short" }); };
+const clock = () => new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
+const stat = (n, t, c = "") => `<div class="stat"><b class="${c}">${n}</b><span>${t}</span></div>`;
+const btn = (act, text, cls = "", extra = "") => `<button class="btn ${cls}" type="button" data-do="${esc(act)}" ${extra}>${text}</button>`;
+let tab = document.querySelector(".tab").dataset.tab, VIEWS = {}, ACT = {}, AFTER = () => {};
+let toastT;
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2600); }
+function render() {
+  const a = document.activeElement, key = a && $("#v").contains(a) ? (a.id ? "#" + a.id : a.dataset.do ? `#v [data-do="${CSS.escape(a.dataset.do)}"]` : "") : "";
+  $("#v").innerHTML = VIEWS[tab]();
+  document.querySelectorAll(".tab").forEach(b => { const on = b.dataset.tab === tab; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on) $("#v").setAttribute("aria-labelledby", b.id); });
+  if (key) { const n = $(key); (n && !n.disabled ? n : $("#v")).focus({ preventScroll: true }); }
+  AFTER();
+}
+function go(t, focus) { tab = t; $("#v").scrollTop = 0; render(); if (focus) $("#t-" + t).focus(); }
+function sheet(title, html) { const s = $("#sh"); s.innerHTML = `<h2 id="sh-t">${title}</h2>${html}`; if (!s.open) s.showModal(); }
+const preview = (to, text, sentAct) => sheet("Message to " + esc(to), `<div class="bub">${esc(text)}</div><p class="hint">Preview only. This demo does not send anything.</p><div class="acts">${sentAct ? btn(sentAct, "Mark as sent", "p") : ""}${btn("close", "Close")}</div>`);
+const form = (name, fields, submit) => `<form data-form="${name}" novalidate>${fields}<p class="err" role="alert"></p><div class="acts"><button class="btn p">${submit}</button>${btn("close", "Cancel")}</div></form>`;
+document.addEventListener("click", e => {
+  const t = e.target.closest(".tab"); if (t) return go(t.dataset.tab);
+  const b = e.target.closest("[data-do]"); if (!b || b.disabled) return;
+  const [f, ...args] = b.dataset.do.split(":");
+  if (f === "close") return $("#sh").close();
+  ACT[f](...args); render();
+});
+document.addEventListener("keydown", e => {
+  const t = e.target.closest && e.target.closest(".tab"); if (!t || !/^Arrow(Left|Right)$/.test(e.key)) return;
+  const all = [...document.querySelectorAll(".tab")], n = all[(all.indexOf(t) + (e.key === "ArrowRight" ? 1 : all.length - 1)) % all.length];
+  go(n.dataset.tab, true);
+});
+document.addEventListener("submit", e => {
+  e.preventDefault(); const f = e.target, bad = ACT[f.dataset.form](Object.fromEntries(new FormData(f)));
+  if (bad) { const p = f.querySelector(".err"); if (p) p.textContent = bad; const i = f.querySelector("input"); if (i) i.focus(); return; }
+  if ($("#sh").open) $("#sh").close(); render();
+});
+
+const MENU = [
+  ["Paneer Tikka", 220, ["paneer tikka", "paneer"]], ["Dal Makhani", 180, ["dal makhani", "dal"]], ["Veg Biryani", 190, ["veg biryani", "biryani"]],
+  ["Butter Naan", 45, ["butter naan", "naan"]], ["Masala Dosa", 120, ["masala dosa", "dosa"]], ["Sweet Lassi", 70, ["sweet lassi", "lassi"]]
+];
+const NUM = { a: 1, one: 1, ek: 1, two: 2, do: 2, three: 3, teen: 3, four: 4, char: 4, five: 5, paanch: 5 };
+const ALIAS = MENU.flatMap(([n, , al], i) => al.map(a => [a, i])).sort((p, q) => q[0].length - p[0].length);
+let cart = {}, step = "", how = "", log = [], orders = [], no = 41;
+const total = c => Object.entries(c).reduce((t, [i, q]) => t + MENU[i][1] * q, 0);
+const lines = c => Object.entries(c).map(([i, q]) => `${q} × ${MENU[i][0]}  ${rs(MENU[i][1] * q)}`).join("\n");
+const say = (text, chips = []) => { log.forEach(m => { m.chips = []; }); log.push({ me: false, text, chips, at: clock() }); };
+const menuText = () => "Today's menu:\n" + MENU.map(([n, p]) => `${n}  ${rs(p)}`).join("\n") + "\n\nWrite what you want, for example: 2 butter naan, 1 dal makhani";
+const showCart = lead => say(`${lead}\n${lines(cart)}\nTotal: ${rs(total(cart))}\n\nAdd more, or confirm.`, ["Confirm order", "Clear order"]);
+say("Namaste! Welcome to Spice Corner. What would you like to eat?", ["Show menu", "2 butter naan, 1 paneer tikka", "Ek biryani aur do lassi"]);
+
+function parse(text) {
+  let s = " " + text.toLowerCase().replace(/[^a-z0-9 ]/g, " ") + " "; const got = {};
+  for (const [a, i] of ALIAS) s = s.replace(new RegExp(`(?:\\b(\\d+|${Object.keys(NUM).join("|")})\\s*(?:x|plates?|glass(?:es)?)?\\s+)?\\b${a}s?\\b`, "g"), (_, q) => { got[i] = (got[i] || 0) + (q ? NUM[q] || Number(q) : 1); return " | "; });
+  return got;
+}
+function finish(addr) {
+  const o = { no: ++no, cart, how, addr, st: 0, at: clock() }; orders.push(o);
+  say(`Order #${o.no} is placed.\n${lines(o.cart)}\nTotal: ${rs(total(o.cart))}\n${how === "Delivery" ? "Delivery to: " + addr : "Pickup from the counter"}\n\nPay by UPI or cash. I will message you when the kitchen accepts it.`, ["Status"]);
+  cart = {}; step = ""; toast("New order on the kitchen screen");
+}
+function hear(raw) {
+  const text = raw.trim(), l = text.toLowerCase(); log.push({ me: true, text, chips: [], at: clock() });
+  if (step === "addr" && !/^(clear|cancel)/.test(l)) return text.length < 6 ? say("Please write the full address: house number and street.") : finish(text);
+  if (/\b(clear|cancel)\b/.test(l)) {
+    const o = orders[orders.length - 1];
+    if (Object.keys(cart).length || step) { cart = {}; step = ""; return say("Okay, I cleared it. What would you like instead?", ["Show menu"]); }
+    if (o && o.st === 0) { orders.pop(); return say(`Order #${o.no} is cancelled.`, ["Show menu"]); }
+    return say(o && o.st < 3 ? `The kitchen has already started order #${o.no}, so I cannot cancel it here. Please call the restaurant.` : "There is no order to cancel.", ["Show menu"]);
+  }
+  if (/\bstatus\b/.test(l)) { const o = orders[orders.length - 1]; return say(o ? `Order #${o.no}: ${["waiting for the kitchen", "being cooked", "ready", o.how === "Delivery" ? "on the way" : "picked up"][o.st]}.` : "You have no order yet.", o ? [] : ["Show menu"]); }
+  if (/\bmenu\b/.test(l)) return say(menuText());
+  if (step === "how" && /deliver|pick/.test(l)) { how = /pick/.test(l) ? "Pickup" : "Delivery"; if (how === "Pickup") return finish(""); step = "addr"; return say("Where should we deliver? Write the house number and street."); }
+  if (/\b(confirm|done|yes|haan|bas)\b/.test(l) && Object.keys(cart).length) { step = "how"; return say("Delivery or pickup?", ["Delivery", "Pickup"]); }
+  const got = parse(text), ids = Object.keys(got);
+  if (/\b(remove|without|hatao)\b/.test(l) && ids.length) { ids.forEach(i => delete cart[i]); return Object.keys(cart).length ? showCart("Removed. Your order now:") : say("Removed. Your order is empty.", ["Show menu"]); }
+  if (ids.length) {
+    const big = ids.find(i => got[i] < 1 || (cart[i] || 0) + got[i] > 20); if (big) return say(`I can take 1 to 20 of ${MENU[big][0]} in one order. For more, please call the restaurant.`);
+    ids.forEach(i => { cart[i] = (cart[i] || 0) + got[i]; }); step = ""; return showCart("Your order:");
+  }
+  say("Sorry, I did not find that on the menu. Write a dish and how many you want.", ["Show menu"]);
+}
+VIEWS.chat = () => `<div id="log" role="log" aria-label="Chat" style="display:flex;flex-direction:column;gap:8px">${log.map(m => `<div class="bub" style="max-width:86%;align-self:${m.me ? "flex-end" : "flex-start"};${m.me ? "" : "background:var(--in);color:var(--tx);border:1px solid var(--line);border-radius:4px 14px 14px 14px"}">${esc(m.text)}</div>${m.chips.length ? `<div class="acts">${m.chips.map(c => btn("tap:" + c, esc(c))).join("")}</div>` : ""}`).join("")}</div>
+  <form data-form="send" style="display:flex;gap:8px;position:sticky;bottom:-28px;background:var(--panel);padding:10px 0 12px;margin-top:12px"><input id="text" name="q" aria-label="Your message" placeholder="Write your order" autocomplete="off" maxlength="200" style="margin:0;flex:1;min-width:0"><button class="btn p">Send</button></form>`;
+VIEWS.kit = () => {
+  const l = orders.filter(o => o.st < 3), name = ["New", "Cooking", "Ready"], next = o => ["Accept", "Mark as ready", o.how === "Delivery" ? "Out for delivery" : "Picked up"][o.st];
+  return `<div class="stats">${name.map((n, i) => stat(l.filter(o => o.st === i).length, n.toLowerCase(), i === 0 && l.some(o => !o.st) ? "warn" : "")).join("")}${stat(rs(orders.reduce((t, o) => t + total(o.cart), 0)), "today")}</div>
+  ${l.map(o => `<div class="box"><b>#${o.no} · ${name[o.st]}</b><small style="color:var(--mut)"> · ${o.at} · ${o.how}</small>${Object.entries(o.cart).map(([i, q]) => `<p><b>${q} ×</b> ${MENU[i][0]}</p>`).join("")}${o.addr ? `<p class="hint">${esc(o.addr)}</p>` : ""}${btn("next:" + o.no, next(o), "p", `aria-label="${next(o)}, order ${o.no}"`)}</div>`).join("") || `<p class="empty">No open orders. Place one in the customer chat.</p>`}`;
+};
+ACT.tap = (...c) => hear(c.join(":"));
+ACT.send = d => { if (d.q.trim()) hear(d.q); };
+ACT.next = n => { const o = orders.find(x => x.no === +n); o.st++; say(`Order #${o.no}: ` + ["", "the kitchen has accepted it and is cooking.", o.how === "Delivery" ? "it is ready and waiting for the rider." : "it is ready. Please collect it from the counter.", o.how === "Delivery" ? "it is on the way to you." : "picked up. Enjoy your meal!"][o.st]); toast("The customer was told in the chat"); };
+AFTER = () => { const w = orders.filter(o => !o.st).length; $("#t-kit").textContent = w ? `Kitchen (${w} new)` : "Kitchen"; if (tab === "chat") $("#v").scrollTop = $("#v").scrollHeight; };
+
+render();
+}
+</script>
+</body>
+</html>
