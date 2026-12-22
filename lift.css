@@ -76,7 +76,7 @@
 .mk.all ~ .mk-x, .mk-bar:has(~ .mk.all) .mk-prev, .mk-bar:has(~ .mk.all) .mk-next { display: none; }
 
 .mk .mk-i { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.mk-o { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: var(--r-s); cursor: zoom-in; font: inherit; color: inherit; text-align: left; }
+.mk-o { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: var(--r-s); cursor: pointer; text-decoration: none; font: inherit; color: inherit; text-align: left; }
 .mk-o::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-s); }
 .mk-o:focus-visible { outline: 0; } .mk-o:focus-visible .mk-v { outline: 2px solid var(--brand); outline-offset: 3px; }
 .mk .mk-v::after { left: auto; right: 12px; bottom: 12px; width: 36px; height: 36px; opacity: 0; transform: scale(.8); transition: opacity .2s, transform .2s var(--ease);
@@ -184,3 +184,4 @@
 }
 @keyframes crDrop { from { opacity: 0; translate: 0 -90%; } 60% { opacity: 1; } }
 @keyframes crBlink { 0%, 95%, 100% { scale: 1 1; } 97% { scale: 1 .1; } }
+.mk-go { margin-left: auto; font-weight: 700; font-size: 14px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }

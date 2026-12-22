@@ -23,14 +23,14 @@ python -m http.server 8765
 
 Then open http://localhost:8765/
 
-## Adding a day's concept mockups
+## Adding a demo
 
-The "Concept mockups" section in `index.html` (id `mockups`) lists the daily concept reels, newest first.
+The "Working demos" section in `index.html` (id `mockups`) shows one card per demo. Each card opens `demos/<name>.html`. The reels stay on YouTube and Instagram only.
 
-1. Make a 360x640 WebP poster for each reel and save it as `shots/mk-<slug>.webp` (the reel's cover, or a frame with the app on screen).
-2. In `index.html`, find the comment `MOCKUPS: newest first` and paste one `<li class="mk-i">` per reel right under it, copying an existing card. Change the YouTube link, the poster file, the name, the one-line description, and the `<time>` date.
-3. Keep the label "Concept mockup · sample data" on every card. These are never client work.
-4. Commit and push to `main`. GitHub Pages publishes in a minute or two.
+1. Add the demo page to `demos/` (source and tests: growth-stack, `projects/portfolio/demos/batch1`).
+2. Copy an existing `<li class="mk-i">`, change the cover `shots/mk-<name>.webp`, the name, the line of text and the link.
+3. Keep "Working demo · sample data" on every card. These are never client work.
+4. Add the page to `demos/index.html` and `sitemap.xml`.
 
 ## Notes
 

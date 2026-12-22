@@ -32,7 +32,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .stat b{display:block;font-size:23px;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--mut)}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
 .row>div:first-child{flex:1 1 150px;min-width:0}.row b{display:block;overflow-wrap:anywhere}.row small{color:var(--mut);font-size:13.5px}
-.btn{min-height:44px;padding:8px 14px;border-radius:11px;border:1px solid var(--line);background:var(--raise);font-weight:600;font-size:14.5px}
+.btn{min-height:44px;min-width:44px;padding:8px 14px;border-radius:11px;border:1px solid var(--line);background:var(--raise);font-weight:600;font-size:14.5px}
 .btn.p{background:var(--acc);border-color:var(--acc);color:var(--acc-tx)}.btn.w{width:100%;margin-top:12px}
 .btn[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .btn:disabled{opacity:.5;cursor:default}
@@ -71,6 +71,12 @@ const day = off => { const d = new Date(); d.setDate(d.getDate() + off); return 
 const clock = () => new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
 const stat = (n, t, c = "") => `<div class="stat"><b class="${c}">${n}</b><span>${t}</span></div>`;
 const btn = (act, text, cls = "", extra = "") => `<button class="btn ${cls}" type="button" data-do="${esc(act)}" ${extra}>${text}</button>`;
+const seg = (act, opts, cur) => `<div class="acts" style="margin-bottom:12px">${opts.map(([v, t]) => btn(act + ":" + v, t, "", `aria-pressed="${String(v) === String(cur)}"`)).join("")}</div>`;
+const row = (title, sub, right = "") => `<div class="row"><div><b>${title}</b><small>${sub}</small></div>${right ? `<div class="acts">${right}</div>` : ""}</div>`;
+const none = t => `<p class="empty">${t}</p>`;
+const field = (label, name, extra = "") => `<label>${label}<input name="${name}" autocomplete="off" ${extra}></label>`;
+const pick = (label, name, opts) => `<label>${label}<select name="${name}">${opts.map(o => `<option>${o}`).join("")}</select></label>`;
+function speak(text, lang) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = lang; speechSynthesis.speak(u); } catch (e) { toast("This phone cannot read it aloud"); } }
 let tab = document.querySelector(".tab").dataset.tab, VIEWS = {}, ACT = {}, AFTER = () => {};
 let toastT;
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2600); }

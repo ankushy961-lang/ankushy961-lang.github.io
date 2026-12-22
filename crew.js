@@ -432,7 +432,7 @@
     var tips = {
       top: 'Hi. Click or drag any of us.',
       work: 'Every demo runs in your browser.',
-      mockups: shown.length + ' concepts so far. Open one.',
+      mockups: shown.length + ' demos so far. Open one.',
       services: 'Bring the idea.',
       start: 'I reply within a day.'
     };

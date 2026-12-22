@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>BrokerDesk demo · Property leads</title>
+<meta name="description" content="Property demo: the most serious buyers first, and notes turned into follow-ups. Fictional business, sample data, nothing stored or sent.">
+<link rel="canonical" href="https://ankushyadav.com/demos/brokerdesk.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0b0d10;--panel:#12161c;--raise:#1a1f27;--line:rgba(255,255,255,.12);--tx:#e9edf2;--mut:#a2abba;--acc:#ff8a1f;--acc-tx:#1a0d00;--out:#1d5b3d;--out-tx:#eafff2;--in:#232830;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--note:#3a2a10;--note-tx:#ffe2b8;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#efeae2;--panel:#fff;--raise:#f6f3ee;--line:rgba(0,0,0,.14);--tx:#14171c;--mut:#4f5765;--acc:#b85400;--acc-tx:#fff;--out:#d9fdd3;--out-tx:#0f2a17;--in:#fff;--ok:#15803d;--warn:#8a5a00;--bad:#b42318;--note:#fff4e0;--note-tx:#5b3a00;color-scheme:light}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.45 "Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;display:flex;justify-content:center}
+.app{width:100%;max-width:520px;height:100dvh;display:flex;flex-direction:column;background:var(--panel);border-inline:1px solid var(--line)}
+.demo{background:var(--note);color:var(--note-tx);font-size:13px;padding:8px 14px;display:flex;justify-content:space-between;gap:10px}
+.demo a{color:inherit;white-space:nowrap}
+header{padding:12px 16px 6px}
+h1{font-size:20px;margin:0}header p{margin:0;color:var(--mut);font-size:14px}
+h2{font-size:16px;margin:18px 0 8px}h2:first-child{margin-top:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tabs{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.tab{flex:1;min-height:44px;border:1px solid var(--line);background:transparent;border-radius:12px;font-weight:600;font-size:15px;color:var(--mut)}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-tx)}
+#v{flex:1;min-height:0;overflow-y:auto;padding:14px 16px 28px;outline:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:8px;margin-bottom:14px}
+.stat{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:23px;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row>div:first-child{flex:1 1 150px;min-width:0}.row b{display:block;overflow-wrap:anywhere}.row small{color:var(--mut);font-size:13.5px}
+.btn{min-height:44px;min-width:44px;padding:8px 14px;border-radius:11px;border:1px solid var(--line);background:var(--raise);font-weight:600;font-size:14.5px}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--acc-tx)}.btn.w{width:100%;margin-top:12px}
+.btn[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.btn:disabled{opacity:.5;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.ok{color:var(--ok)!important}.warn{color:var(--warn)!important}.bad{color:var(--bad)!important}
+.box{background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.box p{margin:4px 0}.hint{color:var(--mut);font-size:14px;margin:6px 0 12px}
+.empty{color:var(--mut);padding:22px 0;text-align:center}
+label{display:block;font-size:14px;font-weight:600;margin-top:12px}
+input,select{display:block;width:100%;min-height:46px;margin-top:5px;padding:9px 12px;border-radius:11px;border:1px solid var(--mut);background:var(--panel);font-size:16px}
+.err{color:var(--bad);font-size:14px;margin:10px 0 0;min-height:1px}
+.bub{background:var(--out);color:var(--out-tx);border-radius:14px 4px 14px 14px;padding:10px 13px;white-space:pre-line;overflow-wrap:anywhere}
+dialog{width:min(100% - 24px,460px);max-height:86dvh;overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--tx);padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);max-width:min(92vw,440px);width:max-content;background:var(--tx);color:var(--panel);padding:11px 16px;border-radius:12px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+<div class="demo"><span>Demo. Made-up business and names. Nothing is stored or sent.</span><a href="./">All demos</a></div>
+<header><h1>BrokerDesk</h1><p>Skyline Homes · Property leads</p></header>
+<div class="tabs" role="tablist" aria-label="BrokerDesk sections"><button class="tab" id="t-lead" role="tab" type="button" data-tab="lead" aria-controls="v">Leads</button><button class="tab" id="t-todo" role="tab" type="button" data-tab="todo" aria-controls="v">Follow-ups</button></div>
+<section id="v" role="tabpanel" tabindex="-1"></section>
+</main>
+<dialog id="sh" aria-labelledby="sh-t"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const rs = n => "₹" + Number(n).toLocaleString("en-IN");
+const day = off => { const d = new Date(); d.setDate(d.getDate() + off); return d.toLocaleDateString("en-IN", { day: "numeric", month: "short" }); };
+const clock = () => new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
+const stat = (n, t, c = "") => `<div class="stat"><b class="${c}">${n}</b><span>${t}</span></div>`;
+const btn = (act, text, cls = "", extra = "") => `<button class="btn ${cls}" type="button" data-do="${esc(act)}" ${extra}>${text}</button>`;
+const seg = (act, opts, cur) => `<div class="acts" style="margin-bottom:12px">${opts.map(([v, t]) => btn(act + ":" + v, t, "", `aria-pressed="${String(v) === String(cur)}"`)).join("")}</div>`;
+const row = (title, sub, right = "") => `<div class="row"><div><b>${title}</b><small>${sub}</small></div>${right ? `<div class="acts">${right}</div>` : ""}</div>`;
+const none = t => `<p class="empty">${t}</p>`;
+const field = (label, name, extra = "") => `<label>${label}<input name="${name}" autocomplete="off" ${extra}></label>`;
+const pick = (label, name, opts) => `<label>${label}<select name="${name}">${opts.map(o => `<option>${o}`).join("")}</select></label>`;
+function speak(text, lang) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = lang; speechSynthesis.speak(u); } catch (e) { toast("This phone cannot read it aloud"); } }
+let tab = document.querySelector(".tab").dataset.tab, VIEWS = {}, ACT = {}, AFTER = () => {};
+let toastT;
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2600); }
+function render() {
+  const a = document.activeElement, key = a && $("#v").contains(a) ? (a.id ? "#" + a.id : a.dataset.do ? `#v [data-do="${CSS.escape(a.dataset.do)}"]` : "") : "";
+  $("#v").innerHTML = VIEWS[tab]();
+  document.querySelectorAll(".tab").forEach(b => { const on = b.dataset.tab === tab; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on) $("#v").setAttribute("aria-labelledby", b.id); });
+  if (key) { const n = $(key); (n && !n.disabled ? n : $("#v")).focus({ preventScroll: true }); }
+  AFTER();
+}
+function go(t, focus) { tab = t; $("#v").scrollTop = 0; render(); if (focus) $("#t-" + t).focus(); }
+function sheet(title, html) { const s = $("#sh"); s.innerHTML = `<h2 id="sh-t">${title}</h2>${html}`; if (!s.open) s.showModal(); }
+const preview = (to, text, sentAct) => sheet("Message to " + esc(to), `<div class="bub">${esc(text)}</div><p class="hint">Preview only. This demo does not send anything.</p><div class="acts">${sentAct ? btn(sentAct, "Mark as sent", "p") : ""}${btn("close", "Close")}</div>`);
+const form = (name, fields, submit) => `<form data-form="${name}" novalidate>${fields}<p class="err" role="alert"></p><div class="acts"><button class="btn p">${submit}</button>${btn("close", "Cancel")}</div></form>`;
+document.addEventListener("click", e => {
+  const t = e.target.closest(".tab"); if (t) return go(t.dataset.tab);
+  const b = e.target.closest("[data-do]"); if (!b || b.disabled) return;
+  const [f, ...args] = b.dataset.do.split(":");
+  if (f === "close") return $("#sh").close();
+  ACT[f](...args); render();
+});
+document.addEventListener("keydown", e => {
+  const t = e.target.closest && e.target.closest(".tab"); if (!t || !/^Arrow(Left|Right)$/.test(e.key)) return;
+  const all = [...document.querySelectorAll(".tab")], n = all[(all.indexOf(t) + (e.key === "ArrowRight" ? 1 : all.length - 1)) % all.length];
+  go(n.dataset.tab, true);
+});
+document.addEventListener("submit", e => {
+  e.preventDefault(); const f = e.target, bad = ACT[f.dataset.form](Object.fromEntries(new FormData(f)));
+  if (bad) { const p = f.querySelector(".err"); if (p) p.textContent = bad; const i = f.querySelector("input"); if (i) i.focus(); return; }
+  if ($("#sh").open) $("#sh").close(); render();
+});
+
+// budget in lakh, days = wants to buy within, seen = site visits, quiet = days since last talk
+const L = [["Meenal Shah", "2 BHK, Wakad", 78, 30, 2, 1, "Home loan approved"], ["Faisal Khan", "3 BHK, Baner", 140, 60, 1, 3, "Selling old flat first"], ["Deepa Nair", "2 BHK, Wakad", 55, 180, 0, 12, "Only checking prices"], ["Harpreet Gill", "Shop, Aundh", 95, 20, 1, 6, "Wants possession in January"], ["Omkar Patil", "1 BHK, Ravet", 42, 45, 0, 2, "First home"]].map(([n, want, bud, days, seen, quiet, note]) => ({ n, want, bud, days, seen, quiet, note, log: [] }));
+const PRICE = { "2 BHK, Wakad": 74, "3 BHK, Baner": 135, "Shop, Aundh": 90, "1 BHK, Ravet": 45 };
+function score(l) { const why = []; let s = 20; if (l.bud >= PRICE[l.want]) { s += 25; why.push("budget fits"); } else why.push("budget is short"); if (l.days <= 30) { s += 25; why.push("wants it within a month"); } else if (l.days <= 60) { s += 15; why.push("within two months"); } if (l.seen) { s += Math.min(20, l.seen * 10); why.push(`${l.seen} site visit${l.seen > 1 ? "s" : ""}`); } if (l.quiet > 5) { s -= 10; why.push(`quiet for ${l.quiet} days`); } else s += 10; return [s, why.join(", ")]; }
+const heat = s => s >= 80 ? ["Hot", "bad"] : s >= 55 ? ["Warm", "warn"] : ["Cold", ""];
+let todo = [{ who: "Meenal Shah", t: "Send the floor plan", d: 0, at: "", done: false }], hot = false, at;
+const when = x => (x.d === 0 ? "Today" : x.d === 1 ? "Tomorrow" : day(x.d)) + (x.at ? ", " + x.at : "");
+VIEWS.lead = () => { const l = L.map((x, i) => [x, i, ...score(x)]).filter(x => !hot || x[2] >= 80).sort((a, b) => b[2] - a[2]);
+  return `<div class="stats">${stat(L.filter(x => score(x)[0] >= 80).length, "hot", "bad")}${stat(L.length, "leads")}${stat(todo.filter(x => !x.done && x.d === 0).length, "due today")}</div>${seg("hot", [[0, "All"], [1, "Hot only"]], +hot)}${l.map(([x, i, s, why]) => row(`${x.n} · <span class="${heat(s)[1]}">${heat(s)[0]} ${s}</span>`, `${x.want}, up to ₹${x.bud} lakh<br>${why}. ${x.note}.${x.log.length ? `<br>Note: ${esc(x.log[0])}` : ""}`, btn("note:" + i, "Add a note", "p", `aria-label="Add a note for ${x.n}"`))).join("")}<p class="hint">The score uses simple rules you can read in each line. A real app can learn from your closed deals.</p>`; };
+VIEWS.todo = () => todo.map((x, i) => [x, i]).sort((a, b) => a[0].done - b[0].done || a[0].d - b[0].d).map(([x, i]) => row(`${x.done ? "✓ " : ""}${esc(x.t)}`, `${x.who} · <span class="${x.d === 0 && !x.done ? "warn" : ""}">${when(x)}</span>`, btn("done:" + i, x.done ? "Undo" : "Done", x.done ? "" : "p", `aria-label="${x.done ? "Undo" : "Done"}: ${esc(x.t)}"`))).join("") || none("Nothing to follow up.");
+ACT.hot = v => { hot = v === "1"; };
+ACT.note = i => { at = i; sheet("Note for " + L[i].n, `<p class="hint">Tap a sample voice note or type one. A day and time become a follow-up.</p><div class="acts">${["Kal 5 baje site visit", "Aaj floor plan bhejna hai", "Monday ko loan ke liye call"].map(s => btn("voice:" + s, "🎤 " + s)).join("")}</div>` + form("write", field("Note", "t", 'id="nt" maxlength="120"'), "Save")); };
+ACT.voice = (...t) => { $("#nt").value = t.join(":"); };
+ACT.write = d => {
+  const t = d.t.trim(), l = t.toLowerCase(); if (t.length < 4) return "Write the note first."; L[at].log.unshift(t); L[at].quiet = 0;
+  const wd = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"].findIndex(w => l.includes(w)), off = /\b(kal|tomorrow)\b/.test(l) ? 1 : /\b(aaj|today)\b/.test(l) ? 0 : /\bparson\b/.test(l) ? 2 : wd >= 0 ? ((wd - new Date().getDay() + 7) % 7 || 7) : null, hr = l.match(/(\d{1,2})\s*(baje|am|pm)/);
+  if (off === null) return void toast("Note saved. No day in it, so no follow-up."); todo.push({ who: L[at].n, t, d: off, at: hr ? `${hr[1]} ${hr[2] === "am" ? "AM" : hr[2] === "pm" ? "PM" : +hr[1] >= 9 && +hr[1] < 12 ? "AM" : "PM"}` : "", done: false }); toast(`Follow-up set: ${when(todo[todo.length - 1])}`);
+};
+ACT.done = i => { todo[i].done = !todo[i].done; };
+
+render();
+}
+</script>
+</body>
+</html>

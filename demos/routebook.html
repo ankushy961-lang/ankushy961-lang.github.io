@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RouteBook demo · Field sales</title>
+<meta name="description" content="Field sales demo: visits and orders that work with no signal. Fictional business, sample data, nothing stored or sent.">
+<link rel="canonical" href="https://ankushyadav.com/demos/routebook.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0b0d10;--panel:#12161c;--raise:#1a1f27;--line:rgba(255,255,255,.12);--tx:#e9edf2;--mut:#a2abba;--acc:#ff8a1f;--acc-tx:#1a0d00;--out:#1d5b3d;--out-tx:#eafff2;--in:#232830;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--note:#3a2a10;--note-tx:#ffe2b8;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#efeae2;--panel:#fff;--raise:#f6f3ee;--line:rgba(0,0,0,.14);--tx:#14171c;--mut:#4f5765;--acc:#b85400;--acc-tx:#fff;--out:#d9fdd3;--out-tx:#0f2a17;--in:#fff;--ok:#15803d;--warn:#8a5a00;--bad:#b42318;--note:#fff4e0;--note-tx:#5b3a00;color-scheme:light}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.45 "Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;display:flex;justify-content:center}
+.app{width:100%;max-width:520px;height:100dvh;display:flex;flex-direction:column;background:var(--panel);border-inline:1px solid var(--line)}
+.demo{background:var(--note);color:var(--note-tx);font-size:13px;padding:8px 14px;display:flex;justify-content:space-between;gap:10px}
+.demo a{color:inherit;white-space:nowrap}
+header{padding:12px 16px 6px}
+h1{font-size:20px;margin:0}header p{margin:0;color:var(--mut);font-size:14px}
+h2{font-size:16px;margin:18px 0 8px}h2:first-child{margin-top:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tabs{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.tab{flex:1;min-height:44px;border:1px solid var(--line);background:transparent;border-radius:12px;font-weight:600;font-size:15px;color:var(--mut)}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-tx)}
+#v{flex:1;min-height:0;overflow-y:auto;padding:14px 16px 28px;outline:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:8px;margin-bottom:14px}
+.stat{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:23px;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row>div:first-child{flex:1 1 150px;min-width:0}.row b{display:block;overflow-wrap:anywhere}.row small{color:var(--mut);font-size:13.5px}
+.btn{min-height:44px;min-width:44px;padding:8px 14px;border-radius:11px;border:1px solid var(--line);background:var(--raise);font-weight:600;font-size:14.5px}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--acc-tx)}.btn.w{width:100%;margin-top:12px}
+.btn[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.btn:disabled{opacity:.5;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.ok{color:var(--ok)!important}.warn{color:var(--warn)!important}.bad{color:var(--bad)!important}
+.box{background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.box p{margin:4px 0}.hint{color:var(--mut);font-size:14px;margin:6px 0 12px}
+.empty{color:var(--mut);padding:22px 0;text-align:center}
+label{display:block;font-size:14px;font-weight:600;margin-top:12px}
+input,select{display:block;width:100%;min-height:46px;margin-top:5px;padding:9px 12px;border-radius:11px;border:1px solid var(--mut);background:var(--panel);font-size:16px}
+.err{color:var(--bad);font-size:14px;margin:10px 0 0;min-height:1px}
+.bub{background:var(--out);color:var(--out-tx);border-radius:14px 4px 14px 14px;padding:10px 13px;white-space:pre-line;overflow-wrap:anywhere}
+dialog{width:min(100% - 24px,460px);max-height:86dvh;overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--tx);padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);max-width:min(92vw,440px);width:max-content;background:var(--tx);color:var(--panel);padding:11px 16px;border-radius:12px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+<div class="demo"><span>Demo. Made-up business and names. Nothing is stored or sent.</span><a href="./">All demos</a></div>
+<header><h1>RouteBook</h1><p>Sunrise Foods · Field sales</p></header>
+<div class="tabs" role="tablist" aria-label="RouteBook sections"><button class="tab" id="t-route" role="tab" type="button" data-tab="route" aria-controls="v">Route</button><button class="tab" id="t-ord" role="tab" type="button" data-tab="ord" aria-controls="v">Orders</button></div>
+<section id="v" role="tabpanel" tabindex="-1"></section>
+</main>
+<dialog id="sh" aria-labelledby="sh-t"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const rs = n => "₹" + Number(n).toLocaleString("en-IN");
+const day = off => { const d = new Date(); d.setDate(d.getDate() + off); return d.toLocaleDateString("en-IN", { day: "numeric", month: "short" }); };
+const clock = () => new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
+const stat = (n, t, c = "") => `<div class="stat"><b class="${c}">${n}</b><span>${t}</span></div>`;
+const btn = (act, text, cls = "", extra = "") => `<button class="btn ${cls}" type="button" data-do="${esc(act)}" ${extra}>${text}</button>`;
+const seg = (act, opts, cur) => `<div class="acts" style="margin-bottom:12px">${opts.map(([v, t]) => btn(act + ":" + v, t, "", `aria-pressed="${String(v) === String(cur)}"`)).join("")}</div>`;
+const row = (title, sub, right = "") => `<div class="row"><div><b>${title}</b><small>${sub}</small></div>${right ? `<div class="acts">${right}</div>` : ""}</div>`;
+const none = t => `<p class="empty">${t}</p>`;
+const field = (label, name, extra = "") => `<label>${label}<input name="${name}" autocomplete="off" ${extra}></label>`;
+const pick = (label, name, opts) => `<label>${label}<select name="${name}">${opts.map(o => `<option>${o}`).join("")}</select></label>`;
+function speak(text, lang) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = lang; speechSynthesis.speak(u); } catch (e) { toast("This phone cannot read it aloud"); } }
+let tab = document.querySelector(".tab").dataset.tab, VIEWS = {}, ACT = {}, AFTER = () => {};
+let toastT;
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2600); }
+function render() {
+  const a = document.activeElement, key = a && $("#v").contains(a) ? (a.id ? "#" + a.id : a.dataset.do ? `#v [data-do="${CSS.escape(a.dataset.do)}"]` : "") : "";
+  $("#v").innerHTML = VIEWS[tab]();
+  document.querySelectorAll(".tab").forEach(b => { const on = b.dataset.tab === tab; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on) $("#v").setAttribute("aria-labelledby", b.id); });
+  if (key) { const n = $(key); (n && !n.disabled ? n : $("#v")).focus({ preventScroll: true }); }
+  AFTER();
+}
+function go(t, focus) { tab = t; $("#v").scrollTop = 0; render(); if (focus) $("#t-" + t).focus(); }
+function sheet(title, html) { const s = $("#sh"); s.innerHTML = `<h2 id="sh-t">${title}</h2>${html}`; if (!s.open) s.showModal(); }
+const preview = (to, text, sentAct) => sheet("Message to " + esc(to), `<div class="bub">${esc(text)}</div><p class="hint">Preview only. This demo does not send anything.</p><div class="acts">${sentAct ? btn(sentAct, "Mark as sent", "p") : ""}${btn("close", "Close")}</div>`);
+const form = (name, fields, submit) => `<form data-form="${name}" novalidate>${fields}<p class="err" role="alert"></p><div class="acts"><button class="btn p">${submit}</button>${btn("close", "Cancel")}</div></form>`;
+document.addEventListener("click", e => {
+  const t = e.target.closest(".tab"); if (t) return go(t.dataset.tab);
+  const b = e.target.closest("[data-do]"); if (!b || b.disabled) return;
+  const [f, ...args] = b.dataset.do.split(":");
+  if (f === "close") return $("#sh").close();
+  ACT[f](...args); render();
+});
+document.addEventListener("keydown", e => {
+  const t = e.target.closest && e.target.closest(".tab"); if (!t || !/^Arrow(Left|Right)$/.test(e.key)) return;
+  const all = [...document.querySelectorAll(".tab")], n = all[(all.indexOf(t) + (e.key === "ArrowRight" ? 1 : all.length - 1)) % all.length];
+  go(n.dataset.tab, true);
+});
+document.addEventListener("submit", e => {
+  e.preventDefault(); const f = e.target, bad = ACT[f.dataset.form](Object.fromEntries(new FormData(f)));
+  if (bad) { const p = f.querySelector(".err"); if (p) p.textContent = bad; const i = f.querySelector("input"); if (i) i.focus(); return; }
+  if ($("#sh").open) $("#sh").close(); render();
+});
+
+const P = [["Namkeen box", 480], ["Biscuit carton", 720], ["Juice crate", 560]];
+const S = [["Lucky Store", "Main Bazaar", 0], ["New India Mart", "Station Road", 2400], ["Shree Provision", "Temple Lane", 0], ["Star Bakery", "College Road", 1150]].map(([n, a, due]) => ({ n, a, due, st: "", at: "" }));
+let online = false, O = [], wait = 0, at, q = [0, 0, 0];
+const amt = o => o.q.reduce((t, n, i) => t + n * P[i][1], 0);
+VIEWS.route = () => { const left = S.filter(s => !s.st).length; return `<div class="stats">${stat(`${S.length - left}/${S.length}`, "shops visited")}${stat(rs(O.reduce((t, o) => t + amt(o), 0)), "orders")}${stat(online ? "Online" : "No signal", "phone", online ? "ok" : "warn")}</div>${btn("net", online ? "Lose the signal" : "Signal is back")}${wait ? `<p class="hint warn">${wait} saved on this phone, waiting to send</p>` : '<p class="hint">Everything works without signal. Orders go out when it returns.</p>'}
+  ${S.map((s, i) => row(`${i + 1}. ${s.n}`, `${s.a}${s.due ? ` · <span class="bad">${rs(s.due)} old balance</span>` : ""}${s.st ? ` · <span class="${s.st === "order" ? "ok" : "warn"}">${s.st === "order" ? "order taken" : esc(s.st)}, ${s.at}</span>` : ""}`, s.st ? "" : btn("take:" + i, "Take order", "p", `aria-label="Take an order at ${s.n}"`) + btn("skip:" + i, "No order", "", `aria-label="No order at ${s.n}"`))).join("")}`; };
+VIEWS.ord = () => O.map(o => row(`${o.s}: ${rs(amt(o))}`, `${o.q.map((n, i) => n ? `${n} ${P[i][0].toLowerCase()}` : "").filter(Boolean).join(", ")} · <span class="${o.sent ? "ok" : "warn"}">${o.sent ? "sent to the office" : "on this phone"}</span>`)).join("") || none("Orders you take appear here.");
+const lines = () => P.map(([n, p], i) => row(n, rs(p), btn(`q:${i}:-1`, "−", "", `aria-label="One less ${n}" ${q[i] ? "" : "disabled"}`) + `<b style="min-width:28px;text-align:center;align-self:center;font-size:18px">${q[i]}</b>` + btn(`q:${i}:1`, "+", "", `aria-label="One more ${n}"`))).join("");
+const pad = () => sheet(S[at].n, `${S[at].due ? `<p class="bad">Ask for the old balance of ${rs(S[at].due)}</p>` : ""}${lines()}<p style="font-size:20px;font-weight:700">Total ${rs(amt({ q }))}</p><div class="acts">${btn("save", "Save the order", "p", amt({ q }) ? "" : "disabled")}${btn("close", "Cancel")}</div>`);
+const put = () => { if (!online) wait++; };
+ACT.net = () => { online = !online; if (online && wait) { toast(`${wait} visit${wait > 1 ? "s" : ""} sent to the office`); wait = 0; O.forEach(o => { o.sent = true; }); } };
+ACT.take = i => { at = i; q = [0, 0, 0]; pad(); };
+ACT.q = (i, d) => { q[i] = Math.max(0, q[i] + +d); const k = `[data-do="q:${i}:${d}"]`; pad(); const b = $("#sh " + k); if (b && !b.disabled) b.focus(); };
+ACT.save = () => { const s = S[at]; O.unshift({ s: s.n, q, sent: online }); s.st = "order"; s.at = clock(); put(); $("#sh").close(); toast(online ? "Order sent" : "Order saved on this phone"); };
+ACT.skip = i => { at = i; sheet("No order at " + S[i].n, `<p class="hint">Why?</p><div class="acts">${["Shop closed", "Enough stock", "Price too high"].map(r => btn("why:" + r, r)).join("")}${btn("close", "Cancel")}</div>`); };
+ACT.why = r => { S[at].st = r.toLowerCase(); S[at].at = clock(); put(); $("#sh").close(); toast("Visit saved"); };
+
+render();
+}
+</script>
+</body>
+</html>

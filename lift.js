@@ -49,7 +49,7 @@
 
   if (list) {
     const n = live().length, ct = $('.mk-ct'), all = $('.mk-all');
-    if (ct) ct.textContent = n + ' concepts · sample data';
+    if (ct) ct.textContent = n + ' demos · sample data';
     const step = (d) => list.scrollBy({ left: d * list.clientWidth * .8, behavior: calm ? 'auto' : 'smooth' });
     const prev = $('.mk-prev'), next = $('.mk-next');
     if (prev) prev.addEventListener('click', () => step(-1));
@@ -88,7 +88,7 @@
       $$('.pk-d, .pk-h', pk).forEach((c) => { c.setAttribute('cx', x(span - 1).toFixed(1)); c.setAttribute('cy', y(run).toFixed(1)); });
       const day = (ms) => new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
       $('.pk-n b', pk).textContent = run;
-      $('.pk-n span', pk).textContent = 'concepts, ' + day(d0) + ' to ' + day(d1);
+      $('.pk-n span', pk).textContent = 'app ideas, ' + day(d0) + ' to ' + day(d1);
       pk.hidden = false;
     }
   }

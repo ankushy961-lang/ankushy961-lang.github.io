@@ -49,7 +49,28 @@ const DEMOS = [
   ["VanTrack", "Schools and van operators", "Parents see the van on a map with its arrival time, and the driver knows who is absent.", "vantrack.html"],
   ["Pet registration", "Vet clinics and boarding kennels", "New clients register a pet before the first visit or stay. Out-of-date vaccinations are caught before boarding.", "pet-registration.html"],
   ["New patient form", "Dental and medical practices", "Patients fill in their details, medical history and consent on their phone before the first visit.", "dental-form.html"],
-  ["Customs booking form", "Customs brokers and freight forwarders", "Exporters book a shipment with goods, documents and pickup details, and get a printable summary.", "customs-booking.html"]
+  ["Customs booking form", "Customs brokers and freight forwarders", "Exporters book a shipment with goods, documents and pickup details, and get a printable summary.", "customs-booking.html"],
+  ["SeatDesk", "Self-study libraries", "A live seat map by shift, check-in and monthly fees.", "seatdesk.html"],
+  ["BolBill", "Shops", "Say the items in Hindi or English and get a GST bill.", "bolbill.html"],
+  ["MockMate", "Students and colleges", "Answer real questions and see a score with clear fixes.", "mockmate.html"],
+  ["MessMate", "Hostel messes", "Students skip a meal in one tap and the kitchen cooks the right count.", "messmate.html"],
+  ["FasalDost", "Farmers", "Pick a leaf photo, see the likely problem and hear the first steps in Hindi.", "fasaldost.html"],
+  ["PhotoDrop", "Weddings and photographers", "A guest finds only the photos they are in.", "photodrop.html"],
+  ["Haaziri", "Shops with staff", "Attendance, half days, advances and the salary worked out.", "haaziri.html"],
+  ["BloodLink", "Hospitals and blood banks", "One request reaches matching donors and the hospital sees who is coming.", "bloodlink.html"],
+  ["PressWala", "Ironing and laundry services", "Count clothes at pickup and catch a missing piece before delivery.", "presswala.html"],
+  ["BrokerDesk", "Property agents", "The most serious buyers first, and notes turned into follow-ups.", "brokerdesk.html"],
+  ["KirayaBook", "Landlords", "Enter the meter reading and the room bill is ready to send.", "kirayabook.html"],
+  ["WarrantyVault", "Homes", "Keep every bill and see what runs out soon.", "warrantyvault.html"],
+  ["GuestPass", "Weddings and events", "RSVPs, a live guest count and entry at the gate without internet.", "guestpass.html"],
+  ["SafarSplit", "Friends on a trip", "Write who paid for what and settle with the fewest payments.", "safarsplit.html"],
+  ["DukaanStock", "Kirana stores", "See what runs out first and send the supplier a ready list.", "dukaanstock.html"],
+  ["NotesBuddy AI", "Students and teachers", "A lecture turned into short notes and a revision quiz.", "notesbuddy.html"],
+  ["SiteLog", "Builders and contractors", "Attendance and daily work logged offline, seen by the owner.", "sitelog.html"],
+  ["MandiBhav", "Farmers", "Ask for a vegetable rate in Hindi and hear the answer.", "mandibhav.html"],
+  ["ReviewReply AI", "Restaurants and local shops", "A reply is drafted for each review and the owner approves it.", "reviewreply.html"],
+  ["KhataScan", "Shops", "A supplier bill read into the khata, with wrong totals caught.", "khatascan.html"],
+  ["RouteBook", "Distributors and field sales teams", "Visits and orders that work with no signal.", "routebook.html"]
 ];
 const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 document.getElementById("list").innerHTML = DEMOS.map(([n, f, d, u]) => `<li><span class="for">For ${esc(f)}</span><b>${esc(n)}</b><p>${esc(d)}</p><a class="go" href="${u}">Open the demo →</a></li>`).join("");
