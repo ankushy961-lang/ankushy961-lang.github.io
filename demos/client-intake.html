@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>New patient intake (sample) · Ankush Yadav</title>
+<link rel="canonical" href="https://ankushyadav.com/demos/client-intake.html">
+<style>
+:root{--bg:#f6f7f9;--card:#ffffff;--tx:#12151c;--mut:#4b5263;--dim:#5d6478;--line:#dde1e8;--line2:#c4cad6;--acc:#1d4ed8;--acc-tx:#ffffff;--acc-soft:#eaf0ff;--err:#b42318;--err-soft:#fdecea;--ok:#15803d;--warn-soft:#fff6e0;--warn-tx:#6b4a00;--focus:#1d4ed8;--shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);--r:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0f14;--card:#141821;--tx:#e8eaf0;--mut:#b4bac8;--dim:#9aa1b2;--line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.20);--acc:#93b4ff;--acc-tx:#081433;--acc-soft:rgba(147,180,255,.12);--err:#ff8a80;--err-soft:rgba(255,138,128,.10);--ok:#4ade80;--warn-soft:rgba(224,164,88,.12);--warn-tx:#f3c98b;--focus:#93b4ff;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+@media (prefers-color-scheme:dark){body{background:radial-gradient(1100px 520px at 85% -10%,rgba(147,180,255,.12),transparent 60%),radial-gradient(800px 480px at -10% 110%,rgba(122,167,255,.06),transparent 60%),var(--bg)}}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--card);padding:8px 12px;border-radius:8px;z-index:9}.skip:focus{left:8px}
+.demo{background:var(--warn-soft);color:var(--warn-tx);font-size:14px;padding:10px 16px;text-align:center;border-bottom:1px solid var(--line)}
+.demo strong{font-weight:650}
+header{max-width:760px;margin:0 auto;padding:22px 18px 6px;display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--acc),#7aa7ff);display:grid;place-items:center;flex:none}
+.logo svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand b{display:block;font-size:17px;letter-spacing:.2px}.brand span{color:var(--dim);font-size:13.5px}
+.tag{margin-left:auto;font-size:12px;border:1px solid var(--line2);border-radius:99px;padding:3px 10px;color:var(--mut);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:6px 14px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 18px}
+@media (min-width:640px){.card{padding:30px 32px}}
+h1{font-size:24px;line-height:1.25;margin:4px 0 6px;letter-spacing:-.2px}
+.intro{color:var(--mut);margin:0 0 14px}
+.progress{margin:14px 0 18px}
+.progress .meta{display:flex;justify-content:space-between;font-size:13.5px;color:var(--dim);margin-bottom:8px}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .35s ease}
+.steps{display:none;list-style:none;margin:12px 0 0;padding:0;gap:6px;flex-wrap:wrap}
+@media (min-width:640px){.steps{display:flex}}
+.steps li{font-size:12.5px;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.steps li.done{color:var(--ok);border-color:transparent;background:var(--acc-soft)}.steps li.now{color:var(--tx);border-color:var(--acc);font-weight:600}
+section[data-step]{display:none}section[data-step].on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:20px;margin:0 0 4px;outline:none}.lead{color:var(--mut);margin:0 0 18px;font-size:15px}
+fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}legend{font-weight:600;padding:0;margin:0 0 8px;font-size:15.5px}
+.grid{display:grid;gap:14px}@media (min-width:640px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:2fr 1fr 1fr}}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+label,.lbl{font-weight:600;font-size:15px}.opt{font-weight:400;color:var(--dim);font-size:13.5px}
+.hint{color:var(--dim);font-size:13.5px;margin-top:-2px}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;min-height:48px;border:1.5px solid var(--line2);border-radius:11px;background:var(--card);color:var(--tx);padding:11px 13px;font:inherit;font-size:16px;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 28%,transparent)}
+[aria-invalid=true]{border-color:var(--err)!important;background:var(--err-soft)}
+.err{color:var(--err);font-size:14px;font-weight:600;margin:0;display:none}.err.show{display:flex;gap:6px;align-items:flex-start}
+.err.show::before{content:"!";flex:none;width:18px;height:18px;border-radius:50%;background:var(--err);color:var(--card);font-size:12px;display:grid;place-items:center;margin-top:2px}
+.yn{display:flex;gap:8px;flex-wrap:wrap}
+.choice{position:relative}.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice span{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 16px;border:1.5px solid var(--line2);border-radius:11px;cursor:pointer;user-select:none;font-weight:500;transition:background .15s,border-color .15s}
+.choice input:checked+span{border-color:var(--acc);background:var(--acc-soft);font-weight:600}
+.choice input:focus-visible+span{box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 35%,transparent)}
+.choice input[type=checkbox]+span::before,.choice input[type=radio]+span::before{content:"";width:18px;height:18px;border:1.5px solid var(--line2);border-radius:5px;flex:none;background:var(--card)}
+.choice input[type=radio]+span::before{border-radius:50%}
+.choice input:checked+span::before{background:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 3px var(--card)}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.q legend{font-weight:600;font-size:15px;float:left;width:100%;margin-bottom:10px}.q legend+*{clear:both}
+.q .more{margin-top:12px;display:none}.q .more.on{display:block}
+.rows .row{display:grid;grid-template-columns:1fr;gap:10px;border:1px dashed var(--line2);border-radius:12px;padding:12px;margin-bottom:10px;position:relative}
+@media (min-width:640px){.rows .row{grid-template-columns:1fr 1fr auto;align-items:end}}
+.rows .row .f{margin:0}
+.btn{appearance:none;border:1.5px solid transparent;border-radius:12px;min-height:48px;padding:11px 20px;font:inherit;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.primary{background:var(--acc);color:var(--acc-tx)}.primary:hover{filter:brightness(1.05)}
+.ghost{background:transparent;border-color:var(--line2);color:var(--tx)}.ghost:hover{background:var(--acc-soft)}
+.link{background:none;border:0;color:var(--acc);font-weight:600;cursor:pointer;padding:6px 2px;min-height:44px;font:inherit;text-decoration:underline;text-underline-offset:3px}
+.nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.nav .btn{flex:1}@media (min-width:640px){.nav .btn{flex:0 0 auto;min-width:150px}}
+.summary-err{display:none;border:1.5px solid var(--err);background:var(--err-soft);border-radius:12px;padding:14px 16px;margin-bottom:18px;outline:none}
+.summary-err.on{display:block}.summary-err h3{margin:0 0 6px;font-size:16px;color:var(--err)}.summary-err ul{margin:0;padding-left:20px}.summary-err a{color:var(--err);font-weight:600}
+.counter{font-size:13px;color:var(--dim);text-align:right}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:6px 0 16px}summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+.sig{font-family:"Segoe Script","Brush Script MT",cursive;font-size:22px}
+.review h3{display:flex;justify-content:space-between;align-items:center;font-size:16px;margin:18px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+dl{display:grid;grid-template-columns:minmax(120px,40%) 1fr;gap:6px 14px;margin:0;font-size:15px}dt{color:var(--dim)}dd{margin:0;overflow-wrap:anywhere}
+.done-wrap{text-align:center;padding:8px 0 4px}.tick{width:64px;height:64px;border-radius:50%;background:var(--acc-soft);display:grid;place-items:center;margin:0 auto 12px}
+.tick svg{width:32px;height:32px;stroke:var(--acc);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ref{display:inline-block;font-family:Consolas,ui-monospace,monospace;background:var(--acc-soft);padding:4px 10px;border-radius:8px;margin:6px 0 10px}
+.note{background:var(--warn-soft);color:var(--warn-tx);border-radius:12px;padding:12px 14px;font-size:14px;text-align:left;margin:14px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+footer{max-width:760px;margin:0 auto;padding:0 18px 36px;color:var(--dim);font-size:13px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#printout{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff!important;color:#000;font-size:10.5pt;line-height:1.35}
+  .demo,header,main,footer{display:none!important}
+  #printout{display:block}
+  #printout h1{font-size:15pt;margin:0 0 2mm}#printout .sub{font-size:9.5pt;color:#333;margin:0 0 3mm}
+  #printout h3{font-size:11pt;margin:3mm 0 1mm;border-bottom:.6pt solid #999;padding-bottom:.6mm}
+  #printout dl{grid-template-columns:42mm 1fr;gap:.6mm 4mm;font-size:9.5pt}#printout dt{color:#444}
+  #printout .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}
+  #printout .foot{margin-top:4mm;font-size:8.5pt;color:#444;border-top:.6pt solid #999;padding-top:1.5mm}
+}
+input[type=file]{width:100%;min-height:48px;border:1.5px dashed var(--line2);border-radius:11px;padding:11px 13px;font:inherit;font-size:15px;background:var(--card);color:var(--tx)}
+#vprev{display:block;max-width:100%;max-height:220px;margin-top:10px;border-radius:11px;border:1px solid var(--line)}#vprev[hidden]{display:none}
+.dogonly[hidden],.catonly[hidden]{display:none}
+
+.demo{position:sticky;top:0;z-index:8;overflow-wrap:anywhere}.brand{min-width:0}.brand b{overflow-wrap:anywhere}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;max-width:760px;margin:0 auto;padding:10px 14px 4px}.kinds a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line2);border-radius:99px;background:var(--card);color:var(--mut);text-decoration:none;font-size:15px}.kinds a[aria-current]{background:var(--acc);border-color:var(--acc);color:var(--acc-tx)}
+.ck{display:grid;gap:8px}[hidden]{display:none!important}.sign{font-family:"Segoe Script","Bradley Hand",cursive!important;font-size:20px!important}
+.flags{margin:0 0 18px;padding:14px 16px 14px 34px;border-radius:12px;background:var(--acc-soft)}.flags li{margin:4px 0}.own{margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line);color:var(--mut)}.own a{display:inline-flex;align-items:center;min-height:44px}
+</style>
+</head>
+<body>
+<a class="skip" href="#form">Skip to the form</a>
+<div class="demo" role="note"><strong>Sample, not a real form.</strong> <span id="notice"></span></div>
+<header><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM10 12h6M10 16h6"/></svg></div><div class="brand"><b id="who"></b><span id="whosub"></span></div><span class="tag">Sample</span></header>
+<nav class="kinds" id="kinds" aria-label="Kind of business"></nav>
+<main id="main"><div class="card">
+<form id="form" novalidate autocomplete="off" aria-labelledby="title">
+<div id="formview"><h1 id="title"></h1><p class="intro" id="intro"></p><button type="button" class="link" id="sample">Fill with made-up answers</button>
+<div class="progress" aria-hidden="true"><div class="meta"><span id="stepname"></span><span id="stepcount"></span></div><div class="bar"><i id="barfill"></i></div></div><p class="sr" id="live" aria-live="polite"></p>
+<div class="summary-err" id="errsum" tabindex="-1" role="alert" aria-labelledby="errsum-h"><h3 id="errsum-h">Please check the following</h3><ul id="errlist"></ul></div>
+<div id="steps"></div><div class="nav"><button type="button" class="btn ghost" id="back">Back</button><button type="submit" class="btn primary" id="next">Continue</button></div></div>
+<div id="doneview" hidden><h2 id="donetitle" tabindex="-1">That's the whole form</h2><p class="lead">Nothing was sent. In a real version, your team would now see this, neat and complete.</p><h3>What your team would notice first</h3><ul class="flags" id="flags"></ul><div id="donebody"></div><div class="nav"><button type="button" class="btn ghost" id="restart">Start again</button><button type="button" class="btn primary" id="print">Print or save the sample</button></div></div>
+</form>
+<p class="own">Built by Ankush Yadav, an independent developer. Your questions, wording and logo would replace these.<br><a href="https://ankushyadav.com/#contact">Ask for your own form</a></p>
+</div></main><div id="printout"></div>
+<script>
+(() => {
+"use strict";
+const F = {"title":"{title}","intro":"About 4 minutes. Finished before the first visit, so the visit starts on time.","kinds":{"physio":{"tab":"Physio","name":"Example Physiotherapy","sub":"Physiotherapy clinic","title":"New patient intake","area":["Neck","Shoulder","Back","Hip","Knee","Ankle or foot","Other"],"goals":["Less pain","Return to sport","Recover after surgery","Move more easily"]},"clinic":{"tab":"Clinic","name":"Example Family Clinic","sub":"Family clinic","title":"New patient intake","area":["Check-up","New symptom","Ongoing condition","Vaccination","Test results","Other"],"goals":["A diagnosis","A second opinion","A prescription review","General advice"]},"trainer":{"tab":"Pet trainer","name":"Example Dog Training","sub":"Classes and home visits","title":"New client intake","goals":["Walks on a loose lead","Comes when called","Calm with visitors","Settles alone"]}},"steps":[{"n":"Your details","lead":"So we can confirm the visit.","f":[{"id":"name","l":"Your full name","t":"text","p":1,"x":"Alex Sample"},{"id":"email","l":"Email","t":"email","w":1,"x":"alex.sample@example.com"},{"id":"phone","l":"Mobile number","t":"tel","w":1,"x":"(555) 010-0123"},{"id":"dob","l":"Date of birth","t":"date","past":1,"only":["physio","clinic"],"x":-13200},{"id":"best","l":"Best way to reach you","t":"radio","o":["Text message","Phone call","Email"],"x":"Text message"}]},{"n":"Your dog","lead":"One dog per form.","only":["trainer"],"f":[{"id":"dog","l":"Dog's name","t":"text","w":1,"x":"Biscuit"},{"id":"breed","l":"Breed","t":"text","w":1,"x":"Mixed"},{"id":"ddob","l":"Dog's date of birth","t":"date","past":1,"w":1,"x":-700},{"id":"vac","l":"Date of the last vaccination","t":"date","past":1,"w":1,"x":-120},{"id":"bite","l":"Has your dog ever bitten or snapped at anyone?","t":"yn","d":"What happened?","x":"No"},{"id":"treat","l":"Any food your dog can't have?","t":"yn","d":"Which food?","x":"Chicken"}]},{"n":"Why you're coming","lead":"Short answers are fine.","only":["physio","clinic"],"f":[{"id":"area","l":"What is the visit about?","t":"checks","o":"area","e":"Choose at least one","x":["Knee","New symptom"]},{"id":"since","l":"When did it start?","t":"select","o":["This week","This month","In the last 6 months","Longer ago","Not sure"],"x":"This month"},{"id":"pain","l":"How much does it bother you today?","t":"radio","o":["Not much","Some","A lot"],"x":"Some"},{"id":"tell","l":"Tell us in your own words","t":"area","opt":1,"x":"It is worse on stairs."}]},{"n":"Health","lead":"Say yes if you're not sure. Someone will ask you about it.","only":["physio","clinic"],"f":[{"id":"meds","l":"Do you take any medicines?","t":"yn","d":"Which ones?","x":"No"},{"id":"allergy","l":"Any allergies?","t":"yn","d":"To what?","x":"Penicillin"},{"id":"surg","l":"Any surgery in the last 12 months?","t":"yn","x":"No"},{"id":"cond","l":"Any heart, lung or bleeding condition?","t":"yn","x":"No"}]},{"n":"Goals and visit","lead":"What would a good result look like?","f":[{"id":"goals","l":"What do you want most?","t":"checks","o":"goals","e":"Choose at least one","x":["Less pain","A diagnosis","Walks on a loose lead"]},{"id":"when","l":"Preferred day","t":"date","future":1,"w":1,"x":6},{"id":"time","l":"Time of day","t":"select","o":["Morning","Afternoon","Evening"],"w":1,"x":"Morning"},{"id":"access","l":"Anything that would make the visit easier?","t":"text","opt":1,"h":"For example step-free access or an interpreter."}]},{"n":"Consent and signature","lead":"Sample wording, not legal advice. A real form uses your own approved text.","f":[{"id":"agree","l":"Please read and tick each line","t":"agree","o":["My answers are complete, as far as I know.","You may contact me about this visit.","I will tell you if anything changes."],"x":1},{"id":"sig","l":"Type your full name","t":"sign","h":"A sample signature. It has no legal effect.","s":"Signed (sample)","of":["name"]}]}],"flags":[["cond",["Yes"],"Heart, lung or bleeding condition: a clinician should read this first."],["allergy",["Yes"],"Allergy: show it at the top of the record."],["surg",["Yes"],"Recent surgery: ask for the discharge note."],["pain",["A lot"],"It bothers them a lot: offer the earliest slot."],["bite",["Yes"],"Bite history: plan the first visit one to one."],["treat",["Yes"],"Food to avoid: tell the trainer before the first class."]]}, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const q = new URLSearchParams(location.search), KIND = Object.hasOwn(F.kinds, q.get("type") || "") ? q.get("type") : Object.keys(F.kinds)[0], K = F.kinds[KIND];
+// The link may carry a business name. It is shown as plain text only: letters, digits and simple punctuation, 40 characters.
+const raw = (q.get("for") || "").normalize("NFKC");
+const FOR = /[<>@\/\\:]|www|\.(com|net|org|co|in|uk|nz)\b/i.test(raw) ? "" : raw.replace(/[^\p{L}\p{M}\p{N} &'’.,-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 40).trim();
+$("#who").textContent = FOR ? `Sample made for ${FOR}` : K.name;
+$("#whosub").textContent = FOR ? "Built by Ankush Yadav. Not their real form" : `${K.sub} · fictional`;
+$("#notice").textContent = (FOR ? `${FOR} did not make this and does not use it. ` : `${K.name} is made up. `) + "Please don't enter real details. Nothing you type is stored or sent.";
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])), T = s => String(s).replace(/\{(\w+)\}/g, (m, k) => K[k] ?? m);
+const mine = f => !f.only || f.only.includes(KIND), STEPS = F.steps.filter(mine).map(s => ({ ...s, f: s.f.filter(mine) })), TOTAL = STEPS.length + 1, ALL = STEPS.flatMap(s => s.f), opts = f => typeof f.o === "string" ? K[f.o] : f.o;
+const today = new Date(), iso = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), day = s => new Date(s + "T00:00:00"), fmt = s => s ? day(s).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : "";
+const age = s => { const d = day(s), a = today.getFullYear() - d.getFullYear(); return today.getMonth() < d.getMonth() || (today.getMonth() === d.getMonth() && today.getDate() < d.getDate()) ? a - 1 : a; };
+document.title = `${T(F.title)} (sample) · Ankush Yadav`; $("#title").textContent = T(F.title); $("#intro").textContent = T(F.intro);
+$("#kinds").innerHTML = Object.entries(F.kinds).map(([k, v]) => { const u = new URLSearchParams({ type: k }); if (FOR) u.set("for", FOR); return `<a href="?${esc(u)}"${k === KIND ? ' aria-current="true"' : ""}>${esc(v.tab)}</a>`; }).join("");
+
+// ---- drawing the questions
+const lab = (f, tag = "label") => `<${tag}${tag === "label" ? ` for="${f.id}"` : ""}>${esc(T(f.l))}${f.opt ? ' <span class="opt">(optional)</span>' : ""}</${tag}>${f.h ? `<span class="hint" id="${f.id}-hint">${esc(T(f.h))}</span>` : ""}`;
+const by = f => `aria-describedby="${f.h ? f.id + "-hint " : ""}${f.id}-err"`, er = id => `<p class="err" id="${id}-err"></p>`;
+const choice = (type, name, v, text = v) => `<label class="choice"><input type="${type}" name="${name}" value="${esc(v)}"><span>${esc(text)}</span></label>`;
+const draw = f => {
+  const a = `id="${f.id}" name="${f.id}" ${by(f)}`, set = (cls, inner, extra = "") => `<fieldset class="${cls}" id="${f.id}" data-f="${f.id}" ${by(f)}>${lab(f, "legend")}${inner}${er(f.id)}${extra}</fieldset>`;
+  if (f.t === "radio") return set("", `<div class="yn">${opts(f).map(o => choice("radio", f.id, o)).join("")}</div>`);
+  if (f.t === "checks") return set("", `<div class="ck">${opts(f).map(o => choice("checkbox", f.id, o)).join("")}</div>`);
+  if (f.t === "agree") return set("", `<div class="ck">${f.o.map((o, i) => choice("checkbox", f.id, i, T(o))).join("")}</div>`);
+  if (f.t === "yn") return set("q", `<div class="yn">${choice("radio", f.id, "Yes")}${choice("radio", f.id, "No")}</div>`, `<div class="more" id="${f.id}-more"><div class="f" style="margin:0"><label for="${f.id}-d">${esc(f.d || "Please give a few details")}</label><input type="text" id="${f.id}-d" name="${f.id}-d" maxlength="160" aria-describedby="${f.id}-d-err">${er(f.id + "-d")}</div></div>`);
+  let h;
+  if (f.t === "select") h = `<select ${a}><option value="">Choose…</option>${opts(f).map(o => `<option>${esc(o)}</option>`).join("")}</select>`;
+  else if (f.t === "area") h = `<textarea ${a} rows="3" maxlength="400"></textarea>`;
+  else h = `<input type="${f.t === "sign" ? "text" : f.t}" ${a} maxlength="${f.m || 90}" autocomplete="off"${f.t === "sign" ? ' class="sign"' : ""}${f.num ? ' inputmode="numeric"' : ""}>`;
+  return `<div class="f" data-f="${f.id}">${lab(f)}${h}${er(f.id)}</div>`;
+};
+const body = s => { let h = "", pair = []; const flush = () => { if (pair.length) h += pair.length > 1 ? `<div class="grid g2">${pair.join("")}</div>` : pair[0]; pair = []; }; s.f.forEach(f => { if (f.w) { pair.push(draw(f)); if (pair.length === 2) flush(); } else { flush(); h += draw(f); } }); flush(); return h; };
+$("#steps").innerHTML = STEPS.map((s, i) => `<section data-step="${i + 1}" aria-labelledby="h${i}"><h2 id="h${i}" tabindex="-1">${esc(T(s.n))}</h2><p class="lead">${esc(T(s.lead))}</p>${body(s)}</section>`).join("") + `<section data-step="${TOTAL}" aria-labelledby="hr"><h2 id="hr" tabindex="-1">Check your answers</h2><p class="lead">Change anything that isn't right, then finish.</p><div id="review"></div></section>`;
+
+// ---- reading and checking the answers
+const form = $("#form"), secs = $$("section[data-step]"), val = id => ($("#" + id)?.value || "").trim(), pick = n => $$(`input[name="${n}"]:checked`).map(i => i.value);
+const get = f => f.t === "radio" || f.t === "yn" ? pick(f.id)[0] || "" : f.t === "checks" || f.t === "agree" ? pick(f.id) : val(f.id);
+const shown = f => { if (!f.when) return true; const [id, ...v] = f.when, p = ALL.find(x => x.id === id); if (!p || !shown(p)) return false; const g = get(p); return v[0] === "<18" ? !!g && age(g) < 18 : v.includes(g); };
+const sync = () => ALL.forEach(f => { $(`[data-f="${f.id}"]`).hidden = !shown(f); if (f.t === "yn") $(`#${f.id}-more`).classList.toggle("on", get(f) === "Yes"); });
+const PERSON = /^\p{L}[\p{L}\p{M}' .’-]*$/u, low = s => s[0].toLowerCase() + s.slice(1), digits = s => s.replace(/[\s()+.-]/g, ""), flat = s => s.toLowerCase().replace(/\s+/g, " ").trim();
+const signer = () => { for (const id of ALL.find(x => x.t === "sign").of) { const p = ALL.find(x => x.id === id); if (p && shown(p)) return val(id); } return ""; };
+const check = f => {
+  const g = get(f), l = T(f.l);
+  if (!g.length) return f.opt ? "" : f.e || ({ yn: `Answer yes or no: ${low(l)}`, agree: `Tick all ${(f.o || []).length} statements`, sign: "Type your full name to sign this sample" }[f.t] || (["radio", "select", "checks"].includes(f.t) ? `Choose an answer: ${low(l)}` : `Enter ${low(l)}`));
+  if (f.t === "agree" && g.length < f.o.length) return `Tick all ${f.o.length} statements (${f.o.length - g.length} left)`;
+  if (f.t === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(g)) return "Enter an email address like name@example.com";
+  if (f.t === "tel") { if (!/^\d{8,15}$/.test(digits(g))) return "A phone number has 8 to 15 digits"; if (f.not && digits(g) === digits(val(f.not))) return "Enter a different number from the first one"; }
+  if (f.p && !PERSON.test(g)) return "A name can only contain letters, spaces, hyphens and apostrophes";
+  if (f.num && !/^\d{1,3}$/.test(g)) return "Enter a whole number";
+  if (f.t === "date") { const d = day(g); if (isNaN(d) || d.getFullYear() < 1900) return "Enter a real date"; if (f.past && d > today) return "This date can't be in the future"; if (f.future && d < day(iso(today))) return "This date can't be in the past"; if (f.past && age(g) > 110) return "Check the year"; }
+  if (f.t === "sign" && flat(g) !== flat(signer())) return `Type the name exactly as entered before: ${signer()}`;
+  return "";
+};
+const rules = n => (STEPS[n - 1]?.f || []).filter(shown).flatMap(f => { const e = check(f); return e ? [[f.id, e]] : f.t === "yn" && get(f) === "Yes" && val(f.id + "-d").length < 3 ? [[f.id + "-d", "Add a few details"]] : []; });
+let step = 1; const tried = new Set(), say = t => { $("#live").textContent = ""; setTimeout(() => { $("#live").textContent = t; }, 30); };
+const wipe = s => { $$("[aria-invalid]", s).forEach(x => x.removeAttribute("aria-invalid")); $$(".err", s).forEach(x => { x.textContent = ""; x.classList.remove("show"); }); };
+const validate = (n, focus) => {
+  const s = secs[n - 1], E = rules(n); wipe(s);
+  E.forEach(([id, m]) => { const e = $("#" + id), p = $(`#${id}-err`); p.textContent = m; p.classList.add("show"); (/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName) ? [e] : $$("input[type=radio],input[type=checkbox]", e)).forEach(i => i.setAttribute("aria-invalid", "true")); });
+  $("#errlist").innerHTML = E.map(([id, m]) => `<li><a href="#${id}" data-go="${id}">${esc(m)}</a></li>`).join(""); $("#errsum").classList.toggle("on", !!E.length); if (E.length && focus) $("#errsum").focus(); return !E.length;
+};
+$("#errlist").addEventListener("click", e => { const a = e.target.closest("[data-go]"); if (!a) return; e.preventDefault(); const x = $("#" + a.dataset.go), t = /^(INPUT|SELECT|TEXTAREA)$/.test(x.tagName) ? x : $("input", x); t.focus(); t.scrollIntoView({ block: "center" }); });
+["change", "input"].forEach(n => form.addEventListener(n, () => { sync(); if (tried.has(step)) validate(step, false); }));
+
+// ---- summary and moving between steps
+const said = f => { const g = get(f); if (f.t === "yn") return g === "Yes" ? `Yes: ${val(f.id + "-d")}` : "No"; if (f.t === "agree") return `${g.length} of ${f.o.length} ticked`; if (Array.isArray(g)) return g.join(", ") || "None"; return (f.t === "date" ? fmt(g) : g) || "Not given"; };
+const sum = edit => STEPS.map((s, i) => `<h3><span>${esc(T(s.n))}</span>${edit ? `<button type="button" class="link" data-edit="${i + 1}" aria-label="Change ${esc(low(T(s.n)))}">Change</button>` : ""}</h3><dl>${s.f.filter(shown).map(f => `<dt>${esc(T(f.s || f.l))}</dt><dd>${esc(said(f))}</dd>`).join("")}</dl>`).join("");
+const go = (n, focus = true) => {
+  step = n; secs.forEach((s, i) => s.classList.toggle("on", i === n - 1)); $("#errsum").classList.remove("on"); const nm = $("h2", secs[n - 1]).textContent;
+  $("#stepname").textContent = nm; $("#stepcount").textContent = `Step ${n} of ${TOTAL}`; $("#barfill").style.width = Math.round((n - 1) / (TOTAL - 1) * 100) + "%"; $("#back").style.visibility = n === 1 ? "hidden" : "visible";
+  $("#next").textContent = n === TOTAL ? "Finish the sample" : n === TOTAL - 1 ? "Check answers" : "Continue"; $("#sample").hidden = n !== 1; if (n === TOTAL) $("#review").innerHTML = sum(true);
+  if (focus) { $("h2", secs[n - 1]).focus({ preventScroll: true }); scrollTo({ top: 0 }); } say(`Step ${n} of ${TOTAL}: ${nm}`);
+};
+form.addEventListener("submit", e => {
+  e.preventDefault(); if (step < TOTAL) { tried.add(step); if (validate(step, true)) go(step + 1); return; }
+  for (let n = 1; n < TOTAL; n++) if (rules(n).length) { tried.add(n); go(n); validate(n, true); return; }
+  const flags = F.flags.filter(x => { const f = ALL.find(y => y.id === x[0]); return f && shown(f) && [].concat(get(f)).some(v => x[1].includes(v)); });
+  $("#flags").innerHTML = flags.length ? flags.map(x => `<li>${esc(T(x[2]))}</li>`).join("") : "<li>Nothing needs a second look. Every required answer is there.</li>";
+  $("#donebody").innerHTML = sum(false); $("#printout").innerHTML = `<h1>SAMPLE ONLY · ${esc(T(F.title))}</h1><p>${esc(fmt(iso(today)))} · not a real record and not a contract${FOR ? ` · not made or used by ${esc(FOR)}` : ""}</p>${sum(false)}`;
+  $("#formview").hidden = true; $("#doneview").hidden = false; scrollTo({ top: 0 }); $("#donetitle").focus(); say("Sample finished");
+});
+$("#back").onclick = () => go(Math.max(1, step - 1)); $("#print").onclick = () => print();
+form.addEventListener("click", e => { const b = e.target.closest("[data-edit]"); if (b) go(+b.dataset.edit); });
+$("#restart").onclick = () => { form.reset(); tried.clear(); secs.forEach(wipe); $("#printout").innerHTML = $("#donebody").innerHTML = ""; sync(); $("#doneview").hidden = true; $("#formview").hidden = false; go(1); };
+$("#sample").onclick = () => {
+  form.reset(); const at = n => iso(new Date(today.getTime() + n * 864e5));
+  ALL.forEach(f => {
+    const v = f.x; if (v === undefined) return; const boxes = $$(`input[name="${f.id}"]`);
+    if (f.t === "agree") boxes.forEach(i => { i.checked = true; });
+    else if (f.t === "yn") { boxes.find(i => i.value === (v === "No" ? "No" : "Yes")).checked = true; if (v !== "No") $(`#${f.id}-d`).value = v; }
+    else if (f.t === "radio" || f.t === "checks") { const hit = boxes.filter(i => [].concat(v).includes(i.value)); (hit.length ? hit : [boxes[0]]).forEach(i => { i.checked = true; }); }
+    else if (f.t === "select") $("#" + f.id).value = opts(f).includes(v) ? v : opts(f)[0];
+    else $("#" + f.id).value = f.t === "date" ? at(v) : v;
+  });
+  sync(); $("#" + ALL.find(f => f.t === "sign").id).value = signer(); say("Made-up answers filled in");
+};
+sync(); go(1, false);
+})();
+</script>
+</body>
+</html>
