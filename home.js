@@ -9,20 +9,22 @@
   const m = document.querySelector(".mn");
   if (m) { m.addEventListener("click", e => { if (e.target.closest("a")) m.open = false; }); document.addEventListener("keydown", e => { if (e.key === "Escape") m.open = false; }); document.addEventListener("click", e => { if (!m.contains(e.target)) m.open = false; }); }
   // Sections below the story arrive once.
-  const rv = $(".s h2, .s .sub, .make>li, .steps li, .wk, .say p:not(.fill), .qa, .ct .box, .facts dl>div").filter(e => e.getBoundingClientRect().top > innerHeight), laps = $(".lap");
-  if (!calm && innerWidth > 900 && "IntersectionObserver" in window) {
+  const rv = $(".sec h2, .can li, .pv, .three, .cases>li, .how li, .night, .s h2, .s .sub, .make>li, .qa, .std>div").filter(e => e.getBoundingClientRect().top > innerHeight), laps = $(".lap");
+  if (!calm && "IntersectionObserver" in window) {
     rv.forEach(e => e.classList.add("rv")); document.documentElement.classList.add("js");
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
     [...rv, ...laps].forEach(e => io.observe(e));
   }
   // If the 3D library cannot load, show the still phones.
   if (document.documentElement.classList.contains("gl")) setTimeout(() => { if (!document.documentElement.classList.contains("gl-on")) document.documentElement.classList.remove("gl"); }, 15000);
-  // On larger screens an app opens in a phone over the page. On phones the link opens it full screen.
+  // What I build: the picture follows the line you point at.
+  const pv = $(".pv img"); if (pv.length) $(".can a").forEach((a, i) => ["pointerenter", "focus"].forEach(n => a.addEventListener(n, () => pv.forEach((p, k) => p.classList.toggle("on", k === i)))));
+  // An app opens over the page: inside a phone on larger screens, full screen with a Close button on phones.
   const d = document.querySelector(".dlg");
   if (d && d.showModal) {
     const sc = d.querySelector(".sc"), full = d.querySelector(".full");
     $(".use").forEach(a => a.addEventListener("click", e => {
-      if (innerWidth < 901 || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault();
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault();
       const fr = document.createElement("iframe"); fr.src = a.dataset.src || a.getAttribute("href"); fr.title = a.dataset.name + ", working sample app"; sc.prepend(fr); full.href = a.href; fr.addEventListener("load", () => { try { fr.contentWindow.addEventListener("keydown", k => { if (k.key === "Escape" && !fr.contentDocument.querySelector("dialog[open]")) d.close(); }); } catch (e) { /* closed with the button */ } }); d.setAttribute("aria-label", a.dataset.name + " sample app"); d.showModal(); d.querySelector(".x").focus({ preventScroll: true });
     }));
     d.addEventListener("close", () => { const fr = sc.querySelector("iframe"); if (fr) fr.remove(); });
