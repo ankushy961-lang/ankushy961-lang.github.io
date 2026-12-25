@@ -18,6 +18,10 @@
 - AI assistants and automation: voice, chat and agent workflows on Claude or Gemini, with approval gates.
 - Document processing: photograph, extract fields with confidence, match to the right record, file.
 - Android and web apps: from first sketch to an installable release; offline-first where needed.
+- Business workflow automation: https://ankushyadav.com/workflow-automation.html
+- AI for daily business operations: https://ankushyadav.com/ai-operations.html
+- Custom business software and dashboards: https://ankushyadav.com/custom-software.html
+- Start a project (short form): https://ankushyadav.com/start.html
 
 ## How a project runs
 1. Brief: the client says what to build, who it is for and when. Reply within a day.
