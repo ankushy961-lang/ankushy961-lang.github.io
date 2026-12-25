@@ -8,7 +8,7 @@
 - AI products: voice assistants, LLM orchestration with Claude and Gemini, on-device models, long-term memory.
 
 ## Products (status as shown on the site)
-- Strikedeck (shipped; trades live behind a safety gate; not investment advice; no performance claims): options trading desk for Indian markets. Live broker ticks, engine consensus, safety gate, paper-to-live promotion. React, Express 5, Socket.IO, PostgreSQL, Flutter clients. 1,871 source files, 763 test files.
+- Strikedeck (shipped; trades live behind a safety gate; not investment advice; no performance claims): options trading desk for Indian markets. Live broker ticks, engine consensus, safety gate, paper-to-live promotion. React, Express 5, Socket.IO, PostgreSQL, Flutter clients.
 - Mikazuki (shipped): a voice operating system for one person on Android. Wake word, cloud and on-device brains, vector memory, on-phone execution. Kotlin, Compose, Bun, Hono, sqlite-vec.
 - Inbox agent (concept build by the studio, not client work): a support inbox where an AI agent drafts each reply and a person approves it; rules block risky replies; every step is logged.
 - Storefront (concept build by the studio, not client work): a small online shop with stock checks, a basket, a test-mode checkout that fails safely, and order tracking.

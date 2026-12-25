@@ -7,7 +7,14 @@
   if (!root.classList.contains("gl") || !story || !cv) return;
   let begun = false; const begin = () => { if (begun) return; begun = true; start().catch(e => { console.warn("3D phone off:", e.message); fail(); }); };
   const soon = () => "requestIdleCallback" in window ? requestIdleCallback(begin, { timeout: 700 }) : setTimeout(begin, 200);
+  // Phones: the still picture stays until the page has been quiet for a moment, so the first scroll is never held up. Touching the phone starts it at once.
+  if (matchMedia("(max-width:900px)").matches) {
+    let last = 0; const quiet = () => performance.now() - last > 900 && !document.hidden ? soon() : setTimeout(quiet, 500), wait = () => setTimeout(quiet, 3500);
+    addEventListener("scroll", () => { last = performance.now(); }, { passive: true }); story.addEventListener("pointerdown", begin, { once: true, passive: true });
+    document.readyState === "complete" ? wait() : addEventListener("load", wait, { once: true });
+  } else {
   document.readyState === "complete" ? soon() : addEventListener("load", soon, { once: true }); ["scroll", "pointerdown", "touchstart", "keydown"].forEach(e => addEventListener(e, begin, { once: true, passive: true }));
+  }
 
   async function start() {
     const gl = cv.getContext("webgl2", { alpha: true, antialias: true, depth: true, stencil: false, premultipliedAlpha: true, powerPreference: "high-performance" }); if (!gl) return fail();
